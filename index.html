@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Finanças pessoais</title>
-<meta name="claude:search" content="Controle de finanças pessoais do mês: lançar gastos em poucos toques, ver quanto sobra, acompanhar a fatura do cartão com teto e quanto dá para gastar por dia. Também lista contas fixas para marcar como pagas e metas de economia com barras de progresso. Parece um aplicativo de orçamento pessoal, branco e minimalista, com cor só nos valores: verde para sobra e vermelho para estouro.">
+<meta name="claude:search" content="Controle de finanças pessoais do mês: lançar gastos em poucos toques, ver quanto sobra, acompanhar a fatura do cartão com teto e quanto dá para gastar por dia. Lê a foto da nota fiscal para preencher valor, descrição e categoria. Também lista contas fixas para marcar como pagas e metas de economia com barras de progresso. Parece um aplicativo de orçamento pessoal, branco e minimalista, com cor só nos valores: verde para sobra e vermelho para estouro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -104,6 +104,10 @@ dialog h2{font-size:18px;margin:0}
 details summary{cursor:pointer;font-weight:600;font-size:15px;min-height:28px;display:flex;align-items:center}
 .mt-head{display:flex;align-items:center;gap:12px}
 .hidden{display:none!important}
+.nota{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--fill);font-weight:600;cursor:pointer;margin-top:14px}
+.nota:hover{border-color:#c7c9cd}.nota:disabled{opacity:.6;cursor:progress}
+.gal{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;cursor:pointer;min-height:36px;padding:0}
+.nst{font-size:14px;margin:6px 0 0;color:var(--mute)}.nst.ok{color:var(--pos)}.nst.err{color:var(--bad)}
 .sum{margin-bottom:14px;padding:8px 18px}.sum .row{padding:10px 0;border-bottom:1px solid var(--line)}.sum .row:last-child{border-bottom:0}.sum .num{font-size:17px}
 @media(prefers-reduced-motion:no-preference){.toast{animation:up .2s ease-out}@keyframes up{from{opacity:0;transform:translate(-50%,10px)}}}
 </style>
@@ -259,11 +263,47 @@ async function saveCfg(p){const d={...S.cfg,...p};S.cfg=d;try{await S.db.doc(S.b
 function chipRow(name,opts,val){return `<div class="chips" data-name="${name}">${opts.map(o=>`<button type="button" class="chip${o===val?' on':''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
 function pick(name){const b=frm.querySelector(`[data-name="${name}"] .chip.on`);return b?b.dataset.o:''}
 let lastForma='Cartão';try{lastForma=localStorage.getItem('fin.forma')||'Cartão'}catch(e){}
-let dict=null;
+let dict=null,sample=null,notaCtl=null;
+async function lerNota(file){
+  const st=$('#notaSt'),btn=$('#notaBtn');
+  const msg=(t,c)=>{if(!st)return;st.textContent=t;st.className='nst'+(c?' '+c:'');};
+  if(notaCtl)notaCtl.abort();const ctl=notaCtl=new AbortController();
+  btn.disabled=true;msg('Lendo a nota… isso leva alguns segundos.');
+  const prompt=`Você recebe a foto de uma nota fiscal, cupom fiscal ou comprovante de pagamento brasileiro. Extraia o gasto e responda só com JSON neste formato:
+{"ok":true,"valor":123.45,"descricao":"Fort Atacadista (arroz, água, refri)","data":"AAAA-MM-DD","categoria":"Mercado","forma":"Cartão"}
+Regras:
+- valor: o TOTAL efetivamente pago (valor a pagar, já com descontos), número com ponto decimal.
+- descricao: nome curto do estabelecimento e, se houver itens, até 4 itens principais entre parênteses, em português simples e com letras normais (não tudo em maiúsculas, sem códigos). No máximo 70 caracteres.
+- data: data da compra; null se não aparecer.
+- categoria: exatamente uma destas: ${CATS.join(' | ')}. Padaria, açougue e atacado contam como Mercado; farmácia como Saúde; posto como Combustível / transporte; pet shop como Tobias.
+- forma: exatamente uma destas, se a nota mostrar o pagamento: Cartão (crédito), Débito, Pix, Dinheiro, Alelo (vale-alimentação ou refeição). Se não mostrar, null.
+- Se a imagem não for uma nota ou estiver ilegível: {"ok":false,"motivo":"explicação curta"}.`;
+  try{
+    const r=await sample.json(prompt,{images:[file],signal:ctl.signal});
+    if(ctl!==notaCtl||!dlg.open)return;
+    if(!r||typeof r!=='object'||r.ok===false){msg('Não consegui ler: '+String(r&&r.motivo||'a foto não parece uma nota.')+' Tente outra foto.','err');return}
+    const v=num(r.valor);if(v>0)$('#g_valor').value=v.toFixed(2).replace('.',',');
+    if(r.descricao)$('#g_desc').value=String(r.descricao).slice(0,80);
+    const d=String(r.data||'');if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=ymd(new Date(Date.now()+864e5))&&d>='2000-01-01')$('#g_data').value=d;
+    const cat=CATS.find(c=>c===r.categoria),forma=FORMAS.find(f=>String(r.forma||'').startsWith(f));
+    for(const[n,val]of[['cat',cat],['forma',forma]])if(val)for(const b of frm.querySelectorAll(`[data-name="${n}"] .chip`))b.classList.toggle('on',b.dataset.o===val);
+    const pb=$('#parcBox');if(pb)pb.classList.toggle('hidden',pick('forma')!=='Cartão');
+    msg(v>0?'Pronto! Confira os campos e toque em Salvar.':'Li a nota, mas não achei o total. Digite o valor.',v>0?'ok':'err');
+  }catch(e){
+    if(ctl!==notaCtl)return;const c=e&&e.code;
+    if(c==='cancelled')return msg('');
+    if(['not_granted','sampling_disabled','images_unavailable','not_declared','capability_disabled','capability_removed'].includes(c)){sample=null;btn.classList.add('hidden');$('#galBtn')?.classList.add('hidden');return msg('A leitura de notas não está disponível aqui. Lance o valor à mão.','err')}
+    msg(c==='rate_limited'?'Muitas leituras seguidas. Tente de novo daqui a pouco.':c==='image_rejected'?'Essa foto não foi aceita. Tente outra (JPG ou PNG).':c==='session_expired'?'Sua sessão expirou. Entre de novo no Claude.':'Não consegui ler a nota. Tente de novo com a nota bem iluminada e reta.','err');
+  }finally{if(btn&&ctl===notaCtl)btn.disabled=false}
+}
 
 function abrirGasto(x){
   const novo=!x;x=x||{data:ymd(hoje()),cat:'',forma:lastForma,valor:'',desc:''};
   frm.innerHTML=`<div class="row"><h2>${novo?'Novo gasto':'Editar gasto'}</h2><button class="ib" type="button" data-close aria-label="Fechar">✕</button></div>
+  ${novo&&sample?`<button type="button" class="nota" id="notaBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotografar nota fiscal</button>
+  <div class="row"><button type="button" class="gal" id="galBtn">ou escolher foto da galeria</button></div>
+  <input type="file" id="notaCam" accept="image/*" capture="environment" hidden><input type="file" id="notaGal" accept="image/*" hidden>
+  <p class="nst hidden" id="notaSt" role="status"></p>`:''}
   <div class="money"><span>R$</span><input id="g_valor" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${x.valor!==''?esc(String(x.valor).replace('.',',')):''}" aria-label="Valor"><button type="button" class="mic hidden" id="mic" aria-label="Falar o gasto"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></div>
   <label class="l">Categoria</label>${chipRow('cat',CATS,x.cat)}
   <label class="l">Pagou com</label>${chipRow('forma',FORMAS,x.forma)}
@@ -283,6 +323,8 @@ function abrirGasto(x){
   };
   const del_=frm.querySelector('[data-delg]');if(del_)del_.onclick=()=>{del('gastos',x,'Gasto');dlg.close()};
   const upd=()=>{const pb=$('#parcBox');if(pb)pb.classList.toggle('hidden',pick('forma')!=='Cartão')};upd();frm.onclick=upd;
+  if(novo&&sample){$('#notaBtn').onclick=()=>$('#notaCam').click();$('#galBtn').onclick=()=>$('#notaGal').click();
+    for(const id of['#notaCam','#notaGal'])$(id).onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)lerNota(f)};}
   if(dict){const m=$('#mic');m.classList.remove('hidden');m.onclick=()=>toggleDict()}
   dlg.showModal();if(novo)setTimeout(()=>$('#g_valor').focus(),30);
 }
@@ -365,7 +407,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='busca'){S.q=e.target.value;render()}});
 let simT;document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.sim;if(!k)return;let v=num(e.target.value);if(!isFinite(v))return;if(k==='juros')v=v/100;clearTimeout(simT);simT=setTimeout(()=>saveCfg({sim:{...DEF.sim,...(S.cfg.sim||{}),[k]:v}}),200)});
 document.addEventListener('keydown',e=>{if(e.key==='n'&&!dlg.open&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&S.db){e.preventDefault();abrirGasto()}});
-dlg.addEventListener('close',stopDict);
+dlg.addEventListener('close',()=>{stopDict();if(notaCtl){notaCtl.abort();notaCtl=null}});
 
 async function start(){
   const boot=()=>$('#boot');
@@ -381,6 +423,7 @@ async function start(){
   col('gastos').onSnapshot(s=>{S.gastos=s.docs.map(d=>({id:d.id,...d.data()}));done('g')},err);
   col('contas').onSnapshot(s=>{S.contas=s.docs.map(d=>({id:d.id,...d.data()}));done('k')},err);
   col('metas').onSnapshot(s=>{S.metas=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.ordem||0)-(b.ordem||0));done('m')},err);
+  window.claude.use('sample').then(async sm=>{if(!sm)return;const l=await sm.limits().catch(()=>null);if(l&&l.images)sample=sm}).catch(()=>{});
   window.claude.use('dictation').then(d=>{if(!d)return;dict=d;
     d.onPartial(({text})=>{const tx=$('#dictTxt');if(tx){tx.textContent='Ouvindo: '+frase+' '+text;tx.classList.remove('hidden')}});
     d.onFinal(({text})=>{frase=(frase+' '+text).trim();if(dlg.open)aplicaFala(frase)});
