@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Finanças pessoais</title>
-<meta name="claude:search" content="Controle de finanças pessoais do mês: lançar gastos em poucos toques, ver quanto sobra, acompanhar a fatura do cartão com teto e quanto dá para gastar por dia. Também lista contas fixas para marcar como pagas e metas de economia com barras de progresso. Parece um aplicativo de orçamento pessoal, em tons de branco e preto com um destaque amarelo.">
+<meta name="claude:search" content="Controle de finanças pessoais do mês: lançar gastos em poucos toques, ver quanto sobra, acompanhar a fatura do cartão com teto e quanto dá para gastar por dia. Também lista contas fixas para marcar como pagas e metas de economia com barras de progresso. Parece um aplicativo de orçamento pessoal, branco com destaque amarelo, ícones em emoji e cores por categoria.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +39,7 @@ h2{font-size:18px;margin:0 0 10px;font-weight:700}
 .num{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
 .meter{height:14px;border-radius:7px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin:10px 0 8px;display:flex}
 .meter i{display:block;height:100%}
-.meter .a{background:color-mix(in srgb,var(--ink) 45%,transparent)}.meter .b{background:var(--ink)}.meter .over{background:var(--bad)}
+.meter .a{background:#c4b5fd}.meter .b{background:#8a5cf6}.meter .over{background:var(--bad)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
 .legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:12px}
@@ -75,9 +75,9 @@ label.l{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
 .add{border:1px dashed var(--line);border-radius:14px;min-height:52px;width:100%;background:transparent;cursor:pointer;font-weight:700;margin-top:10px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav div{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:560px}
-nav button{border:0;background:none;min-height:60px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}
-nav button.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
-.fab{position:fixed;right:max(16px,calc(50vw - 534px));bottom:calc(76px + env(safe-area-inset-bottom));z-index:6;border:0;border-radius:999px;background:var(--y);color:#101418;font-weight:800;font-size:18px;padding:0 24px;height:60px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+nav button{border:0;background:none;min-height:64px;padding:6px 0;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}
+nav button.on{color:var(--ink)}
+.fab{position:fixed;right:max(16px,calc(50vw - 534px));bottom:calc(80px + env(safe-area-inset-bottom));z-index:6;border:0;border-radius:999px;background:var(--y);color:#101418;font-weight:800;font-size:18px;padding:0 24px;height:60px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
 dialog{border:0;padding:0;border-radius:20px 20px 0 0;width:100%;max-width:560px;margin:auto auto 0;background:var(--bg);color:var(--ink);max-height:92vh}
 @media(min-width:620px){dialog{border-radius:20px;margin:auto}}
 dialog::backdrop{background:rgba(10,12,16,.45)}
@@ -94,17 +94,30 @@ dialog form{padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
 .mic.on{background:var(--bad);color:#fff;border-color:var(--bad)}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .hidden{display:none!important}
+.em{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;flex:none;background:color-mix(in srgb,var(--c,#8b95a1) 18%,transparent)}
+.h2e{font-size:20px;margin-right:6px}
+.bars .t{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.mood{display:inline-block;background:rgba(16,20,24,.08);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin-top:10px}
+nav button span{display:block;font-size:22px;line-height:1.1;filter:grayscale(1);opacity:.6}
+nav button.on span{filter:none;opacity:1}
+.chip .ce{margin-right:5px}
+.chip.on .ce{filter:none}
+.mt-head{display:flex;align-items:center;gap:12px}
+.meter .g{background:linear-gradient(90deg,#2fa865,#5fd49a)}
+.box{box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 4%,transparent)}
+.slab{box-shadow:0 8px 24px rgba(255,200,40,.25);position:relative;overflow:hidden}
+.slab::after{content:"💰";position:absolute;right:-6px;bottom:-14px;font-size:96px;opacity:.16;transform:rotate(-12deg);pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.toast{animation:up .2s ease-out}@keyframes up{from{opacity:0;transform:translate(-50%,10px)}}}
 </style>
 </head>
 <body>
 <main id="app"><div class="top"><h1>Finanças</h1></div><p class="mute" id="boot">Carregando seus dados…</p></main>
-<button class="fab hidden" id="fab" type="button">+ Gasto</button>
+<button class="fab hidden" id="fab" type="button">💸 Novo gasto</button>
 <nav><div id="nav">
-<button type="button" data-v="inicio" class="on">Início</button>
-<button type="button" data-v="gastos">Gastos</button>
-<button type="button" data-v="contas">Contas</button>
-<button type="button" data-v="metas">Metas</button>
+<button type="button" data-v="inicio" class="on"><span>🏠</span>Início</button>
+<button type="button" data-v="gastos"><span>🧾</span>Gastos</button>
+<button type="button" data-v="contas"><span>📅</span>Contas</button>
+<button type="button" data-v="metas"><span>🎯</span>Metas</button>
 </div></nav>
 <dialog id="dlg"><form id="frm" method="dialog"></form></dialog>
 <div id="toast" class="toast hidden" role="status"></div>
@@ -113,6 +126,10 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 const CATS=['Mercado','Delivery / restaurante','Combustível / transporte','Lazer','Compras','Saúde','Tobias','Outros'];
 const FORMAS=['Cartão','Pix','Débito','Dinheiro','Alelo'];
 const FORMAS_CONTA=['Pix','Cartão','Débito automático','Boleto'];
+const EM={'Mercado':['🛒','#2fa865'],'Delivery / restaurante':['🍔','#f08a24'],'Combustível / transporte':['⛽','#3b7ddd'],'Lazer':['🎉','#d63f8c'],'Compras':['🛍️','#8a5cf6'],'Saúde':['💊','#e5484d'],'Tobias':['🐶','#e0a800'],'Outros':['📦','#8b95a1'],'Cartão':['💳','#8a5cf6'],'Pix':['⚡','#14b8a6'],'Débito':['🏧','#3b7ddd'],'Dinheiro':['💵','#2fa865'],'Alelo':['🍽️','#f08a24'],'Débito automático':['🔁','#3b7ddd'],'Boleto':['🧾','#8b95a1']};
+const ei=k=>(EM[k]||['📦'])[0],ec=k=>(EM[k]||[0,'#8b95a1'])[1];
+const metaE=n=>{n=(n||'').toLowerCase();return /casa|apto|apart|imóvel|itbi/.test(n)?(/itbi|escritura|cart/.test(n)?'📝':'🏠'):/casam|noiv/.test(n)?'💍':/viag|tail|férias/.test(n)?'✈️':/carro|moto/.test(n)?'🚗':/reserva|emerg/.test(n)?'🛟':'🎯'};
+const contaE=n=>{n=(n||'').toLowerCase();return /pens/.test(n)?'👨‍👧':/carro/.test(n)?'🚗':/jiu|academia|gym/.test(n)?'💪':/tobias|pet/.test(n)?'🐶':/internet|wifi/.test(n)?'📶':/nubank|banco/.test(n)?'🏦':/garag/.test(n)?'🅿️':/luz|energia/.test(n)?'💡':/água/.test(n)?'🚿':/claude|assinatura|prime|netflix|spotify/.test(n)?'📺':/aluguel|condom/.test(n)?'🏠':'🧾'};
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const DEF={renda:0,teto:0,fecha:3,vence:10,caixinha:0,aleloSaldo:0,aleloData:'',sim:{imovel:400000,entrada:80000,juros:0.115,prazo:420,bruta:0}};
 const S={cfg:{...DEF},gastos:[],contas:[],metas:[],view:'inicio',ym:'',q:'',fcat:'',ready:{c:0,g:0,k:0,m:0},db:null,base:''};
@@ -163,29 +180,30 @@ function vInicio(){
   const prox=S.contas.filter(k=>!pago(k)).sort((a,b)=>(a.dia||99)-(b.dia||99));
   const ult=[...S.gastos].filter(x=>x.data<=ymd(hoje())).sort((a,b)=>b.data.localeCompare(a.data)||(b.ts||0)-(a.ts||0)).slice(0,5);
   const porDiaMes=r.sobra/r.diasMes;
-  return `<div class="top"><h1>${esc(MES[hoje().getMonth()][0].toUpperCase()+MES[hoje().getMonth()].slice(1))}</h1><button class="ib" type="button" data-a="cfg" aria-label="Ajustes">⚙</button></div>
-  ${!c.renda?`<div class="note">Comece pelos <b>Ajustes</b> (⚙): renda do mês e teto do cartão.</div>`:''}
+  return `<div class="top"><h1>${esc(MES[hoje().getMonth()][0].toUpperCase()+MES[hoje().getMonth()].slice(1))}</h1><button class="ib" type="button" data-a="cfg" aria-label="Ajustes">⚙️</button></div>
+  ${!c.renda?`<div class="note">👋 Comece pelos <b>Ajustes</b> (⚙️): renda do mês e teto do cartão.</div>`:''}
   <div class="grid two"><div class="grid">
-   <section class="slab"><div class="lab">Sobra do mês</div><div class="big${r.sobra<0?' neg':''}">${brl(r.sobra)}</div>
+   <section class="slab"><div class="lab">💰 Sobra do mês</div><div class="big${r.sobra<0?' neg':''}">${brl(r.sobra)}</div>
     <div class="sub">≈ <b>${brl(Math.max(0,porDiaMes))}</b> por dia até ${pad(new Date(hoje().getFullYear(),hoje().getMonth()+1,0).getDate())}/${pad(hoje().getMonth()+1)}</div>
-    <div class="sub">Renda ${brl(c.renda)} − contas ${brl(r.contas)} − gastos ${brl(r.gastoMes)}</div></section>
-   <section class="box"><div class="row"><h2>Cartão: fatura de ${esc(r.ci.mes)}</h2><span class="sm mute">vence ${dm(r.ci.venc)}</span></div>
+    <div class="sub">💼 ${brl(c.renda)} − 📅 contas ${brl(r.contas)} − 🧾 gastos ${brl(r.gastoMes)}</div>
+    <span class="mood">${r.sobra<0?'😬 No vermelho: segura os gastos':porDiaMes<30?'⚠️ Apertado: vai com calma':porDiaMes<80?'🙂 Dentro do plano':'😎 Mês tranquilo'}</span></section>
+   <section class="box"><div class="row"><h2><span class="h2e">💳</span>Fatura de ${esc(r.ci.mes)}</h2><span class="sm mute">📆 vence ${dm(r.ci.venc)}</span></div>
     <div class="row"><span>Disponível</span><span class="num${over?' neg':''}" style="font-size:24px">${brl(r.disp)}</span></div>
     <div class="meter" aria-hidden="true"><i class="a" style="width:${pA}%"></i><i class="${over?'over':'b'}" style="width:${over?100-pA:pB}%"></i></div>
-    <div class="legend"><span><b style="background:color-mix(in srgb,var(--ink) 45%,transparent)"></b>Fixas ${brl(r.contasCartao)}</span><span><b style="background:var(--ink)"></b>Compras ${brl(r.cartaoGastos)}</span><span>Teto ${brl(teto)}</span></div>
-    <div class="kv"><div><span>Pode gastar por dia</span><strong>${brl(Math.max(0,r.disp/Math.max(1,r.ci.dias)))}</strong></div><div><span>Fecha em</span><strong>${r.ci.dias} ${r.ci.dias===1?'dia':'dias'}</strong></div><div><span>Previsão da fatura</span><strong>${brl(r.fatura)}</strong></div></div>
+    <div class="legend"><span><b style="background:#c4b5fd"></b>Fixas ${brl(r.contasCartao)}</span><span><b style="background:#8a5cf6"></b>Compras ${brl(r.cartaoGastos)}</span><span>Teto ${brl(teto)}</span></div>
+    <div class="kv"><div><span>🎯 Pode gastar por dia</span><strong>${brl(Math.max(0,r.disp/Math.max(1,r.ci.dias)))}</strong></div><div><span>⏳ Fecha em</span><strong>${r.ci.dias} ${r.ci.dias===1?'dia':'dias'}</strong></div><div><span>🔮 Previsão da fatura</span><strong>${brl(r.fatura)}</strong></div></div>
     <p class="sm mute" style="margin:10px 0 0">Compras de ${dm(r.ci.ini)} a ${dm(r.ci.fim)}</p></section>
-   <section class="kv" style="margin:0"><div class="box"><span>Caixinha</span><strong>${brl(c.caixinha)}</strong></div><div class="box"><span>Saldo Alelo</span><strong>${brl(r.alelo)}</strong></div></section>
+   <section class="kv" style="margin:0"><div class="box"><span>🐷 Caixinha</span><strong>${brl(c.caixinha)}</strong></div><div class="box"><span>🍽️ Saldo Alelo</span><strong>${brl(r.alelo)}</strong></div></section>
   </div><div class="grid">
-   <section class="box"><div class="row"><h2>Para onde foi</h2><span class="num">${brl(sum(r.g,x=>x.valor))}</span></div>
-    ${cats.length?`<div class="bars">${cats.map(([k,v])=>`<span class="t">${esc(k)}</span><span><i class="bar" style="display:block;width:${Math.max(2,v/mx*100)}%"></i></span><span class="v num">${brl(v)}</span>`).join('')}</div>`:`<p class="empty">Nenhum gasto este mês ainda.</p>`}</section>
-   <section class="box"><div class="row"><h2>Contas a pagar</h2><span class="sm mute">${prox.length} de ${S.contas.length}</span></div>
-    ${prox.length?`<ul class="list">${prox.slice(0,5).map(contaLi).join('')}</ul>`:`<p class="empty">Tudo pago este mês. 👏</p>`}</section>
-   <section class="box"><h2>Últimos gastos</h2>${ult.length?`<ul class="list">${ult.map(gastoLi).join('')}</ul>`:`<p class="empty">Toque em <b>+ Gasto</b> para lançar o primeiro.</p>`}</section>
+   <section class="box"><div class="row"><h2><span class="h2e">📊</span>Para onde foi</h2><span class="num">${brl(sum(r.g,x=>x.valor))}</span></div>
+    ${cats.length?`<div class="bars">${cats.map(([k,v])=>`<span class="t">${ei(k)} ${esc(k)}</span><span><i class="bar" style="display:block;width:${Math.max(2,v/mx*100)}%;background:${ec(k)}"></i></span><span class="v num">${brl(v)}</span>`).join('')}</div>`:`<p class="empty">🌱 Nenhum gasto este mês ainda.</p>`}</section>
+   <section class="box"><div class="row"><h2><span class="h2e">📅</span>Contas a pagar</h2><span class="sm mute">${prox.length} de ${S.contas.length}</span></div>
+    ${prox.length?`<ul class="list">${prox.slice(0,5).map(contaLi).join('')}</ul>`:`<p class="empty">🎉 Tudo pago este mês!</p>`}</section>
+   <section class="box"><h2><span class="h2e">🕒</span>Últimos gastos</h2>${ult.length?`<ul class="list">${ult.map(gastoLi).join('')}</ul>`:`<p class="empty">Toque em <b>💸 Novo gasto</b> para lançar o primeiro.</p>`}</section>
   </div></div>`;
 }
-function gastoLi(x){return `<li data-g="${esc(x.id)}"><div class="grow"><div class="d">${esc(x.desc||x.cat)}</div><div class="sm mute">${esc(x.cat)} · ${esc(x.forma)} · ${dm(x.data)}</div></div><span class="num">${brl(x.valor)}</span></li>`}
-function contaLi(k){const p=pago(k);return `<li data-k="${esc(k.id)}" class="${p?'paid':''}"><button type="button" class="chk${p?' on':''}" data-pay="${esc(k.id)}" aria-label="${p?'Desmarcar':'Marcar'} como paga">${p?'✓':''}</button><div class="grow"><div class="d">${esc(k.nome)}</div><div class="sm mute">${k.dia?'dia '+esc(k.dia)+' · ':''}${esc(k.forma)}</div></div><span class="num">${brl(k.valor)}</span></li>`}
+function gastoLi(x){return `<li data-g="${esc(x.id)}"><span class="em" style="--c:${ec(x.cat)}">${ei(x.cat)}</span><div class="grow"><div class="d">${esc(x.desc||x.cat)}</div><div class="sm mute">${ei(x.forma)} ${esc(x.forma)} · ${dm(x.data)}</div></div><span class="num">${brl(x.valor)}</span></li>`}
+function contaLi(k){const p=pago(k);return `<li data-k="${esc(k.id)}" class="${p?'paid':''}"><button type="button" class="chk${p?' on':''}" data-pay="${esc(k.id)}" aria-label="${p?'Desmarcar':'Marcar'} como paga">${p?'✓':''}</button><span class="em" style="--c:${ec(k.forma)}">${contaE(k.nome)}</span><div class="grow"><div class="d">${esc(k.nome)}</div><div class="sm mute">${k.dia?'📆 dia '+esc(k.dia)+' · ':''}${ei(k.forma)} ${esc(k.forma)}</div></div><span class="num">${brl(k.valor)}</span></li>`}
 
 function vGastos(){
   const q=S.q.trim().toLowerCase();
@@ -195,35 +213,35 @@ function vGastos(){
   g.sort((a,b)=>b.data.localeCompare(a.data)||(b.ts||0)-(a.ts||0));
   const by={};for(const x of g)(by[x.data]=by[x.data]||[]).push(x);
   const porForma=FORMAS.map(f=>[f,sum(g.filter(x=>x.forma===f),x=>x.valor)]).filter(x=>x[1]);
-  return `<div class="top"><h1>Gastos</h1><div class="month"><button class="ib" type="button" data-m="-1" aria-label="Mês anterior">‹</button><strong>${esc(ymLabel(S.ym))}</strong><button class="ib" type="button" data-m="1" aria-label="Próximo mês">›</button></div></div>
+  return `<div class="top"><h1>🧾 Gastos</h1><div class="month"><button class="ib" type="button" data-m="-1" aria-label="Mês anterior">‹</button><strong>${esc(ymLabel(S.ym))}</strong><button class="ib" type="button" data-m="1" aria-label="Próximo mês">›</button></div></div>
   <div class="box"><div class="row"><span>Total${S.fcat||q?' filtrado':''}</span><span class="num" style="font-size:26px">${brl(sum(g,x=>x.valor))}</span></div>
-  <div class="legend" style="margin-top:6px">${porForma.map(([f,v])=>`<span>${esc(f)} <strong class="num">${brl(v)}</strong></span>`).join('')}</div></div>
-  <input class="f" id="busca" type="search" placeholder="Buscar (ex.: mercado, gasolina)" value="${esc(S.q)}" style="margin:14px 0 10px">
-  <div class="chips scroll"><button type="button" class="chip${S.fcat?'':' on'}" data-fc="">Todas</button>${CATS.map(c=>`<button type="button" class="chip${S.fcat===c?' on':''}" data-fc="${esc(c)}">${esc(c)}</button>`).join('')}</div>
-  ${g.length?Object.entries(by).map(([d,xs])=>`<p class="day">${dm(d)} · ${['dom','seg','ter','qua','qui','sex','sáb'][toD(d).getDay()]}<span style="float:right">${brl(sum(xs,x=>x.valor))}</span></p><ul class="list">${xs.map(gastoLi).join('')}</ul>`).join(''):`<p class="empty">Nada por aqui${S.fcat||q?' com esse filtro':' neste mês'}.</p>`}`;
+  <div class="legend" style="margin-top:6px">${porForma.map(([f,v])=>`<span>${ei(f)} ${esc(f)} <strong class="num">${brl(v)}</strong></span>`).join('')}</div></div>
+  <input class="f" id="busca" type="search" placeholder="🔎 Buscar (ex.: mercado, gasolina)" value="${esc(S.q)}" style="margin:14px 0 10px">
+  <div class="chips scroll"><button type="button" class="chip${S.fcat?'':' on'}" data-fc="">✨ Todas</button>${CATS.map(c=>`<button type="button" class="chip${S.fcat===c?' on':''}" data-fc="${esc(c)}">${ei(c)} ${esc(c)}</button>`).join('')}</div>
+  ${g.length?Object.entries(by).map(([d,xs])=>`<p class="day">${dm(d)} · ${['dom','seg','ter','qua','qui','sex','sáb'][toD(d).getDay()]}<span style="float:right">${brl(sum(xs,x=>x.valor))}</span></p><ul class="list">${xs.map(gastoLi).join('')}</ul>`).join(''):`<p class="empty">🍃 Nada por aqui${S.fcat||q?' com esse filtro':' neste mês'}.</p>`}`;
 }
 function vContas(){
   const k=[...S.contas].sort((a,b)=>(a.dia||99)-(b.dia||99));
   const pagas=k.filter(pago);
-  return `<div class="top"><h1>Contas fixas</h1></div>
-  <div class="kv" style="margin:0 0 14px"><div class="box"><span>Total por mês</span><strong>${brl(sum(k,x=>x.valor))}</strong></div><div class="box"><span>Falta pagar em ${esc(MES[hoje().getMonth()])}</span><strong>${brl(sum(k.filter(x=>!pago(x)),x=>x.valor))}</strong></div><div class="box"><span>No cartão</span><strong>${brl(sum(k.filter(x=>x.forma==='Cartão'),x=>x.valor))}</strong></div></div>
-  <section class="box">${k.length?`<ul class="list">${k.map(contaLi).join('')}</ul>`:'<p class="empty">Nenhuma conta cadastrada.</p>'}
-  <button type="button" class="add" data-a="novaConta">+ Nova conta</button></section>
-  <p class="sm mute">Marque ✓ quando pagar. Em cada mês novo, todas voltam para “a pagar”. ${pagas.length} pagas este mês.</p>`;
+  return `<div class="top"><h1>📅 Contas fixas</h1></div>
+  <div class="kv" style="margin:0 0 14px"><div class="box"><span>📋 Total por mês</span><strong>${brl(sum(k,x=>x.valor))}</strong></div><div class="box"><span>⏰ Falta pagar em ${esc(MES[hoje().getMonth()])}</span><strong>${brl(sum(k.filter(x=>!pago(x)),x=>x.valor))}</strong></div><div class="box"><span>💳 No cartão</span><strong>${brl(sum(k.filter(x=>x.forma==='Cartão'),x=>x.valor))}</strong></div></div>
+  <section class="box">${k.length?`<ul class="list">${k.map(contaLi).join('')}</ul>`:'<p class="empty">🧾 Nenhuma conta cadastrada.</p>'}
+  <button type="button" class="add" data-a="novaConta">➕ Nova conta</button></section>
+  <p class="sm mute">Marque ✓ quando pagar. Em cada mês novo, todas voltam para “a pagar”. ✅ ${pagas.length} pagas este mês.</p>`;
 }
 function vMetas(){
   const r=calc(ymOf(hoje())),c=S.cfg,sim={...DEF.sim,...(c.sim||{})};
   const aportes=sum(S.metas,x=>x.aporte);
   const i=Math.pow(1+(+sim.juros||0),1/12)-1,fin=Math.max(0,sim.imovel-sim.entrada),n=+sim.prazo||1;
   const price=i?fin*i/(1-Math.pow(1+i,-n)):fin/n,sac=fin/n+fin*i,cap=i?(0.3*sim.bruta)*(1-Math.pow(1+i,-n))/i:0.3*sim.bruta*n;
-  return `<div class="top"><h1>Metas</h1></div>
-  <div class="kv" style="margin:0 0 14px"><div class="box"><span>Sobra prevista por mês</span><strong>${brl((+c.renda||0)-sum(S.contas.filter(x=>x.forma!=='Cartão'),x=>x.valor)-(+c.teto||0))}</strong></div><div class="box"><span>Vai para as metas</span><strong>${brl(aportes)}</strong></div></div>
+  return `<div class="top"><h1>🎯 Metas</h1></div>
+  <div class="kv" style="margin:0 0 14px"><div class="box"><span>💰 Sobra prevista por mês</span><strong>${brl((+c.renda||0)-sum(S.contas.filter(x=>x.forma!=='Cartão'),x=>x.valor)-(+c.teto||0))}</strong></div><div class="box"><span>🎯 Vai para as metas</span><strong>${brl(aportes)}</strong></div></div>
   <section class="grid">${S.metas.map(m=>{const alvo=+m.alvo||0,g=+m.guardado||0,p=alvo?Math.min(100,g/alvo*100):0,falta=Math.max(0,alvo-g),meses=m.aporte>0&&alvo?Math.ceil(falta/m.aporte):null;
-   return `<div class="box" data-mt="${esc(m.id)}" style="cursor:pointer"><div class="row"><h2 style="margin:0">${esc(m.nome)}</h2><span class="num">${alvo?Math.round(p)+'%':''}</span></div>
-   <div class="meter"><i class="b" style="width:${p}%"></i></div>
-   <div class="row sm"><span>${brl(g)} de ${alvo?brl(alvo):'valor a definir'}</span><span class="mute">${alvo?(meses?meses+' meses com '+brl(m.aporte):'faltam '+brl(falta)):''}</span></div></div>`}).join('')||'<p class="empty">Nenhuma meta ainda.</p>'}
-  <button type="button" class="add" data-a="novaMeta">+ Nova meta</button></section>
-  <details class="box" style="margin-top:16px"><summary>Simulação do financiamento</summary>
+   return `<div class="box" data-mt="${esc(m.id)}" style="cursor:pointer"><div class="row"><div class="mt-head"><span class="em" style="--c:#2fa865">${metaE(m.nome)}</span><h2 style="margin:0">${esc(m.nome)}</h2></div><span class="num">${alvo?(p>=100?'🏆 ':'')+Math.round(p)+'%':''}</span></div>
+   <div class="meter"><i class="g" style="width:${p}%"></i></div>
+   <div class="row sm"><span>${brl(g)} de ${alvo?brl(alvo):'valor a definir'}</span><span class="mute">${alvo?(meses?meses+' meses com '+brl(m.aporte):'faltam '+brl(falta)):''}</span></div></div>`}).join('')||'<p class="empty">🎯 Nenhuma meta ainda.</p>'}
+  <button type="button" class="add" data-a="novaMeta">➕ Nova meta</button></section>
+  <details class="box" style="margin-top:16px"><summary>🏦 Simulação do financiamento</summary>
    <div class="fl">${[['imovel','Valor do imóvel'],['entrada','Entrada'],['juros','Juros ao ano (%)'],['prazo','Prazo (meses)'],['bruta','Renda bruta']].map(([k,l])=>`<div><label class="l" for="s_${k}">${l}</label><input class="f" id="s_${k}" data-sim="${k}" inputmode="decimal" value="${k==='juros'?String(+(sim.juros*100).toFixed(2)).replace('.',','):esc(String(sim[k]).replace('.',','))}"></div>`).join('')}</div>
    <div class="kv"><div><span>Valor financiado</span><strong>${brl(fin)}</strong></div><div><span>Parcela Price</span><strong>${brl(price)}</strong></div><div><span>1ª parcela SAC</span><strong>${brl(sac)}</strong></div><div><span>Renda mínima (Price)</span><strong>${brl(price/0.3)}</strong></div><div><span>Dá para financiar hoje</span><strong>${brl(cap)}</strong></div></div>
    <p class="sm mute">Parcela até 30% da renda bruta, juros convertidos para o mês; seguros e TR à parte.</p></details>`;
@@ -242,17 +260,17 @@ function go(v){S.view=v;for(const b of document.querySelectorAll('#nav button'))
 let tt;function toast(msg,undo){const t=$('#toast');t.innerHTML='<span></span>'+(undo?'<button type="button">Desfazer</button>':'');t.firstChild.textContent=msg;t.classList.remove('hidden');if(undo)t.querySelector('button').onclick=()=>{undo();t.classList.add('hidden')};clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hidden'),undo?6000:2500)}
 const col=n=>S.db.collection(S.base+'/'+n);
 async function put(n,id,data){try{await col(n).doc(id).set(data)}catch(e){toast('Não salvou: '+(e&&e.message||'erro'))}}
-async function del(n,item,label){try{const{id,...d}=item;await col(n).doc(id).delete();toast(label+' excluído',()=>put(n,id,d))}catch(e){toast('Não excluiu: '+(e&&e.message||'erro'))}}
+async function del(n,item,label){try{const{id,...d}=item;await col(n).doc(id).delete();toast('🗑️ '+label+' excluído',()=>put(n,id,d))}catch(e){toast('Não excluiu: '+(e&&e.message||'erro'))}}
 async function saveCfg(p){const d={...S.cfg,...p};S.cfg=d;try{await S.db.doc(S.base).set(d)}catch(e){toast('Não salvou: '+(e&&e.message||'erro'))}}
 
-function chipRow(name,opts,val){return `<div class="chips" data-name="${name}">${opts.map(o=>`<button type="button" class="chip${o===val?' on':''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
+function chipRow(name,opts,val){return `<div class="chips" data-name="${name}">${opts.map(o=>`<button type="button" class="chip${o===val?' on':''}" data-o="${esc(o)}"><span class="ce">${ei(o)}</span>${esc(o)}</button>`).join('')}</div>`}
 function pick(name){const b=frm.querySelector(`[data-name="${name}"] .chip.on`);return b?b.dataset.o:''}
 let lastForma='Cartão';try{lastForma=localStorage.getItem('fin.forma')||'Cartão'}catch(e){}
 let dict=null;
 
 function abrirGasto(x){
   const novo=!x;x=x||{data:ymd(hoje()),cat:'',forma:lastForma,valor:'',desc:''};
-  frm.innerHTML=`<div class="row"><h2>${novo?'Novo gasto':'Editar gasto'}</h2><button class="ib" type="button" data-close aria-label="Fechar">✕</button></div>
+  frm.innerHTML=`<div class="row"><h2>${novo?'💸 Novo gasto':'✏️ Editar gasto'}</h2><button class="ib" type="button" data-close aria-label="Fechar">✕</button></div>
   <div class="money"><span>R$</span><input id="g_valor" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${x.valor!==''?esc(String(x.valor).replace('.',',')):''}" aria-label="Valor"><button type="button" class="mic hidden" id="mic" aria-label="Falar o gasto">🎤</button></div>
   <label class="l">Categoria</label>${chipRow('cat',CATS,x.cat)}
   <label class="l">Pagou com</label>${chipRow('forma',FORMAS,x.forma)}
@@ -260,14 +278,14 @@ function abrirGasto(x){
   <div><label class="l" for="g_data">Data</label><input class="f" id="g_data" type="date" value="${esc(x.data)}"></div>
   ${novo?`<div id="parcBox"><label class="l" for="g_parc">Parcelas</label><select class="f" id="g_parc">${Array.from({length:12},(_,i)=>`<option value="${i+1}">${i?i+1+'x':'À vista'}</option>`).join('')}</select></div>`:''}</div>
   <p class="sm mute hidden" id="dictTxt"></p>
-  <div class="acts">${novo?'':'<button type="button" class="sb del" data-delg>Excluir</button>'}<button class="pb" type="submit">Salvar</button></div>`;
+  <div class="acts">${novo?'':'<button type="button" class="sb del" data-delg>🗑️ Excluir</button>'}<button class="pb" type="submit">✅ Salvar</button></div>`;
   frm.onsubmit=e=>{e.preventDefault();
     const v=num($('#g_valor').value),cat=pick('cat')||'Outros',forma=pick('forma')||'Cartão',desc=$('#g_desc').value.trim(),data=$('#g_data').value||ymd(hoje());
     if(!(v>0)){$('#g_valor').focus();toast('Digite o valor');return}
     lastForma=forma;try{localStorage.setItem('fin.forma',forma)}catch(e){}
     const n=novo&&forma==='Cartão'?+$('#g_parc').value:1;
-    if(n>1){const p=Math.floor(v/n*100)/100;for(let i=0;i<n;i++)put('gastos',uid()+i,{data:addMonths(data,i),cat,forma,desc:(desc||cat)+` (${i+1}/${n})`,valor:i===n-1?Math.round((v-p*(n-1))*100)/100:p,ts:Date.now()});toast(`Salvo em ${n}x de ${brl(p)}`)}
-    else{put('gastos',novo?uid():x.id,{data,cat,forma,desc,valor:Math.round(v*100)/100,ts:x.ts||Date.now()});toast(novo?`${brl(v)} em ${cat}`:'Gasto atualizado')}
+    if(n>1){const p=Math.floor(v/n*100)/100;for(let i=0;i<n;i++)put('gastos',uid()+i,{data:addMonths(data,i),cat,forma,desc:(desc||cat)+` (${i+1}/${n})`,valor:i===n-1?Math.round((v-p*(n-1))*100)/100:p,ts:Date.now()});toast(`💳 Salvo em ${n}x de ${brl(p)}`)}
+    else{put('gastos',novo?uid():x.id,{data,cat,forma,desc,valor:Math.round(v*100)/100,ts:x.ts||Date.now()});toast(novo?`${ei(cat)} ${brl(v)} em ${cat}`:'✏️ Gasto atualizado')}
     stopDict();dlg.close();
   };
   const del_=frm.querySelector('[data-delg]');if(del_)del_.onclick=()=>{del('gastos',x,'Gasto');dlg.close()};
@@ -297,12 +315,12 @@ function stopDict(){if(ouvindo&&dict)dict.stop().catch(()=>{})}
 
 function abrirConta(k){
   const novo=!k;k=k||{nome:'',valor:'',dia:'',forma:'Pix'};
-  frm.innerHTML=`<div class="row"><h2>${novo?'Nova conta fixa':'Editar conta'}</h2><button class="ib" type="button" data-close aria-label="Fechar">✕</button></div>
+  frm.innerHTML=`<div class="row"><h2>${novo?'📅 Nova conta fixa':'✏️ Editar conta'}</h2><button class="ib" type="button" data-close aria-label="Fechar">✕</button></div>
   <label class="l" for="k_nome">Nome</label><input class="f" id="k_nome" value="${esc(k.nome)}" placeholder="Ex.: Internet" required>
   <div class="fl"><div><label class="l" for="k_valor">Valor</label><input class="f" id="k_valor" inputmode="decimal" value="${k.valor!==''?esc(String(k.valor).replace('.',',')):''}" placeholder="0,00"></div>
   <div><label class="l" for="k_dia">Vence dia</label><input class="f" id="k_dia" inputmode="numeric" value="${esc(k.dia)}" placeholder="Ex.: 10"></div></div>
   <label class="l">Paga com</label>${chipRow('kf',FORMAS_CONTA,k.forma)}
-  <div class="acts">${novo?'':'<button type="button" class="sb del" data-delk>Excluir</button>'}<button class="pb" type="submit">Salvar</button></div>`;
+  <div class="acts">${novo?'':'<button type="button" class="sb del" data-delk>🗑️ Excluir</button>'}<button class="pb" type="submit">✅ Salvar</button></div>`;
   frm.onsubmit=e=>{e.preventDefault();const nome=$('#k_nome').value.trim(),v=num($('#k_valor').value);
     if(!nome||!(v>=0)){toast('Preencha nome e valor');return}
     const dia=parseInt($('#k_dia').value)||null;put('contas',novo?uid():k.id,{nome,valor:Math.round(v*100)/100,dia,forma:pick('kf')||'Pix',pagos:k.pagos||{}});dlg.close()};
@@ -312,10 +330,10 @@ function abrirConta(k){
 function abrirMeta(m){
   const novo=!m;m=m||{nome:'',alvo:'',guardado:0,aporte:0};
   const f=(id,l,v)=>`<div><label class="l" for="${id}">${l}</label><input class="f" id="${id}" inputmode="decimal" value="${v!==''&&v!=null?esc(String(v).replace('.',',')):''}" placeholder="0,00"></div>`;
-  frm.innerHTML=`<div class="row"><h2>${novo?'Nova meta':'Editar meta'}</h2><button class="ib" type="button" data-close aria-label="Fechar">✕</button></div>
+  frm.innerHTML=`<div class="row"><h2>${novo?'🎯 Nova meta':'✏️ Editar meta'}</h2><button class="ib" type="button" data-close aria-label="Fechar">✕</button></div>
   <label class="l" for="m_nome">Nome</label><input class="f" id="m_nome" value="${esc(m.nome)}" placeholder="Ex.: Viagem" required>
   <div class="fl">${f('m_alvo','Valor alvo',m.alvo)}${f('m_guard','Já guardado',m.guardado)}${f('m_aporte','Aporte por mês',m.aporte)}</div>
-  <div class="acts">${novo?'':'<button type="button" class="sb del" data-delm>Excluir</button>'}<button class="pb" type="submit">Salvar</button></div>`;
+  <div class="acts">${novo?'':'<button type="button" class="sb del" data-delm>🗑️ Excluir</button>'}<button class="pb" type="submit">✅ Salvar</button></div>`;
   frm.onsubmit=e=>{e.preventDefault();const nome=$('#m_nome').value.trim();if(!nome){toast('Dê um nome à meta');return}
     const n=id=>{const v=num($(id).value);return isFinite(v)?v:0};
     put('metas',novo?uid():m.id,{nome,alvo:n('#m_alvo')||null,guardado:n('#m_guard'),aporte:n('#m_aporte'),ordem:m.ordem??Date.now()});dlg.close()};
@@ -324,16 +342,16 @@ function abrirMeta(m){
 }
 function abrirCfg(){
   const c=S.cfg,f=(id,l,v,ph)=>`<div><label class="l" for="${id}">${l}</label><input class="f" id="${id}" inputmode="decimal" value="${v!==''&&v!=null?esc(String(v).replace('.',',')):''}" placeholder="${ph||'0,00'}"></div>`;
-  frm.innerHTML=`<div class="row"><h2>Ajustes</h2><button class="ib" type="button" data-close aria-label="Fechar">✕</button></div>
+  frm.innerHTML=`<div class="row"><h2>⚙️ Ajustes</h2><button class="ib" type="button" data-close aria-label="Fechar">✕</button></div>
   <div class="fl">${f('c_renda','Renda do mês (líquida)',c.renda)}${f('c_teto','Teto da fatura do cartão',c.teto)}
   ${f('c_fecha','Cartão fecha no dia',c.fecha,'3')}${f('c_vence','Fatura vence no dia',c.vence,'10')}
   ${f('c_caix','Saldo da caixinha',c.caixinha)}${f('c_alelo','Saldo do Alelo',c.aleloSaldo)}</div>
   <p class="sm mute">Ao salvar o saldo do Alelo, os gastos no Alelo a partir de amanhã são descontados dele.</p>
-  <div class="acts"><button class="pb" type="submit">Salvar</button></div>`;
+  <div class="acts"><button class="pb" type="submit">✅ Salvar</button></div>`;
   frm.onsubmit=e=>{e.preventDefault();const n=id=>{const v=num($(id).value);return isFinite(v)?v:0};
     const alelo=n('#c_alelo'),p={renda:n('#c_renda'),teto:n('#c_teto'),fecha:Math.min(28,Math.max(1,Math.round(n('#c_fecha'))||3)),vence:Math.min(31,Math.max(1,Math.round(n('#c_vence'))||10)),caixinha:n('#c_caix')};
     if(alelo!==+c.aleloSaldo){p.aleloSaldo=alelo;p.aleloData=ymd(hoje())}
-    saveCfg(p);dlg.close();toast('Ajustes salvos')};
+    saveCfg(p);dlg.close();toast('⚙️ Ajustes salvos')};
   dlg.showModal();
 }
 
