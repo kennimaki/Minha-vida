@@ -106,6 +106,20 @@ dialog h2{font-size:18px;margin:0}
 details summary{cursor:pointer;font-weight:600;font-size:15px;min-height:28px;display:flex;align-items:center}
 .mt-head{display:flex;align-items:center;gap:12px}
 .hidden{display:none!important}
+button,.list li,[data-mt]{transition:transform .12s ease,background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+button:active{transform:scale(.95)}
+.pb:active,.fab:active,.add:active,.nota:active{transform:scale(.97)}
+.list li:active,[data-mt]:active{background:#f1f1f3}
+.pop{animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.88)}100%{transform:scale(1)}}
+.chk.pop{animation:popc .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes popc{0%{transform:scale(.6)}100%{transform:scale(1)}}
+nav button.pop svg.i{animation:pill .3s ease-out}
+nav button.pop{animation:none}
+@keyframes pill{0%{background:transparent;transform:scale(.8)}100%{transform:scale(1)}}
+.fab:hover{box-shadow:0 8px 26px rgba(17,18,20,.24)}
+.pb:hover{background:#2a2c30}
+@media(prefers-reduced-motion:reduce){button,.list li{transition:none}button:active,.pb:active,.fab:active,.add:active,.nota:active{transform:none}.pop,.chk.pop,nav button.pop svg.i{animation:none}}
 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--c,#52525b);background:color-mix(in srgb,var(--c,#52525b) 11%,#fff)}
 .ic svg.i{width:20px;height:20px}
 .pxi{width:22px;height:22px;display:block}
@@ -302,11 +316,13 @@ function render(){
   if(!(r.c&&r.g&&r.k&&r.m))return;
   const el=document.activeElement,id=el&&el.id,pos=el&&el.selectionStart;
   app.innerHTML=({inicio:vInicio,gastos:vGastos,contas:vContas,metas:vMetas})[S.view]();
+  if(S.popSel&&Date.now()<S.popAt){const n=app.querySelector(S.popSel);if(n)pop(n)}
   $('#fab').classList.remove('hidden');
   if(!S.anim){S.anim=1;document.body.classList.add('ul-on');setTimeout(()=>document.body.classList.remove('ul-on'),900)}
   if(id&&document.getElementById(id)&&id!=='')try{const n=document.getElementById(id);n.focus();if(pos!=null)n.setSelectionRange(pos,pos)}catch(e){}
 }
-function go(v){S.view=v;for(const b of document.querySelectorAll('#nav button'))b.classList.toggle('on',b.dataset.v===v);render();window.scrollTo(0,0)}
+function pop(n){n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');setTimeout(()=>n.classList.remove('pop'),400)}
+function go(v){S.view=v;for(const b of document.querySelectorAll('#nav button')){b.classList.toggle('on',b.dataset.v===v);if(b.dataset.v===v)pop(b)}render();window.scrollTo(0,0)}
 
 let tt;function toast(msg,undo){const t=$('#toast');t.innerHTML='<span></span>'+(undo?'<button type="button">Desfazer</button>':'');t.firstChild.textContent=msg;t.classList.remove('hidden');if(undo)t.querySelector('button').onclick=()=>{undo();t.classList.add('hidden')};clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hidden'),undo?6000:2500)}
 const col=n=>S.db.collection(S.base+'/'+n);
@@ -449,10 +465,10 @@ document.addEventListener('click',e=>{
   if(t.closest('#nav')&&t.dataset.v)return go(t.dataset.v);
   if(t.id==='fab')return abrirGasto();
   if(t.hasAttribute('data-close')){stopDict();return dlg.close()}
-  if(t.classList.contains('chip')&&t.parentElement.dataset.name){for(const b of t.parentElement.children)b.classList.toggle('on',b===t);return}
-  if(t.dataset.fc!==undefined){S.fcat=t.dataset.fc;return render()}
+  if(t.classList.contains('chip')&&t.parentElement.dataset.name){for(const b of t.parentElement.children)b.classList.toggle('on',b===t);pop(t);return}
+  if(t.dataset.fc!==undefined){S.fcat=t.dataset.fc;S.popAt=Date.now()+600;S.popSel='[data-fc="'+CSS.escape(t.dataset.fc)+'"]';return render()}
   if(t.dataset.m){S.ym=shiftYm(S.ym,+t.dataset.m);return render()}
-  if(t.dataset.pay){e.stopPropagation();const k=S.contas.find(x=>x.id===t.dataset.pay);if(!k)return;const ym=ymOf(hoje()),pg={...(k.pagos||{})},ia=!pago(k);pg[ym]=ia?Date.now():false;const{id,...d}=k;put('contas',id,{...d,pagos:pg});if(k.forma==='Pix')toast(ia?`Caixinha: −${brl(k.valor)} (${k.nome})`:`Caixinha: +${brl(k.valor)} de volta`);return}
+  if(t.dataset.pay){e.stopPropagation();S.popAt=Date.now()+600;S.popSel='[data-pay="'+CSS.escape(t.dataset.pay)+'"]';const k=S.contas.find(x=>x.id===t.dataset.pay);if(!k)return;const ym=ymOf(hoje()),pg={...(k.pagos||{})},ia=!pago(k);pg[ym]=ia?Date.now():false;const{id,...d}=k;put('contas',id,{...d,pagos:pg});if(k.forma==='Pix')toast(ia?`Caixinha: −${brl(k.valor)} (${k.nome})`:`Caixinha: +${brl(k.valor)} de volta`);return}
   if(t.dataset.g){const x=S.gastos.find(x=>x.id===t.dataset.g);if(x)abrirGasto(x);return}
   if(t.dataset.k){const k=S.contas.find(x=>x.id===t.dataset.k);if(k)abrirConta(k);return}
   if(t.dataset.mt){const m=S.metas.find(x=>x.id===t.dataset.mt);if(m)abrirMeta(m);return}
@@ -461,6 +477,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='busca'){S.q=e.target.value;render()}});
 let simT;document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.sim;if(!k)return;let v=num(e.target.value);if(!isFinite(v))return;if(k==='juros')v=v/100;clearTimeout(simT);simT=setTimeout(()=>saveCfg({sim:{...DEF.sim,...(S.cfg.sim||{}),[k]:v}}),200)});
 document.addEventListener('keydown',e=>{if(e.key==='n'&&!dlg.open&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&S.db){e.preventDefault();abrirGasto()}});
+document.addEventListener('touchstart',()=>{},{passive:true});
 dlg.addEventListener('close',()=>{stopDict();if(notaCtl){notaCtl.abort();notaCtl=null}});
 
 async function start(){
