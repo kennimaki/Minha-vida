@@ -182,7 +182,11 @@ function calc(ym){
   return{g,contas,contasCartao,ci,cartaoGastos,fatura,disp,gastoMes,sobra,diasMes,porCat,alelo:(+c.aleloSaldo||0)-aleloGasto,aleloMes:sum(g.filter(x=>x.forma==='Alelo'),x=>x.valor)};
 }
 const auto=k=>(k.forma==='Cartão'||k.forma==='Débito automático')&&k.dia&&k.dia<=hoje().getDate();
-const pago=k=>{const v=k.pagos&&k.pagos[ymOf(hoje())];return v===true||(v!==false&&!!auto(k))};
+const pago=k=>{const v=k.pagos&&k.pagos[ymOf(hoje())];return v===true||typeof v==='number'||(v!==false&&!!auto(k))};
+function caixAtual(){const t0=+S.cfg.caixinhaTs||0;
+  const g=sum(S.gastos.filter(x=>x.forma==='Pix'&&(+x.ts||0)>t0),x=>x.valor);
+  const k=sum(S.contas.filter(k=>k.forma==='Pix'),k=>Object.values(k.pagos||{}).filter(v=>typeof v==='number'&&v>t0).length*(+k.valor||0));
+  return (+S.cfg.caixinha||0)-g-k}
 
 function vInicio(){
   const r=calc(ymOf(hoje())),c=S.cfg,teto=+c.teto||0;
@@ -210,7 +214,7 @@ function vInicio(){
     <div><span>Renda do mês</span><strong>${brl(c.renda)}</strong></div>
     <div><span>Contas que ainda faltam</span><strong>${brl(falta)}</strong></div>
     <div><span>Folga do Pix</span><strong class="${folga<0?'neg':''}">${brl(folga)}</strong></div>
-    <div><span>Caixinha</span><strong>${brl(c.caixinha)}</strong></div>
+    <div><span>Caixinha</span><strong class="${caixAtual()<0?'neg':''}">${brl(caixAtual())}</strong></div>
     <div><span>Saldo Alelo</span><strong>${brl(r.alelo)}</strong></div>
    </div></section>
   <div class="grid two" style="margin-top:20px"><div class="grid">
@@ -347,7 +351,7 @@ function abrirGasto(x){
     lastForma=forma;try{localStorage.setItem('fin.forma',forma)}catch(e){}
     const n=novo&&forma==='Cartão'?+$('#g_parc').value:1;
     if(n>1){const p=Math.floor(v/n*100)/100;for(let i=0;i<n;i++)put('gastos',uid()+i,{data:addMonths(data,i),cat,forma,desc:(desc||cat)+` (${i+1}/${n})`,valor:i===n-1?Math.round((v-p*(n-1))*100)/100:p,ts:Date.now()});toast(`Salvo em ${n}x de ${brl(p)}`)}
-    else{put('gastos',novo?uid():x.id,{data,cat,forma,desc,valor:Math.round(v*100)/100,ts:x.ts||Date.now()});toast(novo?`${brl(v)} em ${cat}`:'Gasto atualizado')}
+    else{put('gastos',novo?uid():x.id,{data,cat,forma,desc,valor:Math.round(v*100)/100,ts:x.ts||Date.now()}).then(()=>setTimeout(()=>toast(novo?(forma==='Pix'?`${brl(v)} no Pix · caixinha agora ${brl(caixAtual())}`:`${brl(v)} em ${cat}`):'Gasto atualizado'),50))}
     stopDict();dlg.close();
   };
   const del_=frm.querySelector('[data-delg]');if(del_)del_.onclick=()=>{del('gastos',x,'Gasto');dlg.close()};
@@ -409,11 +413,11 @@ function abrirCfg(){
   frm.innerHTML=`<div class="row"><h2>Ajustes</h2><button class="ib" type="button" data-close aria-label="Fechar">✕</button></div>
   <div class="fl">${f('c_renda','Renda do mês (líquida)',c.renda)}${f('c_teto','Teto da fatura do cartão',c.teto)}
   ${f('c_fecha','Cartão fecha no dia',c.fecha,'3')}${f('c_vence','Fatura vence no dia',c.vence,'10')}
-  ${f('c_caix','Saldo da caixinha',c.caixinha)}${f('c_alelo','Saldo do Alelo',c.aleloSaldo)}</div>
-  <p class="sm mute">Ao salvar o saldo do Alelo, os gastos no Alelo a partir de amanhã são descontados dele.</p>
+  ${f('c_caix','Saldo da caixinha (hoje)',(Math.round(caixAtual()*100)/100))}${f('c_alelo','Saldo do Alelo',c.aleloSaldo)}</div>
+  <p class="sm mute">A caixinha desconta sozinha tudo o que você paga no Pix (gastos e contas). Se o saldo no banco estiver diferente, corrija aqui. Ao salvar o saldo do Alelo, os gastos no Alelo a partir de amanhã são descontados dele.</p>
   <div class="acts"><button class="pb" type="submit">Salvar</button></div>`;
   frm.onsubmit=e=>{e.preventDefault();const n=id=>{const v=num($(id).value);return isFinite(v)?v:0};
-    const alelo=n('#c_alelo'),p={renda:n('#c_renda'),teto:n('#c_teto'),fecha:Math.min(28,Math.max(1,Math.round(n('#c_fecha'))||3)),vence:Math.min(31,Math.max(1,Math.round(n('#c_vence'))||10)),caixinha:n('#c_caix')};
+    const alelo=n('#c_alelo'),p={renda:n('#c_renda'),teto:n('#c_teto'),fecha:Math.min(28,Math.max(1,Math.round(n('#c_fecha'))||3)),vence:Math.min(31,Math.max(1,Math.round(n('#c_vence'))||10)),};const cx=n('#c_caix');if(Math.abs(cx-caixAtual())>0.004){p.caixinha=cx;p.caixinhaTs=Date.now()}
     if(alelo!==+c.aleloSaldo){p.aleloSaldo=alelo;p.aleloData=ymd(hoje())}
     saveCfg(p);dlg.close();toast('Ajustes salvos')};
   dlg.showModal();
@@ -427,7 +431,7 @@ document.addEventListener('click',e=>{
   if(t.classList.contains('chip')&&t.parentElement.dataset.name){for(const b of t.parentElement.children)b.classList.toggle('on',b===t);return}
   if(t.dataset.fc!==undefined){S.fcat=t.dataset.fc;return render()}
   if(t.dataset.m){S.ym=shiftYm(S.ym,+t.dataset.m);return render()}
-  if(t.dataset.pay){e.stopPropagation();const k=S.contas.find(x=>x.id===t.dataset.pay);if(!k)return;const ym=ymOf(hoje()),pg={...(k.pagos||{})};pg[ym]=!pago(k);const{id,...d}=k;put('contas',id,{...d,pagos:pg});return}
+  if(t.dataset.pay){e.stopPropagation();const k=S.contas.find(x=>x.id===t.dataset.pay);if(!k)return;const ym=ymOf(hoje()),pg={...(k.pagos||{})},ia=!pago(k);pg[ym]=ia?Date.now():false;const{id,...d}=k;put('contas',id,{...d,pagos:pg});if(k.forma==='Pix')toast(ia?`Caixinha: −${brl(k.valor)} (${k.nome})`:`Caixinha: +${brl(k.valor)} de volta`);return}
   if(t.dataset.g){const x=S.gastos.find(x=>x.id===t.dataset.g);if(x)abrirGasto(x);return}
   if(t.dataset.k){const k=S.contas.find(x=>x.id===t.dataset.k);if(k)abrirConta(k);return}
   if(t.dataset.mt){const m=S.metas.find(x=>x.id===t.dataset.mt);if(m)abrirMeta(m);return}
