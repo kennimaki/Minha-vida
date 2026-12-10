@@ -211,7 +211,6 @@ function vInicio(){
    ${total?`<div class="stack" aria-hidden="true">${segs.map(x=>`<i style="width:${x.v/total*100}%;background:${x.c}"></i>`).join('')}</div>
    <div class="legend">${segs.map(x=>`<span><b style="background:${x.c}"></b>${esc(x.l)} <strong class="num" style="color:var(--ink)">${brl(x.v)}</strong></span>`).join('')}</div>`:'<p class="empty">Nada saiu ainda este mês.</p>'}
    <div class="tiles">
-    <div><span>Renda do mês</span><strong>${brl(c.renda)}</strong></div>
     <div><span>Contas que ainda faltam</span><strong>${brl(falta)}</strong></div>
     <div><span>Folga do Pix</span><strong class="${folga<0?'neg':''}">${brl(folga)}</strong></div>
     <div><span>Caixinha</span><strong class="${caixAtual()<0?'neg':''}">${brl(caixAtual())}</strong></div>
