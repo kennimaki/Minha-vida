@@ -1,4 +1,4 @@
-# Minha-vida
+# Gestão financeira pessoal
 
 **Finanças pessoais**: controle do mês com lançamento rápido de gastos, sobra do mês,
 fatura do cartão com teto, contas fixas e metas.
