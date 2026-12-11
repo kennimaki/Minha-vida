@@ -201,6 +201,7 @@ const shiftYm=(ym,k)=>{const[a,b]=ym.split('-').map(Number);return ymOf(new Date
 const addMonths=(s,k)=>{const d=toD(s);const t=new Date(d.getFullYear(),d.getMonth()+k,1);const last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(d.getDate(),last));return ymd(t)};
 const dm=s=>{const d=toD(s);return pad(d.getDate())+'/'+pad(d.getMonth()+1)};
 const num=v=>{if(typeof v==='number')return v;let s=String(v||'').replace(/R\$|\s/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isFinite(n)?n:NaN};
+const fmtC=v=>(+v>0)?new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(+v):'';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const sum=(a,f)=>a.reduce((t,x)=>t+(+f(x)||0),0);
 S.ym=ymOf(hoje());
@@ -362,7 +363,7 @@ Regras:
     const r=await sample.json(prompt,{images:[file],signal:ctl.signal});
     if(ctl!==notaCtl||!dlg.open)return;
     if(!r||typeof r!=='object'||r.ok===false){msg('Não consegui ler: '+String(r&&r.motivo||'a foto não parece uma nota.')+' Tente outra foto.','err');return}
-    const v=num(r.valor);if(v>0)$('#g_valor').value=v.toFixed(2).replace('.',',');
+    const v=num(r.valor);if(v>0)$('#g_valor').value=fmtC(v);
     if(r.descricao)$('#g_desc').value=String(r.descricao).slice(0,80);
     const d=String(r.data||'');if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=ymd(new Date(Date.now()+864e5))&&d>='2000-01-01')$('#g_data').value=d;
     const cat=CATS.find(c=>c===r.categoria),forma=FORMAS.find(f=>String(r.forma||'').startsWith(f));
@@ -384,7 +385,7 @@ function abrirGasto(x){
   <div class="row"><button type="button" class="gal" id="galBtn">ou escolher foto da galeria</button></div>
   <input type="file" id="notaCam" accept="image/*" capture="environment" hidden><input type="file" id="notaGal" accept="image/*" hidden>
   <p class="nst hidden" id="notaSt" role="status"></p>`:''}
-  <div class="money"><span>R$</span><input id="g_valor" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${x.valor!==''?esc(String(x.valor).replace('.',',')):''}" aria-label="Valor"><button type="button" class="mic hidden" id="mic" aria-label="Falar o gasto"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></div>
+  <div class="money"><span>R$</span><input id="g_valor" class="cents" inputmode="numeric" autocomplete="off" placeholder="0,00" value="${esc(fmtC(x.valor))}" aria-label="Valor"><button type="button" class="mic hidden" id="mic" aria-label="Falar o gasto"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></div>
   <label class="l">Categoria</label>${chipRow('cat',CATS,x.cat)}
   <label class="l">Pagou com</label>${chipRow('forma',FORMAS,x.forma)}
   <div class="fl"><div><label class="l" for="g_desc">Descrição (opcional)</label><input class="f" id="g_desc" value="${esc(x.desc)}" placeholder="Ex.: pão, gasolina"></div>
@@ -420,7 +421,7 @@ function parseFala(t){
   return out;
 }
 function aplicaFala(t){const p=parseFala(t),tx=$('#dictTxt');if(tx){tx.textContent='Ouvi: “'+t+'”';tx.classList.remove('hidden')}
-  if(p.valor)$('#g_valor').value=String(p.valor).replace('.',',');
+  if(p.valor)$('#g_valor').value=fmtC(p.valor);
   for(const[n,v]of[['cat',p.cat],['forma',p.forma]])if(v)for(const b of frm.querySelectorAll(`[data-name="${n}"] .chip`))b.classList.toggle('on',b.dataset.o===v);
   if(p.desc&&!$('#g_desc').value)$('#g_desc').value=p.desc[0].toUpperCase()+p.desc.slice(1);
   const pb=$('#parcBox');if(pb)pb.classList.toggle('hidden',pick('forma')!=='Cartão');}
@@ -432,7 +433,7 @@ function abrirConta(k){
   const novo=!k;k=k||{nome:'',valor:'',dia:'',forma:'Pix'};
   frm.innerHTML=`<div class="row"><h2>${novo?'Nova conta fixa':'Editar conta'}</h2><button class="ib" type="button" data-close aria-label="Fechar">✕</button></div>
   <label class="l" for="k_nome">Nome</label><input class="f" id="k_nome" value="${esc(k.nome)}" placeholder="Ex.: Internet" required>
-  <div class="fl"><div><label class="l" for="k_valor">Valor</label><input class="f" id="k_valor" inputmode="decimal" value="${k.valor!==''?esc(String(k.valor).replace('.',',')):''}" placeholder="0,00"></div>
+  <div class="fl"><div><label class="l" for="k_valor">Valor</label><input class="f cents" id="k_valor" inputmode="numeric" value="${esc(fmtC(k.valor))}" placeholder="0,00"></div>
   <div><label class="l" for="k_dia">Vence dia</label><input class="f" id="k_dia" inputmode="numeric" value="${esc(k.dia)}" placeholder="Ex.: 10"></div></div>
   <label class="l">Paga com</label>${chipRow('kf',FORMAS_CONTA,k.forma)}
   <div class="acts">${novo?'':'<button type="button" class="sb del" data-delk>Excluir</button>'}<button class="pb" type="submit">Salvar</button></div>`;
@@ -444,7 +445,7 @@ function abrirConta(k){
 }
 function abrirMeta(m){
   const novo=!m;m=m||{nome:'',alvo:'',guardado:0,aporte:0};
-  const f=(id,l,v)=>`<div><label class="l" for="${id}">${l}</label><input class="f" id="${id}" inputmode="decimal" value="${v!==''&&v!=null?esc(String(v).replace('.',',')):''}" placeholder="0,00"></div>`;
+  const f=(id,l,v)=>`<div><label class="l" for="${id}">${l}</label><input class="f cents" id="${id}" inputmode="numeric" value="${esc(fmtC(v))}" placeholder="0,00"></div>`;
   frm.innerHTML=`<div class="row"><h2>${novo?'Nova meta':'Editar meta'}</h2><button class="ib" type="button" data-close aria-label="Fechar">✕</button></div>
   <label class="l" for="m_nome">Nome</label><input class="f" id="m_nome" value="${esc(m.nome)}" placeholder="Ex.: Viagem" required>
   <div class="fl">${f('m_alvo','Valor alvo',m.alvo)}${f('m_guard','Já guardado',m.guardado)}${f('m_aporte','Aporte por mês',m.aporte)}</div>
@@ -456,7 +457,7 @@ function abrirMeta(m){
   dlg.showModal();
 }
 function abrirCfg(){
-  const c=S.cfg,f=(id,l,v,ph)=>`<div><label class="l" for="${id}">${l}</label><input class="f" id="${id}" inputmode="decimal" value="${v!==''&&v!=null?esc(String(v).replace('.',',')):''}" placeholder="${ph||'0,00'}"></div>`;
+  const c=S.cfg,f=(id,l,v,ph)=>`<div><label class="l" for="${id}">${l}</label><input class="f${ph?'':' cents'}" id="${id}" inputmode="numeric" value="${ph?(v!=null?esc(v):''):esc(fmtC(v))}" placeholder="${ph||'0,00'}"></div>`;
   frm.innerHTML=`<div class="row"><h2>Ajustes</h2><button class="ib" type="button" data-close aria-label="Fechar">✕</button></div>
   <div class="fl">${f('c_renda','Renda do mês (líquida)',c.renda)}${f('c_teto','Teto da fatura do cartão',c.teto)}
   ${f('c_fecha','Cartão fecha no dia',c.fecha,'3')}${f('c_vence','Fatura vence no dia',c.vence,'10')}
@@ -484,7 +485,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.mt){const m=S.metas.find(x=>x.id===t.dataset.mt);if(m)abrirMeta(m);return}
   const a=t.dataset.a;if(a==='tema'){setTema(escuro()?'claro':'escuro',true);render();return}if(a==='cfg')abrirCfg();if(a==='novaConta')abrirConta();if(a==='novaMeta')abrirMeta();
 });
-document.addEventListener('input',e=>{if(e.target.id==='busca'){S.q=e.target.value;render()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('cents')){const d=t.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,11);t.value=d?fmtC(+d/100):'';try{t.setSelectionRange(t.value.length,t.value.length)}catch(_){}return}if(e.target.id==='busca'){S.q=e.target.value;render()}});
 let simT;document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.sim;if(!k)return;let v=num(e.target.value);if(!isFinite(v))return;if(k==='juros')v=v/100;clearTimeout(simT);simT=setTimeout(()=>saveCfg({sim:{...DEF.sim,...(S.cfg.sim||{}),[k]:v}}),200)});
 document.addEventListener('keydown',e=>{if(e.key==='n'&&!dlg.open&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&S.db){e.preventDefault();abrirGasto()}});
 document.addEventListener('touchstart',()=>{},{passive:true});
