@@ -62,6 +62,7 @@ h2{font-size:15px;margin:0 0 12px;font-weight:600;letter-spacing:-.01em}
 .day{font-size:13px;color:var(--mute);font-weight:600;margin:18px 0 0;padding:8px 0 6px;position:sticky;top:0;background:var(--app);z-index:1}
 .chk{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--soft2);display:grid;place-items:center;flex:none;background:transparent;cursor:pointer;font-size:14px;font-weight:700}
 .chk.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.isen{font-size:12.5px;color:#22c55e;margin-top:2px}
 .paid .d,.paid .num{color:var(--soft);text-decoration:line-through}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer;font-size:15px;font-weight:500;color:var(--ink)}
@@ -222,22 +223,24 @@ function ciclo(){
 function calc(ym){
   const c=S.cfg,g=S.gastos.filter(x=>x.data&&x.data.startsWith(ym));
   const semAlelo=g.filter(x=>x.forma!=='Alelo');
-  const contas=sum(S.contas,x=>x.valor),contasCartao=sum(S.contas.filter(x=>x.forma==='Cartão'),x=>x.valor);
+  const contas=sum(S.contas,x=>vk(x)),contasCartao=sum(S.contas.filter(x=>x.forma==='Cartão'),x=>vk(x));
   const ci=ciclo(),noCiclo=S.gastos.filter(x=>x.forma==='Cartão'&&x.data>=ci.ini&&x.data<=ci.fim);
   const cartaoGastos=sum(noCiclo,x=>x.valor),fatura=contasCartao+cartaoGastos,disp=(+c.teto||0)-fatura;
   const hj=ymd(hoje()),cobrada=k=>{if(!k.dia)return false;for(let d=new Date(ci.ini+'T12:00');ymd(d)<=ci.fim;d.setDate(d.getDate()+1))if(d.getDate()===+k.dia)return ymd(d)<=hj;return false};
-  const faturaAtual=sum(noCiclo.filter(x=>x.data<=hj),x=>x.valor)+sum(S.contas.filter(x=>x.forma==='Cartão'&&cobrada(x)),x=>x.valor);
+  const faturaAtual=sum(noCiclo.filter(x=>x.data<=hj),x=>x.valor)+sum(S.contas.filter(x=>x.forma==='Cartão'&&cobrada(x)),x=>vk(x));
   const gastoMes=sum(semAlelo,x=>x.valor),sobra=(+c.renda||0)-contas-gastoMes;
   const t=hoje(),fimMes=new Date(t.getFullYear(),t.getMonth()+1,0),diasMes=fimMes.getDate()-t.getDate()+1;
   const porCat={};for(const x of g)porCat[x.cat||'Outros']=(porCat[x.cat||'Outros']||0)+(+x.valor||0);
   const aleloGasto=sum(S.gastos.filter(x=>x.forma==='Alelo'&&(!c.aleloData||x.data>c.aleloData)),x=>x.valor);
   return{g,contas,contasCartao,ci,cartaoGastos,fatura,faturaAtual,disp,gastoMes,sobra,diasMes,porCat,alelo:(+c.aleloSaldo||0)-aleloGasto,aleloMes:sum(g.filter(x=>x.forma==='Alelo'),x=>x.valor)};
 }
+const isen=(k,ym=ymOf(hoje()))=>!!(k.isencoes&&k.isencoes[ym]);
+const vk=(k,ym)=>isen(k,ym)?0:(+k.valor||0);
 const auto=k=>(k.forma==='Cartão'||k.forma==='Débito automático')&&k.dia&&k.dia<=hoje().getDate();
-const pago=k=>{const v=k.pagos&&k.pagos[ymOf(hoje())];return v===true||typeof v==='number'||(v!==false&&!!auto(k))};
+const pago=k=>{if(isen(k))return true;const v=k.pagos&&k.pagos[ymOf(hoje())];return v===true||typeof v==='number'||(v!==false&&!!auto(k))};
 function caixAtual(){const t0=+S.cfg.caixinhaTs||0;
   const g=sum(S.gastos.filter(x=>x.forma==='Pix'&&(+x.ts||0)>t0),x=>x.valor);
-  const k=sum(S.contas.filter(k=>k.forma==='Pix'),k=>Object.values(k.pagos||{}).filter(v=>typeof v==='number'&&v>t0).length*(+k.valor||0));
+  const k=sum(S.contas.filter(k=>k.forma==='Pix'),k=>sum(Object.entries(k.pagos||{}).filter(([,v])=>typeof v==='number'&&v>t0),([ym])=>vk(k,ym)));
   return (+S.cfg.caixinha||0)-g-k}
 
 function vInicio(){
@@ -252,10 +255,10 @@ function vInicio(){
   const FS=['Pix','Cartão','Débito','Dinheiro','Boleto','Alelo'],LB={Pix:'Pix','Cartão':'cartão','Débito':'débito',Dinheiro:'dinheiro',Boleto:'boleto',Alelo:'Alelo'};
   const COL={Pix:['#00a99d','#86e3da'],'Cartão':['#6d28d9','#c4b5fd'],'Débito':['#1d4ed8','#93c5fd'],Dinheiro:['#15803d','#86efac'],Boleto:['#52525b','#d4d4d8'],Alelo:['#c2410c','#fdba74']};
   const ks=S.contas.filter(saiu),gs=r.g.filter(x=>x.data<=hj),segs=[],porF={};
-  for(const f of FS){const v=sum(ks.filter(k=>grp(k.forma)===f),k=>k.valor);if(v>0)segs.push({l:'Contas fixas no '+LB[f],v,c:COL[f][0]});porF[f]=v}
+  for(const f of FS){const v=sum(ks.filter(k=>grp(k.forma)===f),k=>vk(k));if(v>0)segs.push({l:'Contas fixas no '+LB[f],v,c:COL[f][0]});porF[f]=v}
   for(const f of FS){const v=sum(gs.filter(x=>x.forma===f),x=>x.valor);if(v>0)segs.push({l:f==='Alelo'?'Alelo':'Dia a dia no '+LB[f],v,c:COL[f][f==='Alelo'?0:1]});porF[f]+=v}
-  const total=sum(segs,x=>x.v),falta=sum(S.contas.filter(k=>!saiu(k)),k=>k.valor);
-  const folga=(+c.renda||0)-sum(S.contas.filter(k=>k.forma!=='Cartão'),k=>k.valor)-teto-sum(r.g.filter(x=>x.forma!=='Cartão'&&x.forma!=='Alelo'),x=>x.valor);
+  const total=sum(segs,x=>x.v),falta=sum(S.contas.filter(k=>!saiu(k)),k=>vk(k));
+  const folga=(+c.renda||0)-sum(S.contas.filter(k=>k.forma!=='Cartão'),k=>vk(k))-teto-sum(r.g.filter(x=>x.forma!=='Cartão'&&x.forma!=='Alelo'),x=>x.valor);
   return `<div class="top"><h1>${esc(MES[hoje().getMonth()][0].toUpperCase()+MES[hoje().getMonth()].slice(1))}</h1><div class="tema">${olhoBtn()}<button class="ib" type="button" data-a="tema" aria-label="${escuro()?'Modo claro':'Modo noturno'}">${escuro()?'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>'}</button><button class="ib" type="button" data-a="cfg" aria-label="Ajustes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div></div>
   ${!c.renda?`<div class="note">Comece pelos <b>Ajustes</b> (ícone no canto de cima): renda do mês e teto do cartão.</div>`:''}
   <section class="slab"><div class="lab">Tudo o que já saiu este mês</div><div class="big">${brl(total)}</div>
@@ -284,7 +287,7 @@ function vInicio(){
   </div></div>`;
 }
 function gastoLi(x){return `<li data-g="${esc(x.id)}">${icb(CAT,x.cat)}<div class="grow"><div class="d">${esc(x.desc||x.cat)}</div><div class="sm mute">${esc(x.forma)} · ${dm(x.data)}</div></div><span class="num">${brl(x.valor)}</span></li>`}
-function contaLi(k){const p=pago(k);return `<li data-k="${esc(k.id)}" class="${p?'paid':''}"><button type="button" class="chk${p?' on':''}" data-pay="${esc(k.id)}" aria-label="${p?'Desmarcar':'Marcar'} como paga">${p?'✓':''}</button>${icb(FOR,k.forma)}<div class="grow"><div class="d">${esc(k.nome)}</div><div class="sm mute">${k.dia?'dia '+esc(k.dia)+' · ':''}${esc(k.forma)}${p&&auto(k)&&!(k.pagos&&k.pagos[ymOf(hoje())])?' · cobrada automaticamente':''}</div></div><span class="num">${brl(k.valor)}</span></li>`}
+function contaLi(k){const p=pago(k),is=isen(k);return `<li data-k="${esc(k.id)}" class="${p?'paid':''}">${is?'<span class="chk on" aria-hidden="true">✓</span>':`<button type="button" class="chk${p?' on':''}" data-pay="${esc(k.id)}" aria-label="${p?'Desmarcar':'Marcar'} como paga">${p?'✓':''}</button>`}${icb(FOR,k.forma)}<div class="grow"><div class="d">${esc(k.nome)}</div><div class="sm mute">${k.dia?'dia '+esc(k.dia)+' · ':''}${esc(k.forma)}${!is&&p&&auto(k)&&!(k.pagos&&k.pagos[ymOf(hoje())])?' · cobrada automaticamente':''}</div>${is?`<div class="isen">Isenta este mês · ${esc(k.isencoes[ymOf(hoje())])}</div>`:''}</div><span class="num">${brl(k.valor)}</span></li>`}
 
 function vGastos(){
   const q=S.q.trim().toLowerCase();
@@ -444,10 +447,12 @@ function abrirConta(k){
   <div class="fl"><div><label class="l" for="k_valor">Valor</label><input class="f cents" id="k_valor" inputmode="numeric" value="${esc(fmtC(k.valor))}" placeholder="0,00"></div>
   <div><label class="l" for="k_dia">Vence dia</label><input class="f" id="k_dia" inputmode="numeric" value="${esc(k.dia)}" placeholder="Ex.: 10"></div></div>
   <label class="l">Paga com</label>${chipRow('kf',FORMAS_CONTA,k.forma)}
+  <label class="l" for="k_isen">Isenção em ${esc(ymLabel(ymOf(hoje())))} (opcional)</label><input class="f" id="k_isen" value="${esc((k.isencoes||{})[ymOf(hoje())]||'')}" placeholder="Ex.: taxa isenta pelo banco">
   <div class="acts">${novo?'':'<button type="button" class="sb del" data-delk>Excluir</button>'}<button class="pb" type="submit">Salvar</button></div>`;
   frm.onsubmit=e=>{e.preventDefault();const nome=$('#k_nome').value.trim(),v=num($('#k_valor').value);
     if(!nome||!(v>=0)){toast('Preencha nome e valor');return}
-    const dia=parseInt($('#k_dia').value)||null;put('contas',novo?uid():k.id,{nome,valor:Math.round(v*100)/100,dia,forma:pick('kf')||'Pix',pagos:k.pagos||{}});dlg.close()};
+    const dia=parseInt($('#k_dia').value)||null,ym=ymOf(hoje()),ise={...(k.isencoes||{})},ob=$('#k_isen').value.trim();if(ob)ise[ym]=ob;else delete ise[ym];
+    put('contas',novo?uid():k.id,{nome,valor:Math.round(v*100)/100,dia,forma:pick('kf')||'Pix',pagos:k.pagos||{},isencoes:ise});dlg.close()};
   const d=frm.querySelector('[data-delk]');if(d)d.onclick=()=>{del('contas',k,'Conta');dlg.close()};
   dlg.showModal();
 }
