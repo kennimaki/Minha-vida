@@ -46,6 +46,7 @@ h2{font-size:15px;margin:0 0 12px;font-weight:600;letter-spacing:-.01em}
 .legend b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:10px;margin-top:16px}
 .kv div{padding:0}
+.kv2{grid-template-columns:1fr 1fr;row-gap:14px}
 .kv span{display:block;font-size:13px;color:var(--mute)}
 .kv strong{font-size:19px;font-weight:600;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .kv .box{padding:14px 16px}
@@ -224,11 +225,13 @@ function calc(ym){
   const contas=sum(S.contas,x=>x.valor),contasCartao=sum(S.contas.filter(x=>x.forma==='Cartão'),x=>x.valor);
   const ci=ciclo(),noCiclo=S.gastos.filter(x=>x.forma==='Cartão'&&x.data>=ci.ini&&x.data<=ci.fim);
   const cartaoGastos=sum(noCiclo,x=>x.valor),fatura=contasCartao+cartaoGastos,disp=(+c.teto||0)-fatura;
+  const hj=ymd(hoje()),cobrada=k=>{if(!k.dia)return false;for(let d=new Date(ci.ini+'T12:00');ymd(d)<=ci.fim;d.setDate(d.getDate()+1))if(d.getDate()===+k.dia)return ymd(d)<=hj;return false};
+  const faturaAtual=sum(noCiclo.filter(x=>x.data<=hj),x=>x.valor)+sum(S.contas.filter(x=>x.forma==='Cartão'&&cobrada(x)),x=>x.valor);
   const gastoMes=sum(semAlelo,x=>x.valor),sobra=(+c.renda||0)-contas-gastoMes;
   const t=hoje(),fimMes=new Date(t.getFullYear(),t.getMonth()+1,0),diasMes=fimMes.getDate()-t.getDate()+1;
   const porCat={};for(const x of g)porCat[x.cat||'Outros']=(porCat[x.cat||'Outros']||0)+(+x.valor||0);
   const aleloGasto=sum(S.gastos.filter(x=>x.forma==='Alelo'&&(!c.aleloData||x.data>c.aleloData)),x=>x.valor);
-  return{g,contas,contasCartao,ci,cartaoGastos,fatura,disp,gastoMes,sobra,diasMes,porCat,alelo:(+c.aleloSaldo||0)-aleloGasto,aleloMes:sum(g.filter(x=>x.forma==='Alelo'),x=>x.valor)};
+  return{g,contas,contasCartao,ci,cartaoGastos,fatura,faturaAtual,disp,gastoMes,sobra,diasMes,porCat,alelo:(+c.aleloSaldo||0)-aleloGasto,aleloMes:sum(g.filter(x=>x.forma==='Alelo'),x=>x.valor)};
 }
 const auto=k=>(k.forma==='Cartão'||k.forma==='Débito automático')&&k.dia&&k.dia<=hoje().getDate();
 const pago=k=>{const v=k.pagos&&k.pagos[ymOf(hoje())];return v===true||typeof v==='number'||(v!==false&&!!auto(k))};
@@ -270,7 +273,7 @@ function vInicio(){
     <div class="row"><span>Disponível</span><span class="num ${over?'neg':'pos'}" style="font-size:24px">${brl(r.disp)}</span></div>
     <div class="meter" aria-hidden="true"><i class="a" style="width:${pA}%"></i><i class="${over?'over':'b'}" style="width:${over?100-pA:pB}%"></i></div>
     <div class="legend"><span><b style="background:#c4b5fd"></b>Fixas ${brl(r.contasCartao)}</span><span><b style="background:#6d28d9"></b>Compras ${brl(r.cartaoGastos)}</span><span>Teto ${brl(teto)}</span></div>
-    <div class="kv"><div><span>Pode gastar por dia</span><strong>${brl(Math.max(0,r.disp/Math.max(1,r.ci.dias)))}</strong></div><div><span>Fecha em</span><strong>${r.ci.dias} ${r.ci.dias===1?'dia':'dias'}</strong></div><div><span>Previsão da fatura</span><strong>${brl(r.fatura)}</strong></div></div>
+    <div class="kv kv2"><div><span>Fatura atual</span><strong>${brl(r.faturaAtual)}</strong></div><div><span>Previsão da fatura</span><strong>${brl(r.fatura)}</strong></div><div><span>Pode gastar por dia</span><strong>${brl(Math.max(0,r.disp/Math.max(1,r.ci.dias)))}</strong></div><div><span>Fecha em</span><strong>${r.ci.dias} ${r.ci.dias===1?'dia':'dias'}</strong></div></div>
     <p class="sm mute" style="margin:10px 0 0">Compras de ${dm(r.ci.ini)} a ${dm(r.ci.fim)}</p></section>
    <section class="box"><div class="row"><h2>Contas a pagar</h2><span class="sm mute">${prox.length} de ${S.contas.length}</span></div>
     ${prox.length?`<ul class="list">${prox.slice(0,5).map(contaLi).join('')}</ul>`:`<p class="empty">Tudo pago este mês!</p>`}</section>
