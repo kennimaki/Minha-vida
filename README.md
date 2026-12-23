@@ -1,8 +1,17 @@
-# Gestão financeira pessoal
+# Minha vida
+
+App pessoal dividido em módulos. A página inicial (`index.html`) tem um cartão para cada
+módulo, que abre o app daquele módulo no claude.ai:
+
+- **Finanças** (`financas/index.html`)
+- **Jiu-jitsu**: Caderno de posições (artifact no claude.ai)
+- **Inglês**: Inglês do meu feed (artifact no claude.ai)
+
+## Finanças
 
 **Finanças pessoais**: controle do mês com lançamento rápido de gastos, sobra do mês,
 fatura do cartão com teto, contas fixas e metas.
 
-A página (`index.html`) roda como artifact no claude.ai, onde os dados ficam salvos
+A página (`financas/index.html`) roda como artifact no claude.ai, onde os dados ficam salvos
 na nuvem e sincronizam entre celular e computador. Aberta fora do claude.ai, ela
 apenas avisa que precisa ser usada por lá.
