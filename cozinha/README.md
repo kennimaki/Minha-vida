@@ -11,7 +11,7 @@ e com peças que dê para montar em casa com MDF já cortado.
 ## O que muda
 
 - A geladeira vai para o canto da parede da pia, onde fica o micro-ondas.
-- O fogão sai e entra um cooktop de embutir na bancada.
+- O fogão sai e entra um cooktop a gás, de embutir na bancada.
 - Entra um forno elétrico de bancada, no nicho acima da mesa, junto da air fryer.
 - O micro-ondas vai para um nicho alto na parede da pia, acima da bancada livre, porque não cabe ao lado do forno.
 - Bancada, gabinetes, gaveteiro e armários suspensos são novos. A torre do projeto anterior sai.
@@ -51,7 +51,7 @@ precisar de tomada, ponto de gás ou circuito para o cooktop, a ser feito por pr
 | D | Armário do cooktop | 66 × 68 × 35 | 172 |
 | E | Gabinete da pia | 67 × 87 × 56 | 0 |
 | F | Gaveteiro | 32 × 87 × 56 | 0 |
-| G | Gabinete do cooktop, com dois gavetões | 66 × 87 × 56 | 0 |
+| G | Gabinete do cooktop, com portas e respiros para o gás | 66 × 87 × 56 | 0 |
 | H | Nicho dos eletros | 110 × 55 × 45 | 130 |
 | I | Armário da mesa | 110 × 55 × 35 | 185 |
 | J | Ligação do L, acima da porta da geladeira | 78 × 58 × 35 | 182 |
@@ -60,7 +60,7 @@ precisar de tomada, ponto de gás ou circuito para o cooktop, a ser feito por pr
 
 No canto do B, uns 37 cm ficam atrás do J: o acesso é pela porta do B, esticando o braço.
 
-## Tomadas (cm)
+## Tomadas e gás (cm)
 
 Existentes, marcadas pelo dono na página:
 
@@ -72,7 +72,7 @@ Existentes, marcadas pelo dono na página:
 
 Na parede da entrada, a distância conta a partir da parede da mesa.
 
-A criar, em posições de partida para o eletricista confirmar:
+A criar, em posições de partida para o eletricista e o instalador de gás confirmarem:
 
 | Uso | Parede | Do canto | Do chão | Onde |
 | --- | --- | --- | --- | --- |
@@ -81,12 +81,14 @@ A criar, em posições de partida para o eletricista confirmar:
 | Air fryer | Mesa | 211 | 160 | No nicho H |
 | Cooktop | Pia | 180 | 60 | Atrás do módulo G |
 | Bancada | Pia | 152 | 110 | Acima da bancada livre |
+| Ponto de gás com registro | Pia | 225 | 50 | Dentro do módulo G, ao alcance pela porta |
 
 ## Antes de cortar ou comprar
 
 - [ ] Medir tudo com trena
 - [ ] Medidas da geladeira, lado da dobradiça e folgas do manual
-- [ ] Cooktop a gás ou indução, com recorte e distâncias do manual
+- [ ] Modelo do cooktop a gás, com recorte, distâncias e ventilação do manual
+- [ ] Gás de botijão ou encanado, e onde está o ponto do fogão atual
 - [ ] Forno: modelo, medidas e folgas do manual
 - [ ] Micro-ondas: medidas, folgas do manual e distância do cooktop
 - [ ] Circuito elétrico para forno, air fryer e micro-ondas, com um eletricista
