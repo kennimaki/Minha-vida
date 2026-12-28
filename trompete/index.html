@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Trompete 3D</title>
-<meta name="claude:search" content="Trompete virtual em 3D para tocar com o teclado do computador ou com os dedos no celular. J, K e L são os pistos, espaço sopra o ar, 1 a 4 sobem oitavas; cada combinação de pistos é uma nota, e há um modo com a digitação real. Tem músicas guiadas, tabela de digitação, surdina e afinação em Si bemol ou Dó. Palco com cortina vermelha e trompete de latão que mexe os pistos. Simulador de instrumento, virtual trumpet.">
+<meta name="claude:search" content="Trompete virtual em 3D para tocar com o teclado do computador ou com os dedos no celular. J, K e L são os pistos, espaço sopra o ar, 1 a 4 sobem oitavas; a digitação é a do trompete de verdade, com lábio automático, e há um modo simplificado. Tem músicas guiadas, tabela de digitação, surdina e afinação em Si bemol ou Dó. Palco com cortina vermelha e trompete de latão que mexe os pistos. Simulador de instrumento, virtual trumpet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Yeseva+One&display=swap">
 <style>
@@ -40,7 +40,9 @@ h1{font-size:clamp(24px,3.4vw,38px)}
 .k.on{transform:translateY(4px);box-shadow:0 1px 0 #a86f12;background:var(--brass)}
 .k.on.want{box-shadow:0 1px 0 #a86f12,0 0 0 4px #fff}
 #pis .k{border-radius:26px;min-height:108px}
-#lip{grid-column:1/-1}
+#lip{grid-column:1/-1}[data-real]{grid-column:span 2}
+.k[hidden]{display:none}
+.k.bad{background:#ff7d6b;box-shadow:0 1px 0 #8d1d10}
 #air{grid-column:1/-1;min-height:58px}
 .band{padding:clamp(28px,4vw,52px) max(16px,3vw)}
 .band>*{max-width:1040px;margin-inline:auto}
@@ -81,11 +83,11 @@ p{max-width:68ch}
   <label>Vibrato<input type="range" id="vib" min="0" max="100" value="35"></label>
   <label>Eco da sala<input type="range" id="room" min="0" max="100" value="30"></label>
   <label>Afinação<select id="tun"><option value="-2">Si♭ (trompete comum)</option><option value="0">Dó (igual ao piano)</option></select></label>
-  <label>Digitação<select id="dig"><option value="facil">Fácil (uma nota por combinação)</option><option value="real">Trompete de verdade (com lábio)</option></select></label>
+  <label>Digitação<select id="modo"><option value="real">Trompete de verdade</option><option value="facil">Simplificada</option></select></label>
   <label>Acabamento<select id="fin"><option value="gold">Laqueado dourado</option><option value="silver">Prateado</option><option value="rose">Latão rosado</option></select></label>
   <div><label class="chk"><input type="checkbox" id="mute">Surdina na campana</label><label class="chk"><input type="checkbox" id="latch">Travar oitava com um toque</label></div>
  </div>
- <p>Os pistos também funcionam nas setas ← ↓ →, e a tecla A também em S, D ou F. Se alguma combinação não sair, seu teclado pode não aceitar tantas teclas juntas: use as setas ou trave a oitava. Arraste o trompete para girar.</p>
+ <p>Os pistos também funcionam nas setas ← ↓ →. Se alguma combinação não sair, seu teclado pode não aceitar tantas teclas juntas: use as setas ou trave a oitava. Arraste o trompete para girar.</p>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -98,10 +100,11 @@ const MAXOCT=4;
 
 /* ---------- teclas ---------- */
 const cap=(a,b,t,id='')=>`<button class="k" ${id} data-a="${a}"><b>${b}</b>${t}</button>`;
-$('oct').innerHTML=[1,2,3,4].map(n=>cap('o'+n,n,`<span>+${n} <span class="long">oit.</span></span>`)).join('')+cap('lip','A','<span id="lipt"></span>','id="lip"');
+$('oct').innerHTML=[1,2,3,4].map(n=>cap('o'+n,n,`<span>+${n} <span class="long">oit.</span></span>`)).join('')+cap('lip','A','sustenido (opcional)','id="lip"')+cap('up','S','lábio sobe','data-real')+cap('down','D','lábio desce','data-real');
 $('pis').innerHTML=['J','K','L'].map((k,i)=>cap('v'+(i+1),k,`${i+1}º pisto`)).join('');
 const CODES={Space:'air',KeyJ:'v1',KeyK:'v2',KeyL:'v3',ArrowLeft:'v1',ArrowDown:'v2',ArrowRight:'v3',KeyA:'lip',KeyS:'lip',KeyD:'lip',KeyF:'lip'};
 for(let n=1;n<=MAXOCT;n++)CODES['Digit'+n]=CODES['Numpad'+n]='o'+n;
+const code=c=>!easy()&&/^Key[ASDF]$/.test(c)?{KeyS:'up',KeyD:'down'}[c]:CODES[c];
 const caps=[...document.querySelectorAll('.k')];
 
 /* ---------- música: pistos + lábio + oitava = nota escrita ---------- */
@@ -109,18 +112,32 @@ const DROP={v1:2,v2:1,v3:3};
 const COMBO=[[],['v2'],['v1'],['v1','v2'],['v2','v3'],['v1','v3'],['v1','v2','v3']];
 // modo fácil: cada combinação de pistos é uma nota só, e toda oitava começa em Dó
 const EASY=[[0,[]],[2,['v1','v3']],[4,['v1','v2']],[5,['v1']],[7,['v2','v3']],[9,['v3']],[10,['v1','v2','v3']],[11,['v2']]];
-const easy=()=>cfg.dig!=='real';
+let song=[],pos=0,demoRun=0,force=null;
+const easy=()=>cfg.modo==='facil';
 const pitch=on=>{let o=0;for(let n=1;n<=MAXOCT;n++)if(on.has('o'+n))o=n;
   if(easy()){const c=['v1','v2','v3'].filter(v=>on.has(v)).join();return 60+12*o+EASY.find(e=>e[1].join()===c)[0]+(on.has('lip')?1:0)}
-  let m=60+12*o+(on.has('lip')?7:0);for(const v in DROP)if(on.has(v))m-=DROP[v];return m};
-const fingering=m=>{let best;
+  return base+12*o};
+/* modo real: a nota sai de um harmônico menos os pistos. O lábio automático escolhe o
+   harmônico: na música, o da nota pedida; no modo livre, o que continua a melodia. */
+const PART=[60,67,72,76,79,84],BLACK=[1,3,6,8,10];
+const valves=on=>['v1','v2','v3'].filter(v=>on.has(v));
+const lower=on=>valves(on).reduce((d,v)=>d+DROP[v],0);
+let base=60,ref=60,dir=0;
+function choose(on){
+  const d=lower(on),want=song[pos]?.[0];
+  if(want&&fingering(want).join()===COMBO[d].join()&&valves(on).join()===COMBO[d].join()){base=want;return}
+  const cost=n=>(n-ref)**2+(dir&&(n-ref)*dir<0?4:0)+(BLACK.includes(n%12)?5:0);
+  base=PART.map(p=>p-d).reduce((a,n)=>cost(n)<cost(a)?n:a);
+}
+function lip(on,way){const d=lower(on),l=PART.map(p=>p-d).filter(n=>(n-base)*way>0);
+  if(l.length){ref=base=way>0?l[0]:l[l.length-1];dir=way}}
+const fingering=m=>{
   if(easy()){const o=Math.floor((m-60)/12),pc=m-60-12*o,e=EASY.find(e=>e[0]===pc),b=e||EASY.find(e=>e[0]===pc-1);return[...(o?['o'+o]:[]),...(e?[]:['lip']),...b[1]]}
-  for(let o=0;o<=MAXOCT;o++)for(const l of[0,1]){const d=60+12*o+7*l-m;
-  if(d>=0&&d<7&&(!best||d<best.d))best={d,keys:[...(o?['o'+o]:[]),...(l?['lip']:[]),...COMBO[d]]}}return best.keys};
+  return COMBO[PART.find(p=>p>=m)-m]};
 const KEY={v1:'J',v2:'K',v3:'L',lip:'A',o1:'1',o2:'2',o3:'3',o4:'4'};
 
 /* ---------- som ---------- */
-const cfg={vol:70,vib:35,room:30,tun:-2,fin:'gold',dig:'facil',mute:false,latch:false};
+const cfg={vol:70,vib:35,room:30,tun:-2,fin:'gold',modo:'real',mute:false,latch:false};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('trompete')||'{}'))}catch(e){}
 let ac,S;
 const hz=m=>440*2**((m+Number(cfg.tun)-69)/12);
@@ -157,6 +174,7 @@ let cur=null,noteId=0;
 function sound(m){ // m = nota escrita, ou null para parar
   if(m===cur)return;
   const was=cur;cur=m;noteId++;
+  if(m!==null&&!easy()&&base!==ref){dir=Math.sign(base-ref);ref=base}
   if(ac&&S){
     const t=ac.currentTime,go=(p,v,k)=>{p.cancelScheduledValues(t);p.setTargetAtTime(v,t,k)};
     if(m===null){go(S.amp.gain,0,.045);go(S.lp.frequency,500,.05);go(S.ng.gain,0,.03);go(S.vg.gain,0,.05)}
@@ -182,24 +200,32 @@ const held=new Map();let on=new Set(),lock=0,wait=0;
 function press(src,acts){audio();$('start').hidden=true;
   if(cfg.latch&&acts.length===1&&/^o\d/.test(acts[0])){const n=+acts[0][1];lock=lock===n?0:n;acts=[]}
   held.set(src,acts);update()}
-function release(src){if(held.delete(src))update()}
+function release(src){if(src==='tab')force=null;if(held.delete(src))update()}
+let lastV='',lastB=false,idle=0;
+function show(m){$('note').textContent=nm(m);
+  $('sub').textContent=(Number(cfg.tun)?`soa ${nm(m+Number(cfg.tun))}, `:'')+Math.round(hz(m))+' Hz';}
 function update(){
-  on=new Set([...held.values()].flat());if(lock&&![...on].some(a=>/^o\d/.test(a))&&!held.has('demo')&&!held.has('tab'))on.add('o'+lock);
-  for(const k of caps)k.classList.toggle('on',on.has(k.dataset.a));
-  const m=pitch(on),blow=on.has('air');
-  $('note').textContent=nm(m);$('note').classList.toggle('on',blow);
-  $('sub').textContent=(Number(cfg.tun)?`soa ${nm(m+Number(cfg.tun))}, `:'')+Math.round(hz(m))+' Hz';
+  const was=on;on=new Set([...held.values()].flat());if(lock&&![...on].some(a=>/^o\d/.test(a))&&!held.has('demo')&&!held.has('tab'))on.add('o'+lock);
+  for(const k of caps){const a=k.dataset.a;k.classList.toggle('on',on.has(a));k.classList.toggle('bad',on.has(a)&&a[0]==='v'&&song.length>0&&!demoRun&&!k.classList.contains('want'))}
+  const blow=on.has('air'),vk=valves(on).join();
+  if(!easy()){if(vk!==lastV||(blow&&!lastB))choose(on);
+    for(const[a,w]of[['up',1],['down',-1]]){if(on.has(a)&&!was.has(a))lip(on,w)}}
+  lastV=vk;lastB=blow;
+  clearTimeout(idle);if(!held.size&&!easy())idle=setTimeout(()=>{ref=60;dir=0;choose(on);const m=pitch(on);show(m);hint(m)},3000);
+  if(force!==null)base=force;
+  const m=force??pitch(on);
+  show(m);$('note').classList.toggle('on',blow);
   hint(m);
   clearTimeout(wait);
   if(!blow)sound(null);else if(m!==cur)wait=setTimeout(sound,cur===null?15:32,m);
 }
 addEventListener('keydown',e=>{
-  const a=CODES[e.code],tg=e.target.tagName;
+  const a=code(e.code),tg=e.target.tagName;
   if(!a||e.ctrlKey||e.metaKey||e.altKey||tg==='SELECT'||(e.target.type==='range'&&e.code.startsWith('Arrow'))||(e.target.type==='checkbox'&&e.code==='Space'))return;
   e.preventDefault();if(!e.repeat){stopDemo();press(e.code,[a])}
 });
-addEventListener('keyup',e=>{if(CODES[e.code]&&held.has(e.code)){e.preventDefault();release(e.code)}});
-const drop=()=>{stopDemo();held.clear();update()};
+addEventListener('keyup',e=>{if(held.has(e.code)){e.preventDefault();release(e.code)}});
+const drop=()=>{stopDemo();force=null;held.clear();update()};
 addEventListener('blur',drop);document.addEventListener('visibilitychange',()=>document.hidden&&drop());
 for(const k of caps){
   k.addEventListener('pointerdown',e=>{e.preventDefault();stopDemo();try{k.setPointerCapture(e.pointerId)}catch(x){}press('p'+e.pointerId,[k.dataset.a])});
@@ -212,14 +238,14 @@ $('start').onclick=()=>{audio();$('start').hidden=true;$('start').blur()};
 const keys=m=>fingering(m).map(k=>KEY[k]).join('+')||'só ar';
 function table(){
   const e=easy();
-  $('lipt').textContent=e?'sustenido (opcional)':'lábio';
+  $('lip').hidden=!e;for(const k of document.querySelectorAll('[data-real]'))k.hidden=e;
   $('how').textContent=e?'Segure um cartão para ouvir e ver os pistos. Cada combinação é uma nota só, e o número sobe a mesma nota de oitava. O A só serve para as notas com ♯: sobe meio tom. Neste modo, algumas digitações foram simplificadas e não são as do trompete de verdade.'
-    :'Segure um cartão para ouvir e ver os pistos. Esta é a digitação do trompete de verdade: o lábio (A) sobe uma quinta, porque sem ele não saem as notas entre Dó♯ e Sol.';
-  $('tab').innerHTML=Array.from({length:13},(_,i)=>`<button data-m="${60+i}"><b>${nm(60+i)}</b><small>${keys(60+i)}</small></button>`).join('');
+    :'Segure um cartão para ouvir e ver os pistos. Esta é a digitação do trompete de verdade, em duas oitavas. A mesma posição dá várias notas, e quem decide é o lábio: aqui ele é automático e segue a melodia. Se sair a nota errada num salto, toque S (sobe) ou D (desce).';
+  $('tab').innerHTML=Array.from({length:easy()?13:25},(_,i)=>`<button data-m="${60+i}"><b>${nm(60+i)}</b><small>${keys(60+i)}</small></button>`).join('');
   for(const b of $('tab').children){const acts=[...fingering(+b.dataset.m),'air'];
-    b.addEventListener('pointerdown',()=>{stopDemo();press('tab',acts)});
+    b.addEventListener('pointerdown',()=>{stopDemo();force=+b.dataset.m;press('tab',acts)});
     for(const n of['pointerup','pointercancel','pointerleave'])b.addEventListener(n,()=>release('tab'));
-    b.addEventListener('click',e=>{if(!e.detail){press('tab',acts);setTimeout(release,500,'tab')}});
+    b.addEventListener('click',e=>{if(!e.detail){force=+b.dataset.m;press('tab',acts);setTimeout(release,500,'tab')}});
   }
 }
 
@@ -232,8 +258,8 @@ const SONGS=[
  ['When the Saints','60 64 65 67:3 60 64 65 67:3 60 64 65 67:2 64:2 60:2 64:2 62:3 64 64 62 60:3 60 64:2 67 67 65:3 64 65 67:2 64:2 60:2 62:2 60:3'],
  ['Taps (toque militar)','67:.75 67:.25 72:3 67:.75 72:.25 76:3 67:.5 72:.5 76 67:.5 72:.5 76 67:.5 72:.5 76:3 72:.75 76:.25 79:2 76 72 67:3 67:.75 67:.25 72:4']
 ].map(([n,s])=>[n,s?s.split(' ').map(x=>{const[a,b]=x.split(':');return[+a,+(b||1)]}):[]]);
-$('pick').innerHTML=SONGS.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
-let song=[],pos=0,demoRun=0;
+song=SONGS[1][1];
+$('pick').innerHTML=SONGS.map((s,i)=>`<option value="${i}"${i===1?' selected':''}>${s[0]}</option>`).join('');
 function lane(){
   const L=$('lane');
   L.innerHTML=!song.length?[60,62,64,65,67,69,71,72].map(m=>`<span data-m="${m}">${nm(m)}<small>${keys(m)}</small></span>`).join(''):pos>=song.length?'Música completa! Aperte espaço para recomeçar.'
@@ -252,11 +278,11 @@ function judge(){ // avança só quando a nota certa se firma
   if(pos>=song.length){pos=0;lane()}
   const id=noteId;setTimeout(()=>{if(id===noteId&&!demoRun&&song[pos]&&cur===song[pos][0]){pos++;lane()}},70);
 }
-function stopDemo(){if(!demoRun)return;clearTimeout(demoRun);demoRun=0;held.delete('demo');pos=0;update();lane()}
+function stopDemo(){if(!demoRun)return;clearTimeout(demoRun);demoRun=0;force=null;held.delete('demo');pos=0;update();lane()}
 function demo(){
   const step=()=>{
     if(pos>=song.length)return stopDemo();
-    const[m,b]=song[pos],ms=b*480;press('demo',[...fingering(m),'air']);lane();
+    const[m,b]=song[pos],ms=b*480;force=m;press('demo',[...fingering(m),'air']);lane();
     demoRun=setTimeout(()=>{held.set('demo',fingering(m));update();pos++;demoRun=setTimeout(step,ms*.12)},ms*.88);
   };
   drop();pos=0;demoRun=1;step();
@@ -270,7 +296,7 @@ for(const id of Object.keys(cfg)){const el=$(id),c=el.type==='checkbox';
   if(c)el.checked=cfg[id];else el.value=cfg[id];
   el.addEventListener('input',()=>{cfg[id]=c?el.checked:el.type==='range'?+el.value:el.value;if(id==='latch')lock=0;
     try{localStorage.setItem('trompete',JSON.stringify(cfg))}catch(e){}
-    if(id==='dig'){drop();table();lane()}
+    if(id==='modo'){drop();table();lane()}
     tone();look();update()});
   el.addEventListener('change',()=>el.type!=='range'&&el.blur());el.addEventListener('pointerup',()=>el.type==='range'&&el.blur());
 }
