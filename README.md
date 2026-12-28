@@ -7,6 +7,9 @@ módulo, que abre o app daquele módulo no claude.ai:
 - **Jiu-jitsu**: Caderno de posições (artifact no claude.ai)
 - **Inglês**: Inglês do meu feed (artifact no claude.ai)
 
+Também há o **Trompete 3D** (`trompete/index.html`), um trompete virtual tocado pelo teclado:
+J K L são os pistos, espaço sopra, 1 a 4 sobem oitavas e A muda o lábio (sobe uma quinta).
+
 ## Finanças
 
 **Finanças pessoais**: controle do mês com lançamento rápido de gastos, sobra do mês,
