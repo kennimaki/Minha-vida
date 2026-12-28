@@ -13,9 +13,9 @@ e com peças que dê para montar em casa com MDF já cortado.
 - A geladeira vai para o canto da parede da pia, onde fica o micro-ondas.
 - O fogão sai e entra um cooktop de embutir na bancada.
 - Entra um forno elétrico de bancada, no nicho acima da mesa, junto da air fryer.
-- O micro-ondas vai para um nicho embaixo do cooktop, porque não cabe ao lado do forno.
+- O micro-ondas vai para um nicho alto na parede da pia, acima da bancada livre, porque não cabe ao lado do forno.
 - Bancada, gabinetes, gaveteiro e armários suspensos são novos. A torre do projeto anterior sai.
-- Os armários altos I, J, B, C e D formam um L contínuo, da entrada até o fim da parede da pia.
+- Os armários altos I, J, B, C, L e D formam um L contínuo, da entrada até o fim da parede da pia.
 - A porta da geladeira abre com a dobradiça à direita.
 - A cuba continua a 110 cm do canto, para não mexer no encanamento.
 
@@ -47,14 +47,16 @@ precisar de tomada, ponto de gás ou circuito para o cooktop, a ser feito por pr
 | --- | --- | --- | --- |
 | A | Painel da geladeira | 2 × 240 × 62 | 0 |
 | B | Armário do canto, sobre a geladeira | 68 × 58 × 60 | 182 |
-| C | Armário da pia | 99 × 98 × 35 | 142 |
+| C | Armário da pia | 39 × 98 × 35 | 142 |
 | D | Armário do cooktop | 66 × 68 × 35 | 172 |
 | E | Gabinete da pia | 67 × 87 × 56 | 0 |
 | F | Gaveteiro | 32 × 87 × 56 | 0 |
-| G | Gabinete do cooktop e do micro-ondas | 66 × 87 × 56 | 0 |
+| G | Gabinete do cooktop, com dois gavetões | 66 × 87 × 56 | 0 |
 | H | Nicho dos eletros | 110 × 55 × 45 | 130 |
 | I | Armário da mesa | 110 × 55 × 35 | 185 |
 | J | Ligação do L, acima da porta da geladeira | 78 × 58 × 35 | 182 |
+| K | Nicho do micro-ondas | 60 × 40 × 42 | 142 |
+| L | Armário sobre o micro-ondas | 60 × 58 × 35 | 182 |
 
 No canto do B, uns 37 cm ficam atrás do J: o acesso é pela porta do B, esticando o braço.
 
@@ -64,7 +66,7 @@ No canto do B, uns 37 cm ficam atrás do J: o acesso é pela porta do B, estican
 - [ ] Medidas da geladeira, lado da dobradiça e folgas do manual
 - [ ] Cooktop a gás ou indução, com recorte e distâncias do manual
 - [ ] Forno: modelo, medidas e folgas do manual
-- [ ] Micro-ondas: se os manuais dele e do cooktop aceitam um embaixo do outro
+- [ ] Micro-ondas: medidas, folgas do manual e distância do cooktop
 - [ ] Circuito elétrico para forno, air fryer e micro-ondas, com um eletricista
 - [ ] Marcar na página (seção Tomadas) onde ficam tomadas, ponto de gás e quadro de luz (que precisa continuar acessível)
 - [ ] Se a parede de 140 cm da entrada encosta na parede da mesa
