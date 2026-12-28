@@ -11,6 +11,9 @@ Também há o **Trompete 3D** (`trompete/index.html`), um trompete virtual tocad
 J K L são os pistos, espaço sopra, 1 a 4 sobem oitavas. A digitação é a real, com lábio
 automático (S sobe e D desce na mão); há também um modo simplificado.
 
+E a **Bateria 3D** (`bateria/index.html`): espaço é o bumbo, F a caixa, J o chimbal, com levadas em
+partitura e treino no ritmo.
+
 ## Finanças
 
 **Finanças pessoais**: controle do mês com lançamento rápido de gastos, sobra do mês,
