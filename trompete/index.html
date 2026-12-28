@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Trompete 3D</title>
-<meta name="claude:search" content="Trompete virtual em 3D para tocar com o teclado do computador ou com os dedos no celular. J, K e L são os pistos, espaço sopra o ar, 1 a 4 sobem oitavas; a digitação é a do trompete de verdade, com lábio automático, e há um modo simplificado. Tem músicas guiadas, tabela de digitação, surdina e afinação em Si bemol ou Dó. Palco com cortina vermelha e trompete de latão que mexe os pistos. Simulador de instrumento, virtual trumpet.">
+<meta name="claude:search" content="Trompete virtual em 3D para tocar com o teclado do computador ou com os dedos no celular. J, K e L são os pistos, espaço sopra o ar, 1 a 4 sobem oitavas; a digitação é a do trompete de verdade, com lábio automático, e há um modo simplificado. Tem partitura que acompanha a execução, músicas guiadas, tabela de digitação, surdina e afinação em Si bemol ou Dó. Palco com cortina vermelha e trompete de latão que mexe os pistos. Simulador de instrumento, virtual trumpet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Yeseva+One&display=swap">
 <style>
@@ -25,11 +25,21 @@ h1{font-size:clamp(24px,3.4vw,38px)}
 #sub{margin:4px 0 0;color:var(--ink)}
 #start{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--brass);color:var(--dark);border:0;font-weight:700;min-height:48px;padding:0 24px;white-space:nowrap}
 #song{background:var(--deep);padding:10px max(16px,3vw);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#lane{flex:1 1 300px;display:flex;gap:6px;overflow-x:auto;position:relative;scrollbar-width:none;min-height:44px;align-items:center;margin:0}
+#lane{flex:1 1 300px;display:flex;gap:6px;overflow-x:auto;position:relative;scrollbar-width:none;min-height:44px;align-items:center;margin:0;max-width:none}
 #lane span{flex:none;padding:5px 11px;border-radius:8px;background:#ffffff14;font-weight:600;line-height:1.25;text-align:center}
 #lane small{display:block;font-size:13px;font-weight:400;line-height:1.2}
 #lane .ok{opacity:.4}
 #lane .now{background:var(--brass);color:var(--dark)}
+#sheet{background:#fbf3e0;color:#241015;overflow-x:auto;overflow-y:hidden;height:176px;flex:none;position:relative;scroll-behavior:smooth}
+#sheet[hidden]{display:none}
+#sheet svg{display:block;margin-inline:auto}
+#sheet text.n{font:600 14px Figtree,system-ui,sans-serif;text-anchor:middle}
+#sheet text.f{font:400 13px Figtree,system-ui,sans-serif;text-anchor:middle}
+#sheet .nt{cursor:pointer}
+#sheet .ok,#sheet .ok *{fill:#a8958a;stroke:#a8958a}
+#sheet .now,#sheet .now *{fill:#c4121f;stroke:#c4121f}
+#sheet text.ok,#sheet text.now{stroke:none}
+@media(prefers-reduced-motion:reduce){#sheet{scroll-behavior:auto}}
 #deck{display:grid;grid-template-columns:1fr 1fr;gap:10px clamp(12px,4vw,56px);padding:14px max(16px,3vw) 16px;max-width:1040px;width:100%;margin:auto;user-select:none;-webkit-user-select:none}
 #deck>div{display:grid;gap:8px}
 #oct{grid-template-columns:repeat(4,1fr)}
@@ -66,6 +76,7 @@ p{max-width:68ch}
   <button id="start">Clique aqui e segure espaço</button>
  </div>
  <div id="song"><select id="pick" aria-label="Música"></select><p id="lane" aria-live="off"></p><button id="demo">Ouvir</button></div>
+ <div id="sheet" tabindex="0" role="img" aria-label="Partitura da música" hidden></div>
  <div id="deck">
   <div id="oct"></div><div id="pis"></div>
   <button class="k" id="air" data-a="air"><b>Espaço</b>soprar</button>
@@ -250,22 +261,66 @@ function table(){
 }
 
 /* ---------- músicas (nota escrita : tempos) ---------- */
+// compassos separados por |, r é pausa, ~ liga a nota à seguinte. Depois: tom, compasso, ms por tempo
 const SONGS=[
  ['Tocar livre',''],
- ['Escala de Dó','60 62 64 65 67 69 71 72:2'],
- ['Ode à Alegria','64 64 65 67 67 65 64 62 60 60 62 64 64:1.5 62:.5 62:2 64 64 65 67 67 65 64 62 60 60 62 64 62:1.5 60:.5 60:2'],
- ['Parabéns pra você','67:.75 67:.25 69 67 72 71:2 67:.75 67:.25 69 67 74 72:2 67:.75 67:.25 79 76 72 71 69 77:.75 77:.25 76 72 74 72:2'],
- ['When the Saints','60 64 65 67:3 60 64 65 67:3 60 64 65 67:2 64:2 60:2 64:2 62:3 64 64 62 60:3 60 64:2 67 67 65:3 64 65 67:2 64:2 60:2 62:2 60:3'],
- ['Taps (toque militar)','67:.75 67:.25 72:3 67:.75 72:.25 76:3 67:.5 72:.5 76 67:.5 72:.5 76 67:.5 72:.5 76:3 72:.75 76:.25 79:2 76 72 67:3 67:.75 67:.25 72:4']
-].map(([n,s])=>[n,s?s.split(' ').map(x=>{const[a,b]=x.split(':');return[+a,+(b||1)]}):[]]);
+ ['La Cucaracha','60:.5 60:.5 60:.5|65:1.5 69 60:.5 60:.5 60:.5|65:1.5 69:2~ 69:.5|65 65:.5 64 64:.5 62:.5 62:.5|60:2~ 60:.5 60:.5 60:.5 60:.5|64:1.5 67 60:.5 60:.5 60:.5|64:1.5 67:2~ 67:.5|72 74:.5 72 70:.5 69:.5 67:.5|65:2~ 65:.5','F','4/4',400],
+ ['Escala de Dó','60 62 64 65|67 69 71 72','C','4/4',520],
+ ['Ode à Alegria','64 64 65 67|67 65 64 62|60 60 62 64|64:1.5 62:.5 62:2|64 64 65 67|67 65 64 62|60 60 62 64|62:1.5 60:.5 60:2','C','4/4',480],
+ ['Parabéns pra você','67:.75 67:.25|69 67 72|71:2 67:.75 67:.25|69 67 74|72:2 67:.75 67:.25|79 76 72|71 69 77:.75 77:.25|76 72 74|72:2','C','3/4',480],
+ ['When the Saints','r 60 64 65|67:4|r 60 64 65|67:4|r 60 64 65|67:2 64:2|60:2 64:2|62:4|r 64 64 62|60:3 60|64:2 67 67|65:2 64 65|67:2 64:2|60:2 62:2|60:4','C','4/4',380],
+ ['Taps (toque militar)','67:.75 67:.25|72:3 67:.75 72:.25|76:3 67:.5 72:.5|76 67:.5 72:.5 76 67:.5 72:.5|76:3 72:.75 76:.25|79:2 76 72|67:3 67:.75 67:.25|72:3','C','4/4',620]
+].map(([name,src,key,time,ms])=>{
+  // notes: o que se toca [nota, tempos, pausa depois]; bars: o que se escreve
+  const notes=[];let tied=false;
+  const bars=src?src.split('|').map(b=>b.split(' ').map(x=>{
+    const t=x.endsWith('~'),[a,d]=x.replace('~','').split(':'),n=+(d||1);
+    if(a==='r'){if(notes.length)notes[notes.length-1][2]+=n;return{d:n}}
+    if(tied)notes[notes.length-1][1]+=n;else notes.push([+a,n,0]);
+    const o={m:+a,d:n,i:notes.length-1,tie:t};tied=t;return o})):[];
+  return[name,notes,{bars,key,time,ms}]});
+let score=SONGS[1][2];
 song=SONGS[1][1];
 $('pick').innerHTML=SONGS.map((s,i)=>`<option value="${i}"${i===1?' selected':''}>${s[0]}</option>`).join('');
+const DUR={.25:'16',.5:'8',.75:'8d',1:'q',1.5:'qd',2:'h',3:'hd',4:'w'};
+const VEX=['c','c#','d','eb','e','f','f#','g','ab','a','bb','b'];
+let marks=[]; // elementos da partitura de cada nota tocada
+function draw(){
+  const box=$('sheet');box.textContent='';marks=[];
+  box.hidden=!song.length||!window.Vex;if(box.hidden)return;
+  const F=Vex.Flow,ns='http://www.w3.org/2000/svg',rd=new F.Renderer(box,F.Renderer.Backends.SVG),cx=rd.getContext();
+  let x=12;const ties=[];let from=null;
+  rd.resize(300,166);
+  score.bars.forEach((bar,k)=>{
+    const st=new F.Stave(x,4,100);
+    if(!k)st.addClef('treble').addKeySignature(score.key).addTimeSignature(score.time);
+    if(k===score.bars.length-1)st.setEndBarType(F.Barline.type.END);
+    const ns_=bar.map(o=>{
+      const code=DUR[o.d],n=new F.StaveNote({keys:[o.m?VEX[o.m%12]+'/'+(Math.floor(o.m/12)-1):'b/4'],duration:code+(o.m?'':'r'),autoStem:true});
+      if(code.endsWith('d'))F.Dot.buildAndAttach([n]);return n});
+    const v=new F.Voice().setMode(F.Voice.Mode.SOFT).addTickables(ns_);
+    F.Accidental.applyAccidentals([v],score.key);
+    const beams=F.Beam.generateBeams(ns_.filter((n,i)=>bar[i].d<4)),w=Math.max(70,bar.reduce((a,o)=>a+46+o.d*9,0));
+    st.setWidth(k?w+24:w+st.getNoteStartX()-x+10).setContext(cx).draw();
+    new F.Formatter().joinVoices([v]).format([v],w);v.draw(cx,st);beams.forEach(b=>b.setContext(cx).draw());
+    bar.forEach((o,i)=>{const n=ns_[i];if(!o.m)return;
+      if(from){ties.push([from,n]);from=null}if(o.tie)from=n;
+      const g=n.getSVGElement(),L=marks[o.i]??=[];g.classList.add('nt');L.push(g);
+      if(L.length===1){const X=n.getAbsoluteX()+n.getGlyphWidth()/2;L.x=X;
+        for(const[c,y,t]of[['n',142,nm(o.m)],['f',159,keys(o.m).replace('só ','')]]){const e=document.createElementNS(ns,'text');e.setAttribute('x',X);e.setAttribute('y',y);e.setAttribute('class',c+' nt');e.textContent=t;cx.svg.append(e);L.push(e)}}
+      for(const e of L)e.onclick=()=>{stopDemo();pos=o.i;lane()};
+    });
+    x+=st.getWidth();
+  });
+  for(const[a,b]of ties)new F.StaveTie({first_note:a,last_note:b,first_indices:[0],last_indices:[0]}).setContext(cx).draw();
+  rd.resize(x+12,166);
+}
 function lane(){
-  const L=$('lane');
-  L.innerHTML=!song.length?[60,62,64,65,67,69,71,72].map(m=>`<span data-m="${m}">${nm(m)}<small>${keys(m)}</small></span>`).join(''):pos>=song.length?'Música completa! Aperte espaço para recomeçar.'
-    :song.map((x,i)=>`<span class="${i<pos?'ok':i===pos?'now':''}">${nm(x[0])}<small>${keys(x[0])}</small></span>`).join('');
-  const n=L.querySelector('.now');L.scrollLeft=n?n.offsetLeft-70:0;
-  const w=song[pos]?[...fingering(song[pos][0]),'air']:[];
+  const L=$('lane'),w=song[pos]?[...fingering(song[pos][0]),'air']:[];
+  L.innerHTML=!song.length?[60,62,64,65,67,69,71,72].map(m=>`<span data-m="${m}">${nm(m)}<small>${keys(m)}</small></span>`).join('')
+    :pos>=song.length?'Música completa! Aperte espaço para recomeçar.':`Toque ${nm(song[pos][0])}: ${keys(song[pos][0]).replace('só ar','só espaço')}`;
+  marks.forEach((m,i)=>m.forEach(e=>{e.classList.toggle('ok',i<pos);e.classList.toggle('now',i===pos)}));
+  if(song.length)$('sheet').scrollLeft=marks[pos]?marks[pos].x-Math.min(260,$('sheet').clientWidth*.35):pos?1e5:0;
   for(const k of caps)k.classList.toggle('want',w.includes(k.dataset.a));
   $('demo').hidden=!song.length;$('demo').textContent=demoRun?'Parar':'Ouvir';
 }
@@ -282,13 +337,13 @@ function stopDemo(){if(!demoRun)return;clearTimeout(demoRun);demoRun=0;force=nul
 function demo(){
   const step=()=>{
     if(pos>=song.length)return stopDemo();
-    const[m,b]=song[pos],ms=b*480;force=m;press('demo',[...fingering(m),'air']);lane();
-    demoRun=setTimeout(()=>{held.set('demo',fingering(m));update();pos++;demoRun=setTimeout(step,ms*.12)},ms*.88);
+    const[m,b,gap]=song[pos],ms=b*score.ms;force=m;press('demo',[...fingering(m),'air']);lane();
+    demoRun=setTimeout(()=>{held.set('demo',fingering(m));update();pos++;demoRun=setTimeout(step,ms*.12+gap*score.ms)},ms*.88);
   };
   drop();pos=0;demoRun=1;step();
 }
 $('demo').onclick=()=>demoRun?stopDemo():demo();
-$('pick').onchange=e=>{stopDemo();song=SONGS[e.target.value][1];pos=0;lane();e.target.blur()};
+$('pick').onchange=e=>{stopDemo();song=SONGS[e.target.value][1];score=SONGS[e.target.value][2];pos=0;draw();lane();update();e.target.blur()};
 
 /* ---------- ajustes ---------- */
 let look=()=>{};
@@ -296,7 +351,7 @@ for(const id of Object.keys(cfg)){const el=$(id),c=el.type==='checkbox';
   if(c)el.checked=cfg[id];else el.value=cfg[id];
   el.addEventListener('input',()=>{cfg[id]=c?el.checked:el.type==='range'?+el.value:el.value;if(id==='latch')lock=0;
     try{localStorage.setItem('trompete',JSON.stringify(cfg))}catch(e){}
-    if(id==='modo'){drop();table();lane()}
+    if(id==='modo'){drop();table();draw();lane()}
     tone();look();update()});
   el.addEventListener('change',()=>el.type!=='range'&&el.blur());el.addEventListener('pointerup',()=>el.type==='range'&&el.blur());
 }
@@ -398,6 +453,8 @@ function scene3d(){
   };requestAnimationFrame(frame);
 }
 table();lane();update();
+// biblioteca que desenha a notação; sem ela, o resto continua funcionando
+{const j=document.createElement('script');j.src='https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js';j.onload=()=>{try{draw()}catch(e){console.error(e);$('sheet').hidden=true}lane()};document.head.append(j)}
 try{scene3d()}catch(e){console.error(e);$('stage').insertAdjacentHTML('beforeend','<p style="position:absolute;left:16px;bottom:70px">O 3D não abriu neste navegador, mas o som e as teclas funcionam.</p>')}
 }
 </script></body></html>
