@@ -11,7 +11,7 @@ e com peças que dê para montar em casa com MDF já cortado.
 ## O que muda
 
 - A geladeira vai para o canto da parede da pia, onde fica o micro-ondas.
-- O fogão sai e entra um cooktop a gás, de embutir na bancada.
+- O fogão sai e entra um cooktop a gás encanado, de embutir na bancada.
 - Entra um forno elétrico de bancada, no nicho acima da mesa, junto da air fryer.
 - O micro-ondas vai para um nicho alto na parede da pia, acima da bancada livre, porque não cabe ao lado do forno.
 - Bancada, gabinetes, gaveteiro e armários suspensos são novos. A torre do projeto anterior sai.
@@ -88,7 +88,7 @@ A criar, em posições de partida para o eletricista e o instalador de gás conf
 - [ ] Medir tudo com trena
 - [ ] Medidas da geladeira, lado da dobradiça e folgas do manual
 - [ ] Modelo do cooktop a gás, com recorte, distâncias e ventilação do manual
-- [ ] Gás de botijão ou encanado, e onde está o ponto do fogão atual
+- [ ] Gás encanado: se é natural (GN) ou GLP, e onde está o ponto do fogão atual
 - [ ] Forno: modelo, medidas e folgas do manual
 - [ ] Micro-ondas: medidas, folgas do manual e distância do cooktop
 - [ ] Circuito elétrico para forno, air fryer e micro-ondas, com um eletricista
