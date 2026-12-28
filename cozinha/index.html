@@ -52,9 +52,9 @@ td button{padding:0;min-height:0;text-align:left;font-size:16px;text-decoration:
 <section id="cena" aria-label="Modelo 3D da cozinha">
 <div id="espera">Montando a cozinha…</div>
 <div id="tags" aria-hidden="true"></div>
-<p id="dica" hidden>Toque na parede, no lugar da tomada. Dá para tocar através dos móveis.</p>
+<p id="dica" hidden>Toque na parede, no lugar da tomada. Mude de parede nos botões abaixo.</p>
 <div class="barra">
-<div class="seg" id="vistas" role="group" aria-label="Vista"><button data-v="geral">Geral</button><button data-v="pia">Pia</button><button data-v="mesa">Mesa</button><button data-v="cima">De cima</button></div>
+<div class="seg" id="vistas" role="group" aria-label="Vista"><button data-v="geral">Geral</button><button data-v="pia">Pia</button><button data-v="mesa">Mesa</button><button data-v="porta">Entrada</button><button data-v="cima">De cima</button></div>
 <div class="seg" id="quando" role="group" aria-label="Antes ou depois"><button data-q="hoje">Hoje</button><button data-q="nova">Nova</button></div>
 <div class="seg"><button id="abrir" aria-pressed="false">Abrir tudo</button></div>
 <div class="seg"><button id="marcar" aria-pressed="false" disabled>Marcar tomada</button></div>
@@ -65,7 +65,7 @@ td button{padding:0;min-height:0;text-align:left;font-size:16px;text-decoration:
 <p>A geladeira vai para o lugar do micro-ondas. O fogão sai e entra um cooktop na bancada nova. O micro-ondas e a air fryer sobem para um nicho acima da mesa, e os armários altos fazem um L de parede a parede.</p>
 <p class="soft">Arraste para girar e toque em uma porta ou gaveta para abrir. Medidas em centímetros, ainda sem trena: não corte nada por aqui. Em “Hoje”, a geladeira não aparece porque falta saber onde ela está.</p>
 <section id="tomadas"><h2>Tomadas e outros pontos</h2>
-<p class="soft">Toque em <strong>Marcar tomada</strong> no desenho e depois na parede. Acerte as medidas aqui, contando do canto entre a parede da pia e a da mesa.</p>
+<p class="soft">Toque em <strong>Marcar tomada</strong> no desenho e depois na parede. Acerte as medidas aqui, contando do canto onde vai ficar a geladeira. Na parede da entrada, conte a partir da parede da mesa.</p>
 <ul id="pontos"></ul>
 <div class="op ini"><button id="mais" class="bt" disabled>Adicionar pela medida</button><button id="copia" class="bt">Copiar a lista</button><span id="salvo" class="soft" role="status">Carregando os pontos…</span></div></section>
 <div class="duas">
@@ -82,6 +82,7 @@ td button{padding:0;min-height:0;text-align:left;font-size:16px;text-decoration:
 <div class="duas">
 <div class="op"><span>Portas</span><div class="seg" data-op="cor"><button data-o="salvia">Sálvia</button><button data-o="branco">Branco</button><button data-o="grafite">Grafite</button></div></div>
 <div class="op"><span>Cooktop</span><div class="seg" data-op="cook"><button data-o="gas">Gás</button><button data-o="ind">Indução</button></div></div>
+<div class="op"><span>Embaixo do cooktop</span><div class="seg" data-op="forno"><button data-o="embutir">Forno elétrico</button><button data-o="sem">Gavetões</button></div></div>
 </div>
 <h2>Os móveis</h2>
 <table><thead><tr><th>Módulo</th><th>Largura × altura × prof.</th><th>Para quê</th></tr></thead><tbody id="lista"></tbody></table>
@@ -89,9 +90,10 @@ td button{padding:0;min-height:0;text-align:left;font-size:16px;text-decoration:
 <ul id="falta">
 <li><strong>Geladeira:</strong> largura, altura, profundidade, lado da dobradiça e as folgas de ventilação do manual.</li>
 <li><strong>Cooktop:</strong> gás ou indução. Gás pede ponto de gás com registro acessível e gabinete ventilado. Indução costuma pedir circuito elétrico só para ela.</li>
+<li><strong>Forno elétrico:</strong> se vai ser de embutir. O manual do forno e o do cooktop precisam permitir um em cima do outro. Confira o vão, a ventilação e a fundura: o gabinete tem 56 cm. A ligação elétrica precisa ser conferida por um eletricista, principalmente com cooktop de indução.</li>
 <li><strong>Bancada:</strong> o tampo de inox atual vai só até o fogão. O cooktop precisa de um tampo novo, com recorte nas medidas do manual.</li>
 <li><strong>Tomadas:</strong> marque as que existem. O projeto precisa de uma para a geladeira no canto e outras para o micro-ondas e a air fryer acima da mesa.</li>
-<li><strong>Entrada:</strong> se os 140 cm são a largura do vão ou da parede ao lado dele. No desenho, a mureta marca esses 140 cm.</li>
+<li><strong>Entrada:</strong> se a parede de 140 cm encosta na parede da mesa. Desenhei assim, o que deixa 95 cm de passagem.</li>
 <li><strong>Umidade:</strong> a mancha acima da mesa precisa ser resolvida antes de pendurar os móveis dali.</li>
 </ul>
 </main>
@@ -107,11 +109,11 @@ const MESA={z:138,w:101,p:60,h:75};
 const ALTO={z0:60,w:SALA.mesa-MESA.z}; // armários altos da parede da mesa, do canto até a entrada
 const BANC={h:90,d:58};
 const $=i=>document.getElementById(i);
-const S={w:62,h:172,d:68,dob:'dir',cor:'salvia',cook:'gas',quando:'nova',vista:'geral',marca:false};
+const S={w:62,h:172,d:68,dob:'dir',cor:'salvia',cook:'gas',forno:'embutir',quando:'nova',vista:'geral',marca:false};
 let mexeu=false;
 try{const v2=localStorage.getItem('cozinha3d-2'),v=JSON.parse(v2||localStorage.getItem('cozinha3d')||'{}');mexeu=Number.isFinite(v.w);if(!v2)delete v.dob;for(const k of['w','h','d'])if(Number.isFinite(v[k]))S[k]=v[k];
- if(['esq','dir'].includes(v.dob))S.dob=v.dob;if(['salvia','branco','grafite'].includes(v.cor))S.cor=v.cor;if(['gas','ind'].includes(v.cook))S.cook=v.cook}catch(e){}
-const guarda=()=>{try{const{w,h,d,dob,cor,cook}=S;localStorage.setItem('cozinha3d-2',JSON.stringify({w,h,d,dob,cor,cook}))}catch(e){}};
+ if(['esq','dir'].includes(v.dob))S.dob=v.dob;if(['salvia','branco','grafite'].includes(v.cor))S.cor=v.cor;if(['gas','ind'].includes(v.cook))S.cook=v.cook;if(['embutir','sem'].includes(v.forno))S.forno=v.forno}catch(e){}
+const guarda=()=>{try{const{w,h,d,dob,cor,cook,forno}=S;localStorage.setItem('cozinha3d-2',JSON.stringify({w,h,d,dob,cor,cook,forno}))}catch(e){}};
 
 // ---------- projeto: toda medida sai daqui ----------
 const GEL={parede:4,fundo:5,topo:10};
@@ -124,7 +126,8 @@ function projeto(){
  m('D','Armário do cooktop','Panelas e formas, com chapa de inox embaixo','pia',169,172,66,SALA.topo-172,35,{portas:2,prat:1,inox:1});
  m('E','Gabinete da pia','Limpeza, lixo e sifão','pia',ini,0,137-ini,BANC.h-3,56,{arrE:2,portas:2,prat:0,chao:1});
  m('F','Gaveteiro','Talheres, utensílios, panos e potes','pia',137,0,32,BANC.h-3,56,{gav:[16,18,20,23],chao:1});
- m('G','Gabinete do cooktop','Dois gavetões para panelas','pia',169,0,66,BANC.h-3,56,{gav:[33,32],falso:12,chao:1});
+ if(S.forno==='embutir')m('G','Gabinete do cooktop e do forno','Forno elétrico de embutir, com respiro atrás e acima','pia',169,0,66,BANC.h-3,56,{forno:1,chao:1});
+ else m('G','Gabinete do cooktop','Dois gavetões para panelas','pia',169,0,66,BANC.h-3,56,{gav:[33,32],falso:12,chao:1});
  m('H','Nicho dos eletros','Micro-ondas e air fryer lado a lado','mesa',MESA.z,130,ALTO.w,40,45,{tipo:'nicho'});
  m('I','Armário da mesa','Caixas e louças','mesa',MESA.z,170,ALTO.w,SALA.topo-170,35,{arrE:3,portas:2,prat:1});
  // as duas folhas do J abrem para o lado da mesa, para não bater na porta do B
@@ -167,12 +170,12 @@ $('pontos').onchange=e=>{const li=e.target.closest('li'),i=pontos.findIndex(p=>p
  for(const f of li.querySelectorAll('[data-c]'))f.value=p[f.dataset.c];li.querySelector('small').textContent=atras(p);suja(p.id,dados(p));ligaPontos()};
 $('pontos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('li').dataset.id;pontos=pontos.filter(p=>p.id!==id);lista();suja(id,null);ligaPontos()};
 $('copia').onclick=()=>navigator.clipboard.writeText('Pontos da cozinha (cm)\n'+pontos.map((p,i)=>`${i+1}. ${TIPOS[p.tipo]}, ${p.parede==='porta'?'lado':'parede'} da ${PAR[p.parede].toLowerCase()}: ${p.canto} do canto, ${p.chao} do chão${p.obs?' ('+p.obs+')':''}`).join('\n')).then(()=>st('Copiado.'),()=>st('Não consegui copiar.'));
-const salvaGel=()=>{const{w,h,d,dob,cor,cook}=S;suja('@geladeira',{largura:w,altura:h,profundidade:d,dobradica:dob,portas:cor,cooktop:cook})};
+const salvaGel=()=>{const{w,h,d,dob,cor,cook,forno}=S;suja('@geladeira',{largura:w,altura:h,profundidade:d,dobradica:dob,portas:cor,cooktop:cook,forno})};
 async function abreDados(){try{const t=new Promise((_,n)=>setTimeout(()=>n(Error('tempo')),10000)),db=await Promise.race([window.claude?.use?window.claude.use('db'):null,t]);if(!db)throw Error('sem db');
   const c=db.collection('pontos'),q=await Promise.race([c.get(),t]);if(q.metadata?.fromCache&&!q.docs.length)throw Error('cache');
   pontos=q.docs.map(d=>limpo(d.id,d.data())).sort((a,b)=>a.em-b.em);ref=c;refAj=db.doc('ajustes/atual');
   const a=await Promise.race([refAj.get(),t]);if(a.exists){const g=a.data();for(const[k,n,x,y]of[['w','largura',54,80],['h','altura',145,195],['d','profundidade',55,80]])if(Number.isFinite(g[n]))S[k]=lim(g[n],x,y);
-   if(['esq','dir'].includes(g.dobradica))S.dob=g.dobradica;if(['salvia','branco','grafite'].includes(g.portas))S.cor=g.portas;if(['gas','ind'].includes(g.cooktop))S.cook=g.cooktop;painel();if(typeof refaz==='function')refaz()}
+   if(['esq','dir'].includes(g.dobradica))S.dob=g.dobradica;if(['salvia','branco','grafite'].includes(g.portas))S.cor=g.portas;if(['gas','ind'].includes(g.cooktop))S.cook=g.cooktop;if(['embutir','sem'].includes(g.forno))S.forno=g.forno;painel();lista();if(typeof refaz==='function')refaz()}
   else if(mexeu&&!a.metadata?.fromCache)salvaGel();st(pontos.length?'Pontos salvos.':'O que você marcar fica salvo.')}
  catch(e){st('Sem salvar aqui. Use Copiar a lista e cole no chat.')}
  lista();ligaPontos();$('marcar').disabled=$('mais').disabled=false}
@@ -215,7 +218,7 @@ const M={
  preto:mat('#17191a',.22,.1),ferro:mat('#2a2c2d',.65,.2),latao:mat('#b98d4c',.35,.6),branco:mat('#f5f3ec',.45),vidro:mat('#39403f',.15,.2),rod:mat('#4a5249',.8),linha:mat('#d8d4cb',.5),verde:mat('#5f8a4e',.8),barro:mat('#b8623f',.85)};
 const CORES={salvia:'#8fa888',branco:'#f1eee6',grafite:'#4a5053'};
 
-const mexe=[];let itens=[],grupo,altos,frente,altosM,arco,cotas=[],nomes=[];
+const mexe=[];let marcados=[];let itens=[],grupo,altos,frente,altosM,gc,arco,cotas=[],nomes=[];
 function bx(p,w,h,d,m,x,y,z,sombra=true){const o=new T.Mesh(new T.BoxGeometry(Math.max(w,.05),Math.max(h,.05),Math.max(d,.05)),m);o.position.set(x+w/2,y+h/2,z+d/2);o.castShadow=sombra;o.receiveShadow=true;p.add(o);return o}
 function cil(p,r,h,m,x,y,z,r2=r){const o=new T.Mesh(new T.CylinderGeometry(r2,r,h,28),m);o.position.set(x,y+h/2,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
 const gr=(p,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);p.add(g);return g};
@@ -240,6 +243,7 @@ function movel(m){
   bx(q,L,H-2*f,1.8,M.porta,esq?0:-L,0,0);
   puxV(q,esq?L-3.5:-L+3.5,m.y>100?4:H-22,1.8);
   abre(q,m.k,v=>q.rotation.y=(esq?-1:1)*v*1.55)}
+ if(m.forno)forno(g,(w-60)/2,y+2,D,w,H);
  if(m.gav){let yy=y+H-(m.falso||0);if(m.falso)bx(g,w-2*f,m.falso-2*f,1.8,M.porta,f,yy+f,D);
   for(const gh of m.gav){yy-=gh;const q=gr(g,0,yy,D),prof=D-6;bx(q,w-2*f,gh-2*f,1.8,M.porta,f,f,0);puxH(q,w/2,gh-5,1.8,Math.min(w*.45,20));
    bx(q,w-7,1,prof,M.dentro,3.5,2,-prof);for(const x of[3.5,w-4.7])bx(q,1.2,gh*.55,prof,M.dentro,x,2,-prof);bx(q,w-7,gh*.55,1.2,M.dentro,3.5,2,-prof);
@@ -247,6 +251,13 @@ function movel(m){
    abre(q,m.k,v=>q.position.z=D+v*32)}}
  return g}
 
+// Forno de embutir padrão de 60 cm; medidas supostas até haver modelo.
+function forno(g,x,y,D,w,H){const topo=y-2+H;
+ bx(g,w-.4,topo-y-60.2,1.8,M.porta,.2,y+60,D);for(const a of[.2,w-x+.2])bx(g,x-.4,60,1.8,M.porta,a,y,D);bx(g,w-.4,1.7,1.8,M.porta,.2,y-2+.2,D);
+ for(let i=0;i<9;i++)bx(g,2.6,.8,.1,M.rod,w/2-21+i*5,y+66,D+1.8,false); // respiro
+ bx(g,60,1.5,50,M.inox2,x,y,D-50);bx(g,60,1.5,50,M.inox2,x,y+47,D-50);for(const a of[x,x+58.5])bx(g,1.5,47,50,M.inox2,a,y,D-50);bx(g,60,47,1,M.ferro,x,y,D-50);bx(g,56,.6,44,M.inox,x+2,y+23,D-47,false);
+ bx(g,59.6,10.5,2.4,M.preto,x+.2,y+49.2,D);for(const a of[8,52])cil(g,2.1,2,M.inox,0,0,0).position.set(x+a,y+54.5,D+3.4),g.children[g.children.length-1].rotation.x=Math.PI/2;bx(g,13,4,.2,M.vidro,x+23.5,y+52.5,D+2.4,false);
+ const q=gr(g,x+.2,y+.4,D);bx(q,59.6,48.4,2.4,M.preto,0,0,0);bx(q,44,27,.2,M.vidro,7.8,10,2.4,false);bx(q,48,1.3,1.3,M.inox,5.8,43,5);for(const a of[8,50])bx(q,1.3,1.3,2.8,M.inox,a,43,2.4);abre(q,'G',v=>q.rotation.x=v*1.5)}
 function geladeira(p){
  const{w,h,d}=S,g=gr(p,GEL.parede,0,GEL.fundo),D=d-7,cong=Math.round(h*.27);
  const c=M.dentro;bx(g,w,h-3,1.5,M.gel,0,3,0);for(const x of[0,w-3])bx(g,3,h-3,D,M.gel,x,3,0);bx(g,w,4,D,M.gel,0,3,0);bx(g,w,4,D,M.gel,0,h-4,0);bx(g,w-6,4,D,c,3,h-cong-2,0);
@@ -305,14 +316,16 @@ function nova(){
 
 // ---------- sala ----------
 const PX=SALA.pia+15;
-{const P=M.parede;bx(sc,PX+10,SALA.teto,10,P,-10,0,-10);bx(sc,10,SALA.teto,SALA.mesa,P,-10,0,0);bx(sc,SALA.pia,SALA.azulejo,.3,M.azul,0,0,0,false);
+const fundoPia=gr(sc),paredeE=gr(sc);
+{const P=M.parede;bx(paredeE,SALA.porta,SALA.teto,10,P,0,0,SALA.mesa,false);bx(fundoPia,PX+10,SALA.teto,10,P,-10,0,-10);bx(sc,10,SALA.teto,SALA.mesa,P,-10,0,0);bx(fundoPia,SALA.pia,SALA.azulejo,.3,M.azul,0,0,0,false);
  bx(sc,PX+10,4,SALA.mesa+22,M.piso,-10,-4,-10,false);bx(sc,SALA.porta,10,10,P,0,0,SALA.mesa,false)}
 
 const V3=(a)=>new T.Vector3(...a);
 const matL=new T.LineBasicMaterial({color:'#c2542f',depthTest:false});
 function cota(vista,a,b,t){const l=new T.Line(new T.BufferGeometry().setFromPoints([V3(a),V3(b)]),matL),dir=V3(b).sub(V3(a)).normalize(),cam=vista==='pia'?V3([0,0,1]):vista==='mesa'?V3([1,0,0]):V3([0,1,0]),n=dir.clone().cross(cam).multiplyScalar(3);
- const g=gr(grupo);g.add(l);for(const p of[a,b])g.add(new T.Line(new T.BufferGeometry().setFromPoints([V3(p).add(n),V3(p).sub(n)]),matL));g.traverse(o=>o.renderOrder=9);cotas.push({vista,g,p:V3(a).add(V3(b)).multiplyScalar(.5),t})}
+ const g=gr(gc);g.add(l);for(const p of[a,b])g.add(new T.Line(new T.BufferGeometry().setFromPoints([V3(p).add(n),V3(p).sub(n)]),matL));g.traverse(o=>o.renderOrder=9);cotas.push({vista,g,p:V3(a).add(V3(b)).multiplyScalar(.5),t})}
 function marcas(){
+ cota('porta',[0,-9,SALA.mesa-2],[SALA.porta,-9,SALA.mesa-2],SALA.porta+'');cota('porta',[SALA.porta,-9,SALA.mesa-2],[SALA.pia,-9,SALA.mesa-2],SALA.pia-SALA.porta+' de passagem');
  if(S.quando==='hoje'){for(const[t,...p]of[['Micro-ondas',29,150,24],['Pia',110,132,30],['Fogão',196,108,30],['Mesa',35,108,175]])nomes.push({t,p:V3(p)});cota('pia',[0,-8,60],[SALA.pia,-8,60],'235 cm');return}
  const vao=S.w+GEL.parede+2,z=62,L=(v,a,b)=>cota(v,a,b,Math.round(V3(a).distanceTo(V3(b)))+'');
  L('pia',[0,-9,z],[vao+2,-9,z]);L('pia',[vao+2,-9,z],[137,-9,z]);L('pia',[137,-9,z],[169,-9,z]);L('pia',[169,-9,z],[235,-9,z]);L('pia',[0,-24,z],[235,-24,z]);
@@ -330,28 +343,32 @@ const fio=mat('#c2410c',.5,0,{depthTest:false,transparent:true});
 function poe(){if(gp){sc.remove(gp);gp.traverse(o=>o.geometry?.dispose())}gp=gr(sc);tags.querySelectorAll('.pt').forEach(e=>e.remove());
  marcados=pontos.map((p,i)=>{const pos=p.parede==='pia'?[p.canto,p.chao,1]:p.parede==='mesa'?[1,p.chao,p.canto]:[p.canto,p.chao,SALA.mesa-1];
   const o=bx(gp,p.parede==='mesa'?1:7,11,p.parede==='mesa'?7:1,fio,0,0,0,false);o.position.set(...pos);o.renderOrder=8;
-  const el=document.createElement('span');el.className='pt';el.textContent=i+1;tags.append(el);return{p:V3(pos),par:p.parede,el}});sujo=true}
-let marcados=[];ligaPontos=poe;
+  const el=document.createElement('span');el.className='pt';el.textContent=i+1;tags.append(el);return{p:V3(pos),par:p.parede,el,o}});placas()}
+function placas(){for(const c of marcados)c.o.visible=S.vista==='geral'||S.vista==='cima'||S.vista===c.par;sujo=true}
+ligaPontos=poe;
 function modo(on){S.marca=on;$('marcar').setAttribute('aria-pressed',on);$('marcar').textContent=on?'Pronto':'Marcar tomada';$('dica').hidden=!on;ren.domElement.style.cursor=on?'crosshair':'';
  if(on){if(S.quando!=='hoje'){S.quando='hoje';monta()}if(S.vista==='cima'||S.vista==='geral')vai('pia');painel()}}
 $('marcar').onclick=()=>modo(!S.marca);
 function naParede(){ // onde o toque cruza a parede, ignorando os móveis
- const a=new T.Vector3(),r=raio.ray,ok=[];if(r.intersectPlane(new T.Plane(V3([0,0,1]),0),a)&&a.x>=0&&a.x<=SALA.pia&&a.y>=0&&a.y<=SALA.teto)ok.push(['pia',a.x,a.y]);
+ const a=new T.Vector3(),r=raio.ray,ok=[];
+ if(S.vista==='porta')return r.intersectPlane(new T.Plane(V3([0,0,-1]),SALA.mesa),a)&&a.x>=0&&a.x<=SALA.porta&&a.y>=0&&a.y<=SALA.teto?['porta',a.x,a.y]:null;
+ if(r.intersectPlane(new T.Plane(V3([0,0,1]),0),a)&&a.x>=0&&a.x<=SALA.pia&&a.y>=0&&a.y<=SALA.teto)ok.push(['pia',a.x,a.y]);
  if(r.intersectPlane(new T.Plane(V3([1,0,0]),0),a)&&a.z>=0&&a.z<=SALA.mesa&&a.y>=0&&a.y<=SALA.teto)ok.push(['mesa',a.z,a.y]);return ok.find(o=>o[0]===S.vista)||ok[0]}
-function limpa(){if(!grupo)return;for(const g of[grupo,altos,frente,altosM]){sc.remove(g);g.traverse(o=>{o.geometry?.dispose()})}}
+function limpa(){if(!grupo)return;for(const g of[grupo,altos,frente,altosM,gc]){sc.remove(g);g.traverse(o=>{o.geometry?.dispose()})}}
 function monta(){
  const abertos=new Set(mexe.filter(m=>m.alvo).map((m)=>m.id));limpa();mexe.length=0;cotas=[];nomes=[];arco=null;
- grupo=gr(sc);altos=gr(sc);frente=gr(sc);altosM=gr(sc);M.porta.color.set(CORES[S.cor]);
+ grupo=gr(sc);altos=gr(sc);frente=gr(sc);altosM=gr(sc);gc=gr(sc); // gc: cotas, visíveis mesmo com os móveis escondidos
+ M.porta.color.set(CORES[S.cor]);
  if(S.quando==='nova')nova();else hoje();marcas();
  mexe.forEach((m,i)=>{m.id=m.k+i;if(abertos.has(m.id)){m.v=m.alvo=1;m.f(1)}});
  tags.querySelectorAll('span:not(.pt)').forEach(e=>e.remove());for(const c of[...cotas,...nomes]){c.el=document.createElement('span');c.el.textContent=c.t;tags.append(c.el)}
  mostra();$('abrir').disabled=S.quando==='hoje';$('abrir').style.opacity=S.quando==='hoje'?.45:1;estado();sujo=true}
-function mostra(){altos.visible=S.vista!=='cima';frente.visible=S.vista!=='pia';altosM.visible=S.vista!=='cima'&&S.vista!=='pia';if(arco)arco.visible=S.vista==='cima';for(const c of cotas)c.g.visible=c.vista===S.vista;sujo=true}
+function mostra(){placas();const E=S.vista==='porta';fundoPia.visible=grupo.visible=!E;paredeE.visible=E;altos.visible=!E&&S.vista!=='cima';frente.visible=S.vista!=='pia';altosM.visible=S.vista!=='cima'&&S.vista!=='pia';if(arco)arco.visible=S.vista==='cima';for(const c of cotas)c.g.visible=c.vista===S.vista;sujo=true}
 function estado(){const a=mexe.some(m=>m.alvo);$('abrir').setAttribute('aria-pressed',a);$('abrir').textContent=a?'Fechar tudo':'Abrir tudo'}
 
 // ---------- câmera ----------
-const VISTAS={geral:[[470,235,500],[92,98,70],1],pia:[[118,118,760],[118,108,40],1],mesa:[[830,118,124],[20,108,124],1],cima:[[118,850,126],[118,0,125],1]};
-const LARG={geral:440,pia:310,mesa:330,cima:310},ALT={geral:395,pia:350,mesa:350,cima:365};
+const VISTAS={geral:[[470,235,500],[92,98,70],1],pia:[[118,118,760],[118,108,40],1],mesa:[[830,118,124],[20,108,124],1],porta:[[118,118,-700],[118,108,240],1],cima:[[118,850,126],[118,0,125],1]};
+const LARG={geral:440,pia:310,mesa:330,porta:310,cima:310},ALT={geral:395,pia:350,mesa:350,porta:350,cima:365};
 let voo=null,sujo=true;const calmo=matchMedia('(prefers-reduced-motion:reduce)');
 const barra=()=>document.querySelector('.barra').offsetHeight+12;
 function destino(v){const[p,t]=VISTAS[v],a=V3(p),b=V3(t),dir=a.clone().sub(b).normalize(),tg=Math.tan(cam.fov*Math.PI/360),r=cena.clientWidth/cena.clientHeight,livre=1-(barra()+12)/cena.clientHeight;
