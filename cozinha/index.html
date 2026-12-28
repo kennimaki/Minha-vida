@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cozinha completa 3D</title>
-<meta name="claude:search" content="Modelo 3D interativo de uma cozinha planejada completa em L, em português. A pessoa gira a cozinha, abre portas e gavetas, compara antes e depois, muda o tamanho da geladeira e vê medidas em centímetros e avisos de encaixe. Armários verde sálvia com madeira, geladeira no canto e cooktop. Também: planta, projeto de marcenaria, simulador de cozinha.">
+<meta name="claude:search" content="Modelo 3D interativo de uma cozinha planejada completa em L, em português. A pessoa marca tomadas nas paredes, gira a cozinha, abre portas e gavetas, compara antes e depois, muda o tamanho da geladeira e vê medidas em centímetros e avisos de encaixe. Armários verde sálvia com madeira, geladeira no canto e cooktop. Também: planta, projeto de marcenaria, simulador de cozinha.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161a17);--ink:light-dark(#1d2620,#eef2ec);--soft:light-dark(#566159,#a9b5ab);--line:light-dark(#dbe1da,#333b35);--on:light-dark(#2f4a37,#bcd3b8);--onink:light-dark(#fff,#16211a);--room:light-dark(#d9e0d6,#232a25);--alert:light-dark(#a8331b,#ff9c82)}
@@ -37,6 +37,14 @@ table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:500;color:var(--soft);font-size:14px}td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
 td button{padding:0;min-height:0;text-align:left;font-size:16px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+#dica{position:absolute;top:12px;left:12px;right:12px;margin:auto;width:fit-content;max-width:calc(100% - 24px);padding:8px 14px;border-radius:10px;background:var(--on);color:var(--onink);font-weight:500;pointer-events:none}
+#tags .pt{background:#c2410c;color:#fff;border-radius:99px;min-width:26px;text-align:center}
+#pontos li{display:grid;grid-template-columns:32px 1.3fr 1fr .8fr .8fr 1.6fr auto;gap:8px 12px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line)}
+#pontos label{margin:0;font-size:14px;color:var(--soft)}#pontos i{font-style:normal;font-weight:600;align-self:center}
+#pontos small{grid-column:2/-1;font-size:14px;color:var(--soft)}
+#pontos input,#pontos select{display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px}
+.bt{border:1px solid var(--line)}.ini{justify-content:flex-start;margin-top:12px}button:disabled{opacity:.45;cursor:default}
+@media(max-width:760px){#pontos li{grid-template-columns:28px 1fr 1fr}#pontos li label:nth-of-type(3){grid-column:2}#pontos .ob{grid-column:2/-1}#pontos li button{grid-column:2/-1;justify-self:start}}
 @media(max-width:600px){thead{display:none}tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:1px 0}td button{min-height:36px}button{padding:0 11px}#cena{height:74vh}}
 </style>
 </head>
@@ -44,16 +52,22 @@ td button{padding:0;min-height:0;text-align:left;font-size:16px;text-decoration:
 <section id="cena" aria-label="Modelo 3D da cozinha">
 <div id="espera">Montando a cozinha…</div>
 <div id="tags" aria-hidden="true"></div>
+<p id="dica" hidden>Toque na parede, no lugar da tomada. Dá para tocar através dos móveis.</p>
 <div class="barra">
 <div class="seg" id="vistas" role="group" aria-label="Vista"><button data-v="geral">Geral</button><button data-v="pia">Pia</button><button data-v="mesa">Mesa</button><button data-v="cima">De cima</button></div>
 <div class="seg" id="quando" role="group" aria-label="Antes ou depois"><button data-q="hoje">Hoje</button><button data-q="nova">Nova</button></div>
 <div class="seg"><button id="abrir" aria-pressed="false">Abrir tudo</button></div>
+<div class="seg"><button id="marcar" aria-pressed="false" disabled>Marcar tomada</button></div>
 </div>
 </section>
 <main>
 <h1>Cozinha nova, com a geladeira no canto</h1>
-<p>A geladeira vai para o lugar do micro-ondas. O fogão sai e entra um cooktop na bancada nova. O micro-ondas e a air fryer sobem para um nicho acima da mesa.</p>
+<p>A geladeira vai para o lugar do micro-ondas. O fogão sai e entra um cooktop na bancada nova. O micro-ondas e a air fryer sobem para um nicho acima da mesa, e os armários altos fazem um L de parede a parede.</p>
 <p class="soft">Arraste para girar e toque em uma porta ou gaveta para abrir. Medidas em centímetros, ainda sem trena: não corte nada por aqui. Em “Hoje”, a geladeira não aparece porque falta saber onde ela está.</p>
+<section id="tomadas"><h2>Tomadas e outros pontos</h2>
+<p class="soft">Toque em <strong>Marcar tomada</strong> no desenho e depois na parede. Acerte as medidas aqui, contando do canto entre a parede da pia e a da mesa.</p>
+<ul id="pontos"></ul>
+<div class="op ini"><button id="mais" class="bt" disabled>Adicionar pela medida</button><button id="copia" class="bt">Copiar a lista</button><span id="salvo" class="soft" role="status">Carregando os pontos…</span></div></section>
 <div class="duas">
 <section><h2>Sua geladeira</h2>
 <p class="soft">Comecei com um tamanho comum. Coloque o tamanho da sua e os armários se ajustam.</p>
@@ -76,8 +90,8 @@ td button{padding:0;min-height:0;text-align:left;font-size:16px;text-decoration:
 <li><strong>Geladeira:</strong> largura, altura, profundidade, lado da dobradiça e as folgas de ventilação do manual.</li>
 <li><strong>Cooktop:</strong> gás ou indução. Gás pede ponto de gás com registro acessível e gabinete ventilado. Indução costuma pedir circuito elétrico só para ela.</li>
 <li><strong>Bancada:</strong> o tampo de inox atual vai só até o fogão. O cooktop precisa de um tampo novo, com recorte nas medidas do manual.</li>
-<li><strong>Tomadas:</strong> uma para a geladeira no canto e outras para o micro-ondas e a air fryer acima da mesa.</li>
-<li><strong>Porta da cozinha:</strong> para que lado abre. Ela pode bater na mesa ou no nicho.</li>
+<li><strong>Tomadas:</strong> marque as que existem. O projeto precisa de uma para a geladeira no canto e outras para o micro-ondas e a air fryer acima da mesa.</li>
+<li><strong>Entrada:</strong> se os 140 cm são a largura do vão ou da parede ao lado dele. No desenho, a mureta marca esses 140 cm.</li>
 <li><strong>Umidade:</strong> a mancha acima da mesa precisa ser resolvida antes de pendurar os móveis dali.</li>
 </ul>
 </main>
@@ -90,12 +104,14 @@ const SALA={pia:235,mesa:248,porta:140,teto:250,topo:240,azulejo:147};
 const CUBA={x:110,w:42,d:32};            // a cuba fica onde está hoje, para não mexer no encanamento
 const COOK={x:202,w:58,d:48};
 const MESA={z:138,w:101,p:60,h:75};
+const ALTO={z0:60,w:SALA.mesa-MESA.z}; // armários altos da parede da mesa, do canto até a entrada
 const BANC={h:90,d:58};
 const $=i=>document.getElementById(i);
-const S={w:62,h:172,d:68,dob:'esq',cor:'salvia',cook:'gas',quando:'nova',vista:'geral'};
-try{const v=JSON.parse(localStorage.getItem('cozinha3d')||'{}');for(const k of['w','h','d'])if(Number.isFinite(v[k]))S[k]=v[k];
+const S={w:62,h:172,d:68,dob:'dir',cor:'salvia',cook:'gas',quando:'nova',vista:'geral',marca:false};
+let mexeu=false;
+try{const v2=localStorage.getItem('cozinha3d-2'),v=JSON.parse(v2||localStorage.getItem('cozinha3d')||'{}');mexeu=Number.isFinite(v.w);if(!v2)delete v.dob;for(const k of['w','h','d'])if(Number.isFinite(v[k]))S[k]=v[k];
  if(['esq','dir'].includes(v.dob))S.dob=v.dob;if(['salvia','branco','grafite'].includes(v.cor))S.cor=v.cor;if(['gas','ind'].includes(v.cook))S.cook=v.cook}catch(e){}
-const guarda=()=>{try{const{w,h,d,dob,cor,cook}=S;localStorage.setItem('cozinha3d',JSON.stringify({w,h,d,dob,cor,cook}))}catch(e){}};
+const guarda=()=>{try{const{w,h,d,dob,cor,cook}=S;localStorage.setItem('cozinha3d-2',JSON.stringify({w,h,d,dob,cor,cook}))}catch(e){}};
 
 // ---------- projeto: toda medida sai daqui ----------
 const GEL={parede:4,fundo:5,topo:10};
@@ -103,14 +119,16 @@ function projeto(){
  const vao=S.w+GEL.parede+2, ini=vao+2, base=S.h+GEL.topo, a=[];
  const m=(k,nome,uso,par,u,y,w,h,d,x={})=>a.push({k,nome,uso,par,u,y,w,h,d,...x});
  m('A','Painel da geladeira','Fecha a lateral e segura o armário B','pia',vao,0,2,SALA.topo,62,{tipo:'painel'});
- m('B','Armário sobre a geladeira','Caixas grandes e o que se usa pouco','pia',0,base,vao,SALA.topo-base,60,{portas:2,prat:0});
- m('C','Armário da pia','Pratos, copos e mantimentos','pia',ini+3,142,166-ini,SALA.topo-142,35,{portas:2,prat:2});
+ m('B','Armário do canto, sobre a geladeira','Caixas grandes. O fundo do canto fica para o que se usa pouco','pia',0,base,vao,SALA.topo-base,60,{arrE:37,arrD:2,folhas:[[vao-39,'dir']]});
+ m('C','Armário da pia','Pratos, copos e mantimentos','pia',ini,142,169-ini,SALA.topo-142,35,{arrE:2,portas:2,prat:2});
  m('D','Armário do cooktop','Panelas e formas, com chapa de inox embaixo','pia',169,172,66,SALA.topo-172,35,{portas:2,prat:1,inox:1});
- m('E','Gabinete da pia','Limpeza, lixo e sifão','pia',ini,0,137-ini,BANC.h-3,56,{portas:2,prat:0,chao:1});
+ m('E','Gabinete da pia','Limpeza, lixo e sifão','pia',ini,0,137-ini,BANC.h-3,56,{arrE:2,portas:2,prat:0,chao:1});
  m('F','Gaveteiro','Talheres, utensílios, panos e potes','pia',137,0,32,BANC.h-3,56,{gav:[16,18,20,23],chao:1});
  m('G','Gabinete do cooktop','Dois gavetões para panelas','pia',169,0,66,BANC.h-3,56,{gav:[33,32],falso:12,chao:1});
- m('H','Nicho dos eletros','Micro-ondas e air fryer lado a lado','mesa',MESA.z,130,MESA.w,40,45,{tipo:'nicho'});
- m('I','Armário da mesa','Caixas e louças','mesa',MESA.z,170,MESA.w,SALA.topo-170,35,{portas:2,prat:1});
+ m('H','Nicho dos eletros','Micro-ondas e air fryer lado a lado','mesa',MESA.z,130,ALTO.w,40,45,{tipo:'nicho'});
+ m('I','Armário da mesa','Caixas e louças','mesa',MESA.z,170,ALTO.w,SALA.topo-170,35,{arrE:3,portas:2,prat:1});
+ // as duas folhas do J abrem para o lado da mesa, para não bater na porta do B
+ m('J','Armário de ligação do L','Une o canto ao armário da mesa, acima da porta da geladeira','mesa',ALTO.z0,base,MESA.z-ALTO.z0,SALA.topo-base,35,{arrD:5,folhas:[[45,'esq'],[MESA.z-ALTO.z0-50,'esq']]});
  return a;
 }
 function avisos(){
@@ -118,14 +136,46 @@ function avisos(){
  const borda=CUBA.x-CUBA.w/2-(vao+2);
  p(borda>=4,borda>=4?`Geladeira e painel ocupam ${vao+2} cm e sobram ${borda} cm de bancada antes da cuba.`:`Larga demais: ${borda<0?'invade a cuba':'sobram só '+borda+' cm antes da cuba'}. Use até ${CUBA.x-CUBA.w/2-4-GEL.parede-4} cm ou será preciso mudar a pia de lugar.`);
  const ponta=GEL.fundo+S.d+S.w, fol=MESA.z-ponta;
- p(fol>=0,fol>=0?`A porta da geladeira abre até ${ponta} cm do canto e a mesa começa a ${MESA.z} cm.`:`A porta da geladeira bate na mesa por ${-fol} cm. A mesa teria de encolher ou ir mais para a porta da cozinha.`);
+ p(fol>=0,fol>=0?`A porta da geladeira abre até ${ponta} cm do canto e a mesa começa a ${MESA.z} cm.`:`A porta da geladeira bate na mesa por ${-fol} cm. A mesa teria de encolher ou ir mais para a entrada.`);
  const alt=SALA.topo-S.h-GEL.topo;
  p(alt>=40,`O armário sobre a geladeira fica com ${alt} cm de altura${alt<40?', baixo para caixas grandes.':'.'}`);
- p(S.dob==='esq',S.dob==='esq'?'Com a dobradiça à esquerda, você tira as coisas direto para a bancada. Confira se as gavetas saem com a porta aberta junto da parede.':'Com a dobradiça à direita, a porta aberta fica entre a geladeira e a pia. Muitos modelos permitem inverter a porta.');
+ p(true,S.dob==='esq'?'Com a dobradiça à esquerda, você tira as coisas direto para a bancada. Confira se as gavetas saem com a porta aberta junto da parede.':'A porta abre com a dobradiça à direita. Aberta, ela fica entre você e a pia: tire as coisas pelo lado da mesa.');
  p(true,'O armário do cooktop fica 82 cm acima da bancada. Confira no manual a distância mínima até as bocas.');
  return r;
 }
 
+// ---------- tomadas e pontos ----------
+let pontos=[],ref=null,refAj=null,ligaPontos=()=>{};const TIPOS={tomada:'Tomada',interruptor:'Interruptor',gas:'Ponto de gás',agua:'Ponto de água',quadro:'Quadro de luz',outro:'Outro'},PAR={pia:'Pia',mesa:'Mesa',porta:'Entrada'};
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),lim=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v||0)));
+const LADO={pia:SALA.pia,mesa:SALA.mesa,porta:SALA.porta};
+const limpo=(id,d)=>{const parede=PAR[d.parede]?d.parede:'pia';return{id,tipo:TIPOS[d.tipo]?d.tipo:'tomada',parede,canto:lim(d.canto,0,LADO[parede]),chao:lim(d.chao,0,SALA.teto),obs:String(d.obs??'').slice(0,120),em:+d.em||0}};
+function atras(p){const vao=S.w+GEL.parede+2;if(p.parede==='porta')return'';
+ if(p.parede==='pia'&&p.canto<vao&&p.chao<S.h)return'No projeto novo: atrás da geladeira.';
+ const m=projeto().find(m=>m.par===p.parede&&p.canto>=m.u&&p.canto<=m.u+m.w&&p.chao>=m.y&&p.chao<=m.y+m.h);
+ return m?`No projeto novo: ${m.k==='H'?'dentro do':'atrás do'} módulo ${m.k}, ${m.nome.toLowerCase()}.`:p.parede==='pia'&&p.chao>=BANC.h?'No projeto novo: livre, acima da bancada.':'No projeto novo: livre na parede.'}
+function lista(){
+ $('pontos').innerHTML=pontos.map((p,i)=>{const op=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join(''),id=esc(p.id);
+  return`<li data-id="${id}"><i>${i+1}</i><label>O que é<select data-c="tipo" id="t-${id}">${op(TIPOS,p.tipo)}</select></label><label>Parede<select data-c="parede" id="p-${id}">${op(PAR,p.parede)}</select></label><label>Do canto (cm)<input data-c="canto" id="x-${id}" type="number" inputmode="numeric" min="0" value="${p.canto}"></label><label>Do chão (cm)<input data-c="chao" id="y-${id}" type="number" inputmode="numeric" min="0" value="${p.chao}"></label><label class="ob">Observação<input data-c="obs" id="n-${id}" maxlength="120" placeholder="Ex.: dupla, 220 V" value="${esc(p.obs)}"></label><button class="bt">Excluir</button><small>${atras(p)}</small></li>`}).join('')||'<li style="display:block">Nenhum ponto marcado ainda.</li>'}
+const st=t=>$('salvo').textContent=t,fila=new Map();let gravando=false,relogio;
+function suja(id,v){fila.set(id,v);if(!ref){st('Sem salvar aqui. Use Copiar a lista e cole no chat.');return}st('Salvando…');clearTimeout(relogio);relogio=setTimeout(grava,400)}
+async function grava(){if(gravando||!ref)return;gravando=true;try{while(fila.size){const[id,v]=fila.entries().next().value;fila.delete(id);
+  try{const d=id==='@geladeira'?refAj:ref.doc(id);if(v)await d.set(v);else await d.delete()}catch(e){if(!fila.has(id))fila.set(id,v);throw e}}st('Salvo. O Claude consegue ler.')}catch(e){st('Não salvou. Use Copiar a lista e cole no chat.')}gravando=false}
+const dados=({id,...r})=>r;
+function novo(parede,canto,chao){const p=limpo('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),{tipo:'tomada',parede,canto,chao,em:Date.now()});pontos.push(p);lista();suja(p.id,dados(p));ligaPontos()}
+$('mais').onclick=()=>{novo('pia',0,30);const p=pontos[pontos.length-1];$('x-'+p.id).focus();$('x-'+p.id).select()};
+$('pontos').onchange=e=>{const li=e.target.closest('li'),i=pontos.findIndex(p=>p.id===li?.dataset.id),c=e.target.dataset.c;if(i<0||!c)return;const p=pontos[i]=limpo(pontos[i].id,{...pontos[i],[c]:e.target.value});
+ for(const f of li.querySelectorAll('[data-c]'))f.value=p[f.dataset.c];li.querySelector('small').textContent=atras(p);suja(p.id,dados(p));ligaPontos()};
+$('pontos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('li').dataset.id;pontos=pontos.filter(p=>p.id!==id);lista();suja(id,null);ligaPontos()};
+$('copia').onclick=()=>navigator.clipboard.writeText('Pontos da cozinha (cm)\n'+pontos.map((p,i)=>`${i+1}. ${TIPOS[p.tipo]}, ${p.parede==='porta'?'lado':'parede'} da ${PAR[p.parede].toLowerCase()}: ${p.canto} do canto, ${p.chao} do chão${p.obs?' ('+p.obs+')':''}`).join('\n')).then(()=>st('Copiado.'),()=>st('Não consegui copiar.'));
+const salvaGel=()=>{const{w,h,d,dob,cor,cook}=S;suja('@geladeira',{largura:w,altura:h,profundidade:d,dobradica:dob,portas:cor,cooktop:cook})};
+async function abreDados(){try{const t=new Promise((_,n)=>setTimeout(()=>n(Error('tempo')),10000)),db=await Promise.race([window.claude?.use?window.claude.use('db'):null,t]);if(!db)throw Error('sem db');
+  const c=db.collection('pontos'),q=await Promise.race([c.get(),t]);if(q.metadata?.fromCache&&!q.docs.length)throw Error('cache');
+  pontos=q.docs.map(d=>limpo(d.id,d.data())).sort((a,b)=>a.em-b.em);ref=c;refAj=db.doc('ajustes/atual');
+  const a=await Promise.race([refAj.get(),t]);if(a.exists){const g=a.data();for(const[k,n,x,y]of[['w','largura',54,80],['h','altura',145,195],['d','profundidade',55,80]])if(Number.isFinite(g[n]))S[k]=lim(g[n],x,y);
+   if(['esq','dir'].includes(g.dobradica))S.dob=g.dobradica;if(['salvia','branco','grafite'].includes(g.portas))S.cor=g.portas;if(['gas','ind'].includes(g.cooktop))S.cook=g.cooktop;painel();if(typeof refaz==='function')refaz()}
+  else if(mexeu&&!a.metadata?.fromCache)salvaGel();st(pontos.length?'Pontos salvos.':'O que você marcar fica salvo.')}
+ catch(e){st('Sem salvar aqui. Use Copiar a lista e cole no chat.')}
+ lista();ligaPontos();$('marcar').disabled=$('mais').disabled=false}
 function painel(){
  for(const k of['w','h','d']){$('f-'+k).value=S[k];$('o-'+k).textContent=S[k]+' cm'}
  document.querySelectorAll('[data-op]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[g.dataset.op]===b.dataset.o)));
@@ -184,10 +234,12 @@ function movel(m){
  for(let i=1;i<=(m.prat||0);i++)bx(g,w-2*t,t,D-3,cor,t,y+H*i/(m.prat+1),.7);
  if(m.inox)bx(g,w,.3,d,M.inox,0,y-.35,0);
  const f=.2;
- if(m.portas){const n=m.portas,lw=w/n;for(let i=0;i<n;i++){const esq=i<n/2,q=gr(g,esq?lw*i+f:lw*(i+1)-f,y+f,D),L=lw-2*f;
+ const aE=m.arrE||0,aD=m.arrD||0;if(aE)bx(g,aE-.2,H,1.8,M.porta,0,y,D);if(aD)bx(g,aD-.2,H,1.8,M.porta,w-aD+.2,y,D);
+ const lw=(w-aE-aD)/(m.portas||1),fs=m.folhas||Array.from({length:m.portas||0},(_,i)=>[lw,i<m.portas/2?'esq':'dir']);
+ let fx=aE;for(const[l,lado]of fs){const esq=lado==='esq',q=gr(g,esq?fx+f:fx+l-f,y+f,D),L=l-2*f;fx+=l;
   bx(q,L,H-2*f,1.8,M.porta,esq?0:-L,0,0);
-  const px=esq?L-3.5:-L+3.5;puxV(q,px,m.y>100?4:H-22,1.8);
-  abre(q,m.k,v=>q.rotation.y=(esq?-1:1)*v*1.55)}}
+  puxV(q,esq?L-3.5:-L+3.5,m.y>100?4:H-22,1.8);
+  abre(q,m.k,v=>q.rotation.y=(esq?-1:1)*v*1.55)}
  if(m.gav){let yy=y+H-(m.falso||0);if(m.falso)bx(g,w-2*f,m.falso-2*f,1.8,M.porta,f,yy+f,D);
   for(const gh of m.gav){yy-=gh;const q=gr(g,0,yy,D),prof=D-6;bx(q,w-2*f,gh-2*f,1.8,M.porta,f,f,0);puxH(q,w/2,gh-5,1.8,Math.min(w*.45,20));
    bx(q,w-7,1,prof,M.dentro,3.5,2,-prof);for(const x of[3.5,w-4.7])bx(q,1.2,gh*.55,prof,M.dentro,x,2,-prof);bx(q,w-7,gh*.55,1.2,M.dentro,3.5,2,-prof);
@@ -242,7 +294,7 @@ function hoje(){
 function nova(){
  itens=projeto();itens.forEach(movel);
  const vao=S.w+GEL.parede+2;geladeira(grupo);bancada(grupo,vao+2);
- const H=itens.find(i=>i.k==='H'),g=noLugar(H,altosM);micro(g,43,131.5,3);fryer(g,20,131.5,20);
+ const H=itens.find(i=>i.k==='H'),g=noLugar(H,altosM);micro(g,50,131.5,3);fryer(g,25,131.5,20);
  mesa(frente,MESA.z,MESA.w,MESA.p);
  // pratos e copos no C
  const C=itens.find(i=>i.k==='C'),c=noLugar(C,altos);if(C.w>50){for(let i=0;i<7;i++)cil(c,11,.9,M.branco,20,143.6+i*1.1,17,12);for(let i=0;i<4;i++)cil(c,3.6,9,M.inox,42+i*9,143.6,18);for(let i=0;i<4;i++)cil(c,5,16,M.mad,15+i*14,176.5,17)}
@@ -265,20 +317,34 @@ function marcas(){
  const vao=S.w+GEL.parede+2,z=62,L=(v,a,b)=>cota(v,a,b,Math.round(V3(a).distanceTo(V3(b)))+'');
  L('pia',[0,-9,z],[vao+2,-9,z]);L('pia',[vao+2,-9,z],[137,-9,z]);L('pia',[137,-9,z],[169,-9,z]);L('pia',[169,-9,z],[235,-9,z]);L('pia',[0,-24,z],[235,-24,z]);
  L('pia',[243,0,z],[243,90,z]);L('pia',[243,90,z],[243,172,z]);L('pia',[243,172,z],[243,240,z]);L('pia',[ini(),142,36],[ini(),90,36]);
- L('mesa',[62,-9,0],[62,-9,MESA.z]);L('mesa',[62,-9,MESA.z],[62,-9,MESA.z+MESA.w]);L('mesa',[46,130,MESA.z+MESA.w+6],[46,170,MESA.z+MESA.w+6]);L('mesa',[46,170,MESA.z+MESA.w+6],[46,240,MESA.z+MESA.w+6]);L('mesa',[46,0,MESA.z+MESA.w+6],[46,130,MESA.z+MESA.w+6]);
+ L('mesa',[62,-9,0],[62,-9,MESA.z]);L('mesa',[62,-9,MESA.z],[62,-9,SALA.mesa]);L('mesa',[46,130,SALA.mesa+6],[46,170,SALA.mesa+6]);L('mesa',[46,170,SALA.mesa+6],[46,240,SALA.mesa+6]);L('mesa',[46,0,SALA.mesa+6],[46,130,SALA.mesa+6]);
+ L('mesa',[36,248,0],[36,248,ALTO.z0]);L('mesa',[36,248,ALTO.z0],[36,248,MESA.z]);L('mesa',[36,248,MESA.z],[36,248,SALA.mesa]);
  L('cima',[0,95,-16],[235,95,-16]);L('cima',[-16,95,0],[-16,95,248]);L('cima',[vao+8,96,0],[vao+8,96,58]);L('cima',[MESA.p+4,92,MESA.z+50],[SALA.pia,92,MESA.z+50]);L('cima',[0,92,SALA.mesa+18],[SALA.porta,92,SALA.mesa+18]);
  const nm={gel:['Geladeira',GEL.parede+S.w/2,S.h*.5,GEL.fundo+S.d+1]};
  for(const m of itens){const c=[m.u+m.w/2,m.y+m.h/2,m.d];if(m.k==='A')continue;nm[m.k]=m.par==='pia'?[m.k,...c]:[m.k,c[2],c[1],c[0]]}
  nm.cook=['Cooktop',COOK.x,106,30];for(const k in nm){const[t,...p]=nm[k];nomes.push({t,p:V3(p),geral:1})}
  function ini(){return vao+12}
 }
+let gp=null;
+const fio=mat('#c2410c',.5,0,{depthTest:false,transparent:true});
+function poe(){if(gp){sc.remove(gp);gp.traverse(o=>o.geometry?.dispose())}gp=gr(sc);tags.querySelectorAll('.pt').forEach(e=>e.remove());
+ marcados=pontos.map((p,i)=>{const pos=p.parede==='pia'?[p.canto,p.chao,1]:p.parede==='mesa'?[1,p.chao,p.canto]:[p.canto,p.chao,SALA.mesa-1];
+  const o=bx(gp,p.parede==='mesa'?1:7,11,p.parede==='mesa'?7:1,fio,0,0,0,false);o.position.set(...pos);o.renderOrder=8;
+  const el=document.createElement('span');el.className='pt';el.textContent=i+1;tags.append(el);return{p:V3(pos),par:p.parede,el}});sujo=true}
+let marcados=[];ligaPontos=poe;
+function modo(on){S.marca=on;$('marcar').setAttribute('aria-pressed',on);$('marcar').textContent=on?'Pronto':'Marcar tomada';$('dica').hidden=!on;ren.domElement.style.cursor=on?'crosshair':'';
+ if(on){if(S.quando!=='hoje'){S.quando='hoje';monta()}if(S.vista==='cima'||S.vista==='geral')vai('pia');painel()}}
+$('marcar').onclick=()=>modo(!S.marca);
+function naParede(){ // onde o toque cruza a parede, ignorando os móveis
+ const a=new T.Vector3(),r=raio.ray,ok=[];if(r.intersectPlane(new T.Plane(V3([0,0,1]),0),a)&&a.x>=0&&a.x<=SALA.pia&&a.y>=0&&a.y<=SALA.teto)ok.push(['pia',a.x,a.y]);
+ if(r.intersectPlane(new T.Plane(V3([1,0,0]),0),a)&&a.z>=0&&a.z<=SALA.mesa&&a.y>=0&&a.y<=SALA.teto)ok.push(['mesa',a.z,a.y]);return ok.find(o=>o[0]===S.vista)||ok[0]}
 function limpa(){if(!grupo)return;for(const g of[grupo,altos,frente,altosM]){sc.remove(g);g.traverse(o=>{o.geometry?.dispose()})}}
 function monta(){
  const abertos=new Set(mexe.filter(m=>m.alvo).map((m)=>m.id));limpa();mexe.length=0;cotas=[];nomes=[];arco=null;
  grupo=gr(sc);altos=gr(sc);frente=gr(sc);altosM=gr(sc);M.porta.color.set(CORES[S.cor]);
  if(S.quando==='nova')nova();else hoje();marcas();
  mexe.forEach((m,i)=>{m.id=m.k+i;if(abertos.has(m.id)){m.v=m.alvo=1;m.f(1)}});
- tags.innerHTML='';for(const c of[...cotas,...nomes]){c.el=document.createElement('span');c.el.textContent=c.t;tags.append(c.el)}
+ tags.querySelectorAll('span:not(.pt)').forEach(e=>e.remove());for(const c of[...cotas,...nomes]){c.el=document.createElement('span');c.el.textContent=c.t;tags.append(c.el)}
  mostra();$('abrir').disabled=S.quando==='hoje';$('abrir').style.opacity=S.quando==='hoje'?.45:1;estado();sujo=true}
 function mostra(){altos.visible=S.vista!=='cima';frente.visible=S.vista!=='pia';altosM.visible=S.vista!=='cima'&&S.vista!=='pia';if(arco)arco.visible=S.vista==='cima';for(const c of cotas)c.g.visible=c.vista===S.vista;sujo=true}
 function estado(){const a=mexe.some(m=>m.alvo);$('abrir').setAttribute('aria-pressed',a);$('abrir').textContent=a?'Fechar tudo':'Abrir tudo'}
@@ -287,21 +353,23 @@ function estado(){const a=mexe.some(m=>m.alvo);$('abrir').setAttribute('aria-pre
 const VISTAS={geral:[[470,235,500],[92,98,70],1],pia:[[118,118,760],[118,108,40],1],mesa:[[830,118,124],[20,108,124],1],cima:[[118,850,126],[118,0,125],1]};
 const LARG={geral:440,pia:310,mesa:330,cima:310},ALT={geral:395,pia:350,mesa:350,cima:365};
 let voo=null,sujo=true;const calmo=matchMedia('(prefers-reduced-motion:reduce)');
-function destino(v){const[p,t]=VISTAS[v],a=V3(p),b=V3(t),dir=a.clone().sub(b).normalize(),tg=Math.tan(cam.fov*Math.PI/360),r=cena.clientWidth/cena.clientHeight;
- const dist=Math.max(ALT[v]/2/tg,LARG[v]/2/(tg*r));if(v==='cima')dir.set(0,1,.001).normalize();return[b.clone().add(dir.multiplyScalar(dist)),b]}
+const barra=()=>document.querySelector('.barra').offsetHeight+12;
+function destino(v){const[p,t]=VISTAS[v],a=V3(p),b=V3(t),dir=a.clone().sub(b).normalize(),tg=Math.tan(cam.fov*Math.PI/360),r=cena.clientWidth/cena.clientHeight,livre=1-(barra()+12)/cena.clientHeight;
+ const dist=Math.max(ALT[v]*.94/2/tg/livre,LARG[v]/2/(tg*r));if(v==='cima')dir.set(0,1,.001).normalize();return[b.clone().add(dir.multiplyScalar(dist)),b]}
 // Vistas retas usam lente longa, para as medidas não deformarem.
 function lente(v){const f=v==='geral'?34:8,k=Math.tan(cam.fov*Math.PI/360)/Math.tan(f*Math.PI/360);if(k===1)return;cam.position.sub(ctl.target).multiplyScalar(k).add(ctl.target);cam.fov=f;cam.updateProjectionMatrix()}
 function vai(v,ja){S.vista=v;lente(v);const[p,t]=destino(v);if(ja||calmo.matches){cam.position.copy(p);ctl.target.copy(t);voo=null}else voo={p0:cam.position.clone(),t0:ctl.target.clone(),p,t,i:0};mostra();painel()}
 function tamanho(){const w=cena.clientWidth,h=cena.clientHeight;ren.setSize(w,h);cam.aspect=w/h;
- cam.setViewOffset(w,h,0,Math.round(Math.min(h*.05,34)),w,h);cam.updateProjectionMatrix();vai(S.vista,true)}
+ cam.setViewOffset(w,h,0,Math.round(barra()/2),w,h);cam.updateProjectionMatrix();vai(S.vista,true)}
 const v=new T.Vector3();
 function rotulos(){const w=cena.clientWidth,h=cena.clientHeight,livre=S.vista==='geral';
  for(const c of[...cotas,...nomes]){const ok=c.vista?c.vista===S.vista:livre;if(!ok){c.el.style.display='none';continue}
   v.copy(c.p).project(cam);const x=(v.x+1)/2*w,y=(1-v.y)/2*h;c.el.style.display=v.z<1&&x>0&&x<w&&y>0&&y<h?'':'none';c.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`}}
+function rotPontos(){const w=cena.clientWidth,h=cena.clientHeight;for(const c of marcados){const ok=S.vista==='geral'||S.vista==='cima'||S.vista===c.par;v.copy(c.p).project(cam);c.el.style.display=ok&&v.z<1?'':'none';c.el.style.transform=`translate(${((v.x+1)/2*w).toFixed(1)}px,${((1-v.y)/2*h).toFixed(1)}px) translate(-50%,-50%)`}}
 function quadro(){requestAnimationFrame(quadro);
  if(voo){voo.i=Math.min(1,voo.i+.035);const e=1-(1-voo.i)**3;cam.position.lerpVectors(voo.p0,voo.p,e);ctl.target.lerpVectors(voo.t0,voo.t,e);if(voo.i===1)voo=null;sujo=true}
  for(const m of mexe)if(m.v!==m.alvo){m.v=calmo.matches||Math.abs(m.alvo-m.v)<.004?m.alvo:m.v+(m.alvo-m.v)*.13;m.f(m.v);sujo=true}
- if(ctl.update())sujo=true;if(sujo){ren.render(sc,cam);rotulos();sujo=false}}
+ if(ctl.update())sujo=true;if(sujo){ren.render(sc,cam);rotulos();rotPontos();sujo=false}}
 ctl.addEventListener('start',()=>voo=null);
 
 // ---------- toques ----------
@@ -309,16 +377,18 @@ const raio=new T.Raycaster();let ini=null;
 ren.domElement.addEventListener('pointerdown',e=>ini=[e.clientX,e.clientY]);
 ren.domElement.addEventListener('pointerup',e=>{if(!ini||Math.hypot(e.clientX-ini[0],e.clientY-ini[1])>6)return;const r=ren.domElement.getBoundingClientRect();
  raio.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);
+ if(S.marca){const p=naParede();if(p)novo(...p);return}
  const alvo=raio.intersectObjects([grupo,altos,frente,altosM].filter(g=>g.visible),true).find(h=>h.object.isMesh&&h.object!==arco)?.object.userData.abre;if(alvo){alvo.alvo=alvo.alvo?0:1;estado()}});
 $('vistas').onclick=e=>{const b=e.target.closest('button');if(b)vai(b.dataset.v)};
-$('quando').onclick=e=>{const b=e.target.closest('button');if(b){S.quando=b.dataset.q;monta();painel()}};
+$('quando').onclick=e=>{const b=e.target.closest('button');if(b){if(S.marca&&b.dataset.q==='nova')modo(false);S.quando=b.dataset.q;monta();painel()}};
 $('abrir').onclick=()=>{const a=mexe.some(m=>m.alvo)?0:1;mexe.forEach(m=>m.alvo=a);estado()};
 $('lista').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;if(S.quando==='hoje'){S.quando='nova';monta()}
  const m=itens.find(i=>i.k===k);vai(m.par==='pia'?'geral':'mesa');mexe.forEach(o=>o.alvo=o.k===k?1:0);estado();cena.scrollIntoView({behavior:calmo.matches?'auto':'smooth'})};
 let pend=0;var refaz=()=>{cancelAnimationFrame(pend);pend=requestAnimationFrame(()=>{S.quando='nova';monta();painel()})};
 const ro=new ResizeObserver(tamanho);monta();tamanho();ro.observe(cena);quadro();
 }
-const mudou=()=>{guarda();painel();if(typeof refaz==='function')refaz()};
+const mudou=()=>{guarda();salvaGel();painel();lista();if(typeof refaz==='function')refaz()};
+lista();abreDados();
 for(const k of['w','h','d'])$('f-'+k).oninput=e=>{S[k]=+e.target.value;mudou()};
 document.querySelectorAll('[data-op]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(b){S[g.dataset.op]=b.dataset.o;mudou()}});
 }

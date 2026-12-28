@@ -14,6 +14,8 @@ e com peças que dê para montar em casa com MDF já cortado.
 - O fogão sai e entra um cooktop de embutir na bancada.
 - O micro-ondas e a air fryer vão para um nicho acima da mesa.
 - Bancada, gabinetes, gaveteiro e armários suspensos são novos. A torre do projeto anterior sai.
+- Os armários altos I, J, B, C e D formam um L contínuo, da entrada até o fim da parede da pia.
+- A porta da geladeira abre com a dobradiça à direita.
 - A cuba continua a 110 cm do canto, para não mexer no encanamento.
 
 ## Escopo
@@ -29,7 +31,7 @@ precisar de tomada, ponto de gás ou circuito para o cooktop, a ser feito por pr
 | --- | --- | --- |
 | Parede da pia | 235 | Informada |
 | Parede da mesa | 248 | Informada no rascunho |
-| Parede da porta | 140 | Informada |
+| Lado da entrada (só um vão, sem porta) | 140 | Informada; falta saber se é o vão ou a parede |
 | Teto | cerca de 250 | Informada |
 | Altura máxima dos móveis | 240 | Informada |
 | Centro da cuba, a partir do canto | 110 | Estimada por foto |
@@ -41,22 +43,25 @@ precisar de tomada, ponto de gás ou circuito para o cooktop, a ser feito por pr
 | | Módulo | Largura × altura × prof. | Do chão |
 | --- | --- | --- | --- |
 | A | Painel da geladeira | 2 × 240 × 62 | 0 |
-| B | Armário sobre a geladeira | 68 × 58 × 60 | 182 |
-| C | Armário da pia | 96 × 98 × 35 | 142 |
+| B | Armário do canto, sobre a geladeira | 68 × 58 × 60 | 182 |
+| C | Armário da pia | 99 × 98 × 35 | 142 |
 | D | Armário do cooktop | 66 × 68 × 35 | 172 |
 | E | Gabinete da pia | 67 × 87 × 56 | 0 |
 | F | Gaveteiro | 32 × 87 × 56 | 0 |
 | G | Gabinete do cooktop | 66 × 87 × 56 | 0 |
-| H | Nicho dos eletros | 101 × 40 × 45 | 130 |
-| I | Armário da mesa | 101 × 70 × 35 | 170 |
+| H | Nicho dos eletros | 110 × 40 × 45 | 130 |
+| I | Armário da mesa | 110 × 70 × 35 | 170 |
+| J | Ligação do L, acima da porta da geladeira | 78 × 58 × 35 | 182 |
+
+No canto do B, uns 37 cm ficam atrás do J: o acesso é pela porta do B, esticando o braço.
 
 ## Antes de cortar ou comprar
 
 - [ ] Medir tudo com trena
 - [ ] Medidas da geladeira, lado da dobradiça e folgas do manual
 - [ ] Cooktop a gás ou indução, com recorte e distâncias do manual
-- [ ] Tomadas, ponto de gás e quadro de luz (que precisa continuar acessível)
-- [ ] Para que lado a porta da cozinha abre
+- [ ] Marcar na página (seção Tomadas) onde ficam tomadas, ponto de gás e quadro de luz (que precisa continuar acessível)
+- [ ] Se os 140 cm do lado da entrada são o vão ou a parede ao lado dele
 - [ ] O que há atrás do azulejo e da pintura, para escolher as buchas
 - [ ] Resolver a mancha de umidade acima da mesa
 - [ ] Pedir a alguém qualificado que revise a fixação e o armário do cooktop
