@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Minha vida</title>
-<meta name="claude:search" content="Página inicial de um app pessoal com módulos: finanças, jiu-jitsu e inglês. Cada cartão abre o app daquele módulo. Visual minimalista e escuro, como a tela inicial de um celular com atalhos grandes.">
+<meta name="claude:search" content="Página inicial de um app pessoal com módulos: finanças, jiu-jitsu, inglês e cozinha. Cada cartão abre o app daquele módulo. Visual minimalista e escuro, como a tela inicial de um celular com atalhos grandes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -48,7 +48,9 @@ const MODS=[
  {nome:'Jiu-jitsu',desc:'Caderno de posições com revisão',c:'#ffcc33',url:'https://claude.ai/artifact/9NhMhm6gXNNWbsSBSh1n9Y',
   ic:'<path d="M2 9h20v4H2z"/><path d="M10.5 13 8 20M13.5 13 16 20"/><rect x="9.5" y="7.5" width="5" height="7" rx="1.5"/>'},
  {nome:'Inglês',desc:'Aprender com o que aparece no feed',c:'#60a5fa',url:'https://claude.ai/artifact/GacCYiaNPisyd73ReKcDnF',
-  ic:'<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2l-3-2h-4"/>'}
+  ic:'<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2l-3-2h-4"/>'},
+ {nome:'Cozinha',desc:'Projeto da cozinha nova em 3D',c:'#fb923c',url:'https://claude.ai/artifact/8V811n5VSfxUhVkMQGXSzg',
+  ic:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 9.5h14M8.5 5.5v1.5M8.5 12.5v3"/>'}
 ];
 const seta='<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 document.getElementById('mods').innerHTML=MODS.map(m=>`<li><a class="mod" href="${m.url}" target="_blank" rel="noopener" style="--c:${m.c}">

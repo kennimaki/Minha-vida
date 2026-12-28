@@ -1,0 +1,62 @@
+# Cozinha completa
+
+Projeto da cozinha inteira, em L. Substitui a versão anterior, que tinha só os móveis novos em volta
+da pia e do fogão. O modelo 3D (`index.html`) calcula os móveis a partir das medidas no começo do script.
+
+## Objetivo
+
+Trocar todos os móveis da cozinha, com lugar para caixas, louças, micro-ondas e air fryer,
+e com peças que dê para montar em casa com MDF já cortado.
+
+## O que muda
+
+- A geladeira vai para o canto da parede da pia, onde fica o micro-ondas.
+- O fogão sai e entra um cooktop de embutir na bancada.
+- O micro-ondas e a air fryer vão para um nicho acima da mesa.
+- Bancada, gabinetes, gaveteiro e armários suspensos são novos. A torre do projeto anterior sai.
+- A cuba continua a 110 cm do canto, para não mexer no encanamento.
+
+## Escopo
+
+Entra: móveis, bancada, 3D e, depois das medidas conferidas, plano de corte, lista de compras e montagem.
+
+Fica fora: lavanderia, exaustor e a execução de obra elétrica, hidráulica ou de gás. O projeto novo pode
+precisar de tomada, ponto de gás ou circuito para o cooktop, a ser feito por profissional.
+
+## Medidas de partida (cm)
+
+| Item | Medida | Origem |
+| --- | --- | --- |
+| Parede da pia | 235 | Informada |
+| Parede da mesa | 248 | Informada no rascunho |
+| Parede da porta | 140 | Informada |
+| Teto | cerca de 250 | Informada |
+| Altura máxima dos móveis | 240 | Informada |
+| Centro da cuba, a partir do canto | 110 | Estimada por foto |
+| Geladeira | 62 × 172 × 68 | Suposta, trocar pela real |
+| Cooktop | 58 × 48 | Suposta, trocar pela real |
+
+## Módulos com a geladeira de 62 cm
+
+| | Módulo | Largura × altura × prof. | Do chão |
+| --- | --- | --- | --- |
+| A | Painel da geladeira | 2 × 240 × 62 | 0 |
+| B | Armário sobre a geladeira | 68 × 58 × 60 | 182 |
+| C | Armário da pia | 96 × 98 × 35 | 142 |
+| D | Armário do cooktop | 66 × 68 × 35 | 172 |
+| E | Gabinete da pia | 67 × 87 × 56 | 0 |
+| F | Gaveteiro | 32 × 87 × 56 | 0 |
+| G | Gabinete do cooktop | 66 × 87 × 56 | 0 |
+| H | Nicho dos eletros | 101 × 40 × 45 | 130 |
+| I | Armário da mesa | 101 × 70 × 35 | 170 |
+
+## Antes de cortar ou comprar
+
+- [ ] Medir tudo com trena
+- [ ] Medidas da geladeira, lado da dobradiça e folgas do manual
+- [ ] Cooktop a gás ou indução, com recorte e distâncias do manual
+- [ ] Tomadas, ponto de gás e quadro de luz (que precisa continuar acessível)
+- [ ] Para que lado a porta da cozinha abre
+- [ ] O que há atrás do azulejo e da pintura, para escolher as buchas
+- [ ] Resolver a mancha de umidade acima da mesa
+- [ ] Pedir a alguém qualificado que revise a fixação e o armário do cooktop
