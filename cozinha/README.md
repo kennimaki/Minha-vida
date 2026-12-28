@@ -60,6 +60,28 @@ precisar de tomada, ponto de gás ou circuito para o cooktop, a ser feito por pr
 
 No canto do B, uns 37 cm ficam atrás do J: o acesso é pela porta do B, esticando o braço.
 
+## Tomadas (cm)
+
+Existentes, marcadas pelo dono na página:
+
+| Parede | Do canto | Do chão | Uso no projeto |
+| --- | --- | --- | --- |
+| Pia | 50 | 126 | Geladeira |
+| Entrada | 121 | 130 | Livre |
+| Entrada | 119 | 43 | Livre |
+
+Na parede da entrada, a distância conta a partir da parede da mesa.
+
+A criar, em posições de partida para o eletricista confirmar:
+
+| Uso | Parede | Do canto | Do chão | Onde |
+| --- | --- | --- | --- | --- |
+| Micro-ondas | Pia | 139 | 190 | Dentro do armário L |
+| Forno | Mesa | 145 | 160 | No nicho H, circuito próprio |
+| Air fryer | Mesa | 211 | 160 | No nicho H |
+| Cooktop | Pia | 180 | 60 | Atrás do módulo G |
+| Bancada | Pia | 152 | 110 | Acima da bancada livre |
+
 ## Antes de cortar ou comprar
 
 - [ ] Medir tudo com trena
@@ -68,7 +90,8 @@ No canto do B, uns 37 cm ficam atrás do J: o acesso é pela porta do B, estican
 - [ ] Forno: modelo, medidas e folgas do manual
 - [ ] Micro-ondas: medidas, folgas do manual e distância do cooktop
 - [ ] Circuito elétrico para forno, air fryer e micro-ondas, com um eletricista
-- [ ] Marcar na página (seção Tomadas) onde ficam tomadas, ponto de gás e quadro de luz (que precisa continuar acessível)
+- [ ] Marcar na página onde ficam o ponto de gás, a água e o quadro de luz (que precisa continuar acessível)
+- [ ] Confirmar com o eletricista as tomadas a criar
 - [ ] Se a parede de 140 cm da entrada encosta na parede da mesa
 - [ ] O que há atrás do azulejo e da pintura, para escolher as buchas
 - [ ] Resolver a mancha de umidade acima da mesa

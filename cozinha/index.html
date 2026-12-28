@@ -31,7 +31,7 @@ input[type=range]{display:block;width:100%;height:36px;margin:0;accent-color:var
 .op{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-bottom:10px}
 .op .seg{border:1px solid var(--line)}
 ul{margin:0;padding:0;list-style:none}
-#avisos li,#falta li{padding:10px 0;border-bottom:1px solid var(--line)}
+#avisos li,#falta li,#novas li{padding:10px 0;border-bottom:1px solid var(--line)}
 #avisos .mal{color:var(--alert);font-weight:500}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -39,6 +39,7 @@ th{font-weight:500;color:var(--soft);font-size:14px}td:nth-child(2){white-space:
 td button{padding:0;min-height:0;text-align:left;font-size:16px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 #dica{position:absolute;top:12px;left:12px;right:12px;margin:auto;width:fit-content;max-width:calc(100% - 24px);padding:8px 14px;border-radius:10px;background:var(--on);color:var(--onink);font-weight:500;pointer-events:none}
 #tags .pt{background:#c2410c;color:#fff;border-radius:99px;min-width:26px;text-align:center}
+#tags .nv{background:#1d4ed8}
 #pontos li{display:grid;grid-template-columns:32px 1.3fr 1fr .8fr .8fr 1.6fr auto;gap:8px 12px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line)}
 #pontos label{margin:0;font-size:14px;color:var(--soft)}#pontos i{font-style:normal;font-weight:600;align-self:center}
 #pontos small{grid-column:2/-1;font-size:14px;color:var(--soft)}
@@ -67,7 +68,10 @@ td button{padding:0;min-height:0;text-align:left;font-size:16px;text-decoration:
 <section id="tomadas"><h2>Tomadas e outros pontos</h2>
 <p class="soft">Toque em <strong>Marcar tomada</strong> no desenho e depois na parede. Acerte as medidas aqui, contando do canto onde vai ficar a geladeira. Na parede da entrada, conte a partir da parede da mesa.</p>
 <ul id="pontos"></ul>
-<div class="op ini"><button id="mais" class="bt" disabled>Adicionar pela medida</button><button id="copia" class="bt">Copiar a lista</button><span id="salvo" class="soft" role="status">Carregando os pontos…</span></div></section>
+<div class="op ini"><button id="mais" class="bt" disabled>Adicionar pela medida</button><button id="copia" class="bt">Copiar a lista</button><span id="salvo" class="soft" role="status">Carregando os pontos…</span></div>
+<h2>Tomadas a criar</h2>
+<p class="soft">Aparecem em azul no desenho da cozinha nova. São posições de partida: quem decide o lugar final, a fiação e o disjuntor é o eletricista, com os manuais na mão. Faça antes de fixar os móveis.</p>
+<ul id="novas"></ul></section>
 <div class="duas">
 <section><h2>Sua geladeira</h2>
 <p class="soft">Comecei com um tamanho comum. Coloque o tamanho da sua e os armários se ajustam.</p>
@@ -93,7 +97,8 @@ td button{padding:0;min-height:0;text-align:left;font-size:16px;text-decoration:
 <li><strong>Forno elétrico:</strong> o modelo, as medidas e as folgas do manual. No desenho ele tem 55 × 36 × 40 cm (largura × altura × profundidade), com 12 cm livres de um lado, 8 do outro e 16 em cima.</li>
 <li><strong>Micro-ondas:</strong> as medidas e as folgas do manual. Usei 52 × 30 × 38 cm (largura × altura × profundidade), num nicho com 57 cm livres por dentro. Ele fica ao lado do cooktop: veja se o manual pede distância do fogo e do vapor.</li>
 <li><strong>Bancada:</strong> o tampo de inox atual vai só até o fogão. O cooktop precisa de um tampo novo, com recorte nas medidas do manual.</li>
-<li><strong>Tomadas:</strong> marque as que existem. O projeto precisa de uma para a geladeira no canto e outras para o forno e a air fryer acima da mesa e para o micro-ondas acima da bancada. Forno e air fryer puxam muita energia: peça a um eletricista para conferir o circuito e não ligue os dois na mesma tomada.</li>
+<li><strong>Tomadas:</strong> a do canto, a 126 cm do chão, fica atrás da geladeira. Veja se o plugue cabe ali e se dá para alcançar. As novas dependem do eletricista.</li>
+<li><strong>Gás, água e quadro de luz:</strong> onde ficam. Marque também esses pontos na lista.</li>
 <li><strong>Entrada:</strong> se a parede de 140 cm encosta na parede da mesa. Desenhei assim, o que deixa 95 cm de passagem.</li>
 <li><strong>Umidade:</strong> a mancha acima da mesa precisa ser resolvida antes de pendurar os móveis dali.</li>
 </ul>
@@ -162,7 +167,15 @@ function atras(p){const vao=S.w+GEL.parede+2;if(p.parede==='porta')return'';
  if(p.parede==='pia'&&p.canto<vao&&p.chao<S.h)return'No projeto novo: atrás da geladeira.';
  const m=projeto().find(m=>m.par===p.parede&&p.canto>=m.u&&p.canto<=m.u+m.w&&p.chao>=m.y&&p.chao<=m.y+m.h);
  return m?`No projeto novo: ${m.tipo==='nicho'?'dentro do':'atrás do'} módulo ${m.k}, ${m.nome.toLowerCase()}.`:p.parede==='pia'&&p.chao>=BANC.h?'No projeto novo: livre, acima da bancada.':'No projeto novo: livre na parede.'}
+// Tomadas que o projeto novo precisa e que ainda não existem por perto. Posições de projeto, para o eletricista confirmar.
+function criar(){const b=S.forno==='bancada',a=[];const n=(nome,parede,canto,chao,obs)=>a.push({nome,parede,canto,chao,obs});
+ if(b){n('Micro-ondas','pia',139,190,'dentro do armário L, com furo para o cabo');n('Forno','mesa',145,160,'no nicho H, ao lado do forno, em circuito só dele');n('Air fryer','mesa',211,160,'no nicho H, entre a air fryer e o forno')}
+ else{n('Micro-ondas','mesa',146,160,'no nicho H');n('Air fryer','mesa',205,160,'no nicho H');if(S.forno==='embutir')n('Forno','pia',150,60,'atrás do gaveteiro F, em circuito só dele')}
+ n('Cooktop','pia',180,60,S.cook==='ind'?'atrás do módulo G, em circuito só dele':'atrás do módulo G, se ele tiver acendimento elétrico');
+ n('Bancada','pia',152,110,'para liquidificador e batedeira');
+ return a.filter(q=>!pontos.some(p=>p.tipo==='tomada'&&p.parede===q.parede&&Math.hypot(p.canto-q.canto,p.chao-q.chao)<25)).map((q,i)=>({...q,n:'N'+(i+1)}))}
 function lista(){
+ $('novas').innerHTML=criar().map(q=>`<li><strong>${q.n}. ${q.nome}:</strong> parede da ${PAR[q.parede].toLowerCase()}, ${q.canto} cm do canto e ${q.chao} cm do chão, ${q.obs}.</li>`).join('');
  $('pontos').innerHTML=pontos.map((p,i)=>{const op=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join(''),id=esc(p.id);
   return`<li data-id="${id}"><i>${i+1}</i><label>O que é<select data-c="tipo" id="t-${id}">${op(TIPOS,p.tipo)}</select></label><label>Parede<select data-c="parede" id="p-${id}">${op(PAR,p.parede)}</select></label><label>Do canto (cm)<input data-c="canto" id="x-${id}" type="number" inputmode="numeric" min="0" value="${p.canto}"></label><label>Do chão (cm)<input data-c="chao" id="y-${id}" type="number" inputmode="numeric" min="0" value="${p.chao}"></label><label class="ob">Observação<input data-c="obs" id="n-${id}" maxlength="120" placeholder="Ex.: dupla, 220 V" value="${esc(p.obs)}"></label><button class="bt">Excluir</button><small>${atras(p)}</small></li>`}).join('')||'<li style="display:block">Nenhum ponto marcado ainda.</li>'}
 const st=t=>$('salvo').textContent=t,fila=new Map();let gravando=false,relogio;
@@ -354,10 +367,11 @@ function marcas(){
 }
 let gp=null;
 const fio=mat('#c2410c',.5,0,{depthTest:false,transparent:true});
+const fioN=mat('#1d4ed8',.5,0,{depthTest:false,transparent:true});
 function poe(){if(gp){sc.remove(gp);gp.traverse(o=>o.geometry?.dispose())}gp=gr(sc);tags.querySelectorAll('.pt').forEach(e=>e.remove());
- marcados=pontos.map((p,i)=>{const pos=p.parede==='pia'?[p.canto,p.chao,1]:p.parede==='mesa'?[1,p.chao,p.canto]:[p.canto,p.chao,SALA.mesa-1];
-  const o=bx(gp,p.parede==='mesa'?1:7,11,p.parede==='mesa'?7:1,fio,0,0,0,false);o.position.set(...pos);o.renderOrder=8;
-  const el=document.createElement('span');el.className='pt';el.textContent=i+1;tags.append(el);return{p:V3(pos),par:p.parede,el,o}});placas()}
+ marcados=[...pontos,...(S.quando==='nova'?criar():[])].map((p,i)=>{const pos=p.parede==='pia'?[p.canto,p.chao,1]:p.parede==='mesa'?[1,p.chao,p.canto]:[p.canto,p.chao,SALA.mesa-1];
+  const o=bx(gp,p.parede==='mesa'?1:7,11,p.parede==='mesa'?7:1,p.n?fioN:fio,0,0,0,false);o.position.set(...pos);o.renderOrder=8;
+  const el=document.createElement('span');el.className=p.n?'pt nv':'pt';el.textContent=p.n||i+1;tags.append(el);return{p:V3(pos),par:p.parede,el,o}});placas()}
 function placas(){for(const c of marcados)c.o.visible=S.vista==='geral'||S.vista==='cima'||S.vista===c.par;sujo=true}
 ligaPontos=poe;
 function modo(on){S.marca=on;$('marcar').setAttribute('aria-pressed',on);$('marcar').textContent=on?'Pronto':'Marcar tomada';$('dica').hidden=!on;ren.domElement.style.cursor=on?'crosshair':'';
@@ -376,7 +390,7 @@ function monta(){
  if(S.quando==='nova')nova();else hoje();marcas();
  mexe.forEach((m,i)=>{m.id=m.k+i;if(abertos.has(m.id)){m.v=m.alvo=1;m.f(1)}});
  tags.querySelectorAll('span:not(.pt)').forEach(e=>e.remove());for(const c of[...cotas,...nomes]){c.el=document.createElement('span');c.el.textContent=c.t;tags.append(c.el)}
- mostra();$('abrir').disabled=S.quando==='hoje';$('abrir').style.opacity=S.quando==='hoje'?.45:1;estado();sujo=true}
+ poe();mostra();$('abrir').disabled=S.quando==='hoje';$('abrir').style.opacity=S.quando==='hoje'?.45:1;estado();sujo=true}
 function mostra(){placas();const E=S.vista==='porta';fundoPia.visible=grupo.visible=!E;paredeE.visible=E;altos.visible=!E&&S.vista!=='cima';frente.visible=S.vista!=='pia';altosM.visible=S.vista!=='cima'&&S.vista!=='pia';if(arco)arco.visible=S.vista==='cima';for(const c of cotas)c.g.visible=c.vista===S.vista;sujo=true}
 function estado(){const a=mexe.some(m=>m.alvo);$('abrir').setAttribute('aria-pressed',a);$('abrir').textContent=a?'Fechar tudo':'Abrir tudo'}
 
