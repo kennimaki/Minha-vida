@@ -101,6 +101,7 @@ td button{padding:0;min-height:0;text-align:left;font-size:16px;text-decoration:
 <li><strong>Tomadas:</strong> a do canto, a 126 cm do chão, fica atrás da geladeira. Veja se o plugue cabe ali e se dá para alcançar. As novas dependem do eletricista.</li>
 <li><strong>Água e quadro de luz:</strong> onde ficam. Marque também esses pontos na lista.</li>
 <li><strong>Entrada:</strong> se a parede de 140 cm encosta na parede dos eletros. Desenhei assim, com os 95 cm de passagem do lado direito, onde a mesa ficaria.</li>
+<li><strong>Lavanderia:</strong> onde começa e termina a entrada dela no lado direito, medindo da parede da pia. Desenhei 70 cm logo depois da bancada.</li>
 <li><strong>Umidade:</strong> a mancha na parede dos eletros precisa ser resolvida antes de pendurar os móveis dali.</li>
 </ul>
 </main>
@@ -111,6 +112,7 @@ td button{padding:0;min-height:0;text-align:left;font-size:16px;text-decoration:
 // Eixos (cm): x = ao longo da parede da pia, y = altura, z = ao longo da parede dos eletros (chave 'mesa'). Canto = origem.
 const SALA={pia:235,mesa:248,porta:140,teto:250,topo:240,azulejo:147};
 const CUBA={x:110,w:42,d:32};            // a cuba fica onde está hoje, para não mexer no encanamento
+const LAV=70; // corredor entre a bancada e a mesa, até a entrada da lavanderia no lado direito
 const COOK={x:202,w:58,d:48};
 const MESA={z:138,w:101,p:60,h:75}; // z também é o começo do nicho H
 const ALTO={z0:60,w:SALA.mesa-MESA.z}; // armários altos da parede dos eletros, do canto até a entrada
@@ -153,7 +155,7 @@ function avisos(){
  p(borda>=4,borda>=4?`Geladeira e painel ocupam ${vao+2} cm e sobram ${borda} cm de bancada antes da cuba.`:`Larga demais: ${borda<0?'invade a cuba':'sobram só '+borda+' cm antes da cuba'}. Use até ${CUBA.x-CUBA.w/2-4-GEL.parede-4} cm ou será preciso mudar a pia de lugar.`);
  const ponta=GEL.fundo+S.d+S.w;
  if(S.mesa==='esq'){const fol=MESA.z-ponta;p(fol>=0,fol>=0?`A porta da geladeira abre até ${ponta} cm do canto e a mesa começa a ${MESA.z} cm.`:`A porta da geladeira bate na mesa por ${-fol} cm. A mesa teria de encolher ou ir mais para a entrada.`)}
- else if(S.mesa==='dir'){const pas=SALA.pia-SALA.porta;p(pas-MESA.p>=70,`A mesa fecha parte da entrada: ocupa ${MESA.p} dos ${pas} cm de passagem e sobram ${pas-MESA.p}, sem contar as cadeiras.`);p(true,`Sobram ${SALA.mesa-MESA.w-BANC.d} cm entre a mesa e a bancada, e a porta da geladeira abre sem bater nela.`)}
+ else if(S.mesa==='dir'){const pas=SALA.pia-SALA.porta;p(pas-MESA.p>=70,`Na entrada da cozinha, a mesa fica ${SALA.mesa-BANC.d-LAV-MESA.w} cm para dentro, na frente de ${MESA.p} dos ${pas} cm de passagem. Sobram ${pas-MESA.p} cm ao lado dela, sem contar as cadeiras.`);p(true,`O corredor entre a mesa e a bancada tem ${LAV} cm e leva até a lavanderia. É também onde se cozinha: com alguém no cooktop, fica apertado para passar.`);p(true,'A porta da geladeira abre sem bater na mesa.')}
  else p(true,`Encostada na parede da entrada, a mesa deixa os ${SALA.pia-SALA.porta} cm de passagem livres e fica a ${SALA.mesa-MESA.p-BANC.d} cm da bancada. A porta da geladeira para ${SALA.mesa-MESA.p-ponta} cm antes da mesa.`);
  const alt=SALA.topo-S.h-GEL.topo;
  p(alt>=40,`O armário sobre a geladeira fica com ${alt} cm de altura${alt<40?', baixo para caixas grandes.':'.'}`);
@@ -242,6 +244,7 @@ const M={
  pedra:mat('#fff',.3,.05,{map:tex(256,256,1,1,(g,w,h)=>{g.fillStyle='#e6e3dc';g.fillRect(0,0,w,h);for(let i=0;i<2200;i++){g.fillStyle=['#c9c4b9','#f7f5f0','#aba598','#ddd8cd'][i%4]+'90';g.fillRect(rnd()*w,rnd()*h,1+rnd()*2.5,1+rnd()*2)}})}),
  porta:mat('#93aa8c',.6),dentro:mat('#f1ede4',.8),inox:mat('#c3c8ca',.32,.55),inox2:mat('#8e9598',.45,.5),gel:mat('#d9dddd',.34,.4),
  preto:mat('#17191a',.22,.1),ferro:mat('#2a2c2d',.65,.2),latao:mat('#b98d4c',.35,.6),branco:mat('#f5f3ec',.45),vidro:mat('#39403f',.15,.2),rod:mat('#4a5249',.8),linha:mat('#d8d4cb',.5),verde:mat('#5f8a4e',.8),barro:mat('#b8623f',.85)};
+M.lav=mat('#d98b5f',.8);
 const CORES={salvia:'#8fa888',branco:'#f1eee6',grafite:'#4a5053'};
 
 const mexe=[];let marcados=[];let itens=[],grupo,altos,frente,altosM,gc,arco,cotas=[],nomes=[];
@@ -342,7 +345,8 @@ function nova(){
  const H=itens.find(i=>i.k==='H'),g=noLugar(H,altosM);
  if(S.forno==='bancada'){const K=itens.find(i=>i.k==='K');fornoB(g,41.5,131.5,3);fryer(g,19,131.5,20);micro(noLugar(K,altos),4,K.y+1.5,1)}
  else{micro(g,50,131.5,3);fryer(g,25,131.5,20)}
- const lm=gr(frente);if(S.mesa==='dir'){lm.position.set(SALA.pia,0,SALA.mesa);lm.rotation.y=Math.PI}else if(S.mesa==='ent'){lm.position.set(4,0,SALA.mesa);lm.rotation.y=Math.PI/2}
+ const e=bx(grupo,12,.6,LAV,M.lav,SALA.pia-2,0,BANC.d,false);e.castShadow=false; // entrada da lavanderia
+ const lm=gr(frente);if(S.mesa==='dir'){lm.position.set(SALA.pia,0,BANC.d+LAV+MESA.w);lm.rotation.y=Math.PI}else if(S.mesa==='ent'){lm.position.set(4,0,SALA.mesa);lm.rotation.y=Math.PI/2}
  mesa(lm,S.mesa==='esq'?MESA.z:0,MESA.w,MESA.p);
  // pratos e copos no C
  const C=itens.find(i=>i.k==='C'),c=noLugar(C,altos);const lar=C.w>50;for(let i=0;i<7;i++)cil(c,11,.9,M.branco,lar?20:C.w/2+.5,143.6+i*1.1,17,12);if(lar)for(let i=0;i<4;i++)cil(c,3.6,9,M.inox,42+i*9,143.6,18);for(let i=0;i<(lar?4:2);i++)cil(c,5,16,M.mad,(lar?15:C.w/2-6)+i*(lar?14:13),176.5,17)
@@ -370,7 +374,8 @@ function marcas(){
  L('mesa',[62,-9,0],[62,-9,MESA.z]);L('mesa',[62,-9,MESA.z],[62,-9,SALA.mesa]);const y1=itens.find(i=>i.k==='I').y;L('mesa',[46,130,SALA.mesa+6],[46,y1,SALA.mesa+6]);L('mesa',[46,y1,SALA.mesa+6],[46,240,SALA.mesa+6]);L('mesa',[46,0,SALA.mesa+6],[46,130,SALA.mesa+6]);
  L('mesa',[36,248,0],[36,248,ALTO.z0]);L('mesa',[36,248,ALTO.z0],[36,248,MESA.z]);L('mesa',[36,248,MESA.z],[36,248,SALA.mesa]);
  L('cima',[0,95,-16],[235,95,-16]);L('cima',[-16,95,0],[-16,95,248]);L('cima',[vao+8,96,0],[vao+8,96,58]);if(S.mesa==='esq')L('cima',[MESA.p+4,92,MESA.z+50],[SALA.pia,92,MESA.z+50]);
- if(S.mesa==='dir'){L('cima',[0,92,215],[SALA.pia-MESA.p,92,215]);L('cima',[SALA.pia-20,92,BANC.d],[SALA.pia-20,92,SALA.mesa-MESA.w])}
+ if(S.mesa==='dir'){L('cima',[0,92,215],[SALA.pia-MESA.p,92,215])}
+ cota('cima',[SALA.pia+4,92,BANC.d],[SALA.pia+4,92,BANC.d+LAV],LAV+' lavanderia');nomes.push({t:'Lavanderia',p:V3([SALA.pia+4,6,BANC.d+LAV/2])});
  if(S.mesa==='ent')L('cima',[SALA.pia-60,92,BANC.d],[SALA.pia-60,92,SALA.mesa]),L('cima',[80,92,BANC.d],[80,92,SALA.mesa-MESA.p]);
  L('cima',[SALA.porta,92,SALA.mesa+18],[SALA.pia,92,SALA.mesa+18]);L('cima',[0,92,SALA.mesa+18],[SALA.porta,92,SALA.mesa+18]);
  const nm={gel:['Geladeira',GEL.parede+S.w/2,S.h*.5,GEL.fundo+S.d+1]};

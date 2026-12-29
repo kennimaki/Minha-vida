@@ -13,7 +13,7 @@ e com peças que dê para montar em casa com MDF já cortado.
 - A geladeira vai para o canto da parede da pia, onde fica o micro-ondas.
 - O fogão sai e entra um cooktop a gás encanado, de embutir na bancada.
 - Entra um forno elétrico de bancada, num nicho alto na parede dos eletros, junto da air fryer.
-- A mesa sai dessa parede e vai para o lado oposto. No desenho ela ocupa 60 dos 95 cm da passagem; encostada na parede da entrada, a passagem fica livre.
+- A mesa vai para o lado direito, a 70 cm da bancada, deixando o corredor até a entrada da lavanderia. Ela fica na frente de 60 dos 95 cm da passagem da entrada da cozinha. Encostada na parede da entrada, a passagem ficaria livre.
 - O micro-ondas vai para um nicho alto na parede da pia, acima da bancada livre, porque não cabe ao lado do forno.
 - Bancada, gabinetes, gaveteiro e armários suspensos são novos. A torre do projeto anterior sai.
 - Os armários altos I, J, B, C, L e D formam um L contínuo, da entrada até o fim da parede da pia.
@@ -95,6 +95,7 @@ A criar, em posições de partida para o eletricista e o instalador de gás conf
 - [ ] Circuito elétrico para forno, air fryer e micro-ondas, com um eletricista
 - [ ] Marcar na página onde ficam o ponto de gás, a água e o quadro de luz (que precisa continuar acessível)
 - [ ] Confirmar com o eletricista as tomadas a criar
+- [ ] Posição e largura da entrada da lavanderia, no lado direito
 - [ ] Se a parede de 140 cm da entrada encosta na parede dos eletros, e se há parede do lado direito para encostar a mesa
 - [ ] O que há atrás do azulejo e da pintura, para escolher as buchas
 - [ ] Resolver a mancha de umidade na parede dos eletros
