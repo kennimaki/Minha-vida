@@ -117,7 +117,7 @@ const COOK={x:202,w:58,d:48};
 const NICHO_Z=138; // começo do nicho H na parede dos eletros
 const MESA={w:120,p:70,h:75}; // medida informada pelo dono
 const MESA_ESQ=SALA.mesa-MESA.w; // começo da mesa quando fica ao longo da parede dos eletros
-const CAD_ENT=84; // mesa no canto da entrada: a cadeira do lado comprido fica fora do nicho H (45 cm de fundo)
+const CAD_ENT=[55,94]; // centros das duas cadeiras do lado comprido, medidos da parede dos eletros; o nicho H tem 45 cm de fundo
 const ALTO={z0:60,w:SALA.mesa-NICHO_Z}; // armários altos da parede dos eletros, do canto até a entrada
 const BANC={h:90,d:58};
 const $=i=>document.getElementById(i);
@@ -159,7 +159,7 @@ function avisos(){
  const ponta=GEL.fundo+S.d+S.w;
  if(S.mesa==='esq'){const fol=MESA_ESQ-ponta;p(fol>=0,fol>=0?`A porta da geladeira abre até ${ponta} cm do canto e a mesa começa a ${MESA_ESQ} cm.`:`A porta da geladeira bate na mesa por ${-fol} cm. Nessa posição a mesa não cabe.`)}
  else if(S.mesa==='dir'){const pas=SALA.pia-SALA.porta;p(pas-MESA.p>=70,`A mesa vai até a entrada da cozinha e ocupa ${MESA.p} dos ${pas} cm de passagem. Sobram ${pas-MESA.p} cm ao lado dela, sem contar as cadeiras.`);p(true,`O corredor entre a mesa e a bancada tem ${LAV} cm e leva até a lavanderia. É também onde se cozinha: com alguém no cooktop, fica apertado para passar.`);p(true,'A porta da geladeira abre sem bater na mesa.')}
- else{p(true,`A mesa fica no canto, encostada nas duas paredes, a ${SALA.mesa-MESA.p-BANC.d} cm da bancada. Vazia, deixa os ${SALA.pia-SALA.porta} cm da entrada livres; quem senta na ponta usa parte da passagem.`);p(true,'As cadeiras ficam fora de baixo do nicho dos eletros, para ninguém bater a cabeça. Para usar o forno, empurre a cadeira do lado comprido para dentro.');const fol=SALA.mesa-MESA.p-ponta;p(fol>=40,fol>=40?`A porta da geladeira para ${fol} cm antes da mesa.`:`A porta da geladeira para a ${fol} cm da mesa e bate nas cadeiras.`)}
+ else{p(true,`A mesa fica no canto, encostada nas duas paredes, a ${SALA.mesa-MESA.p-BANC.d} cm da bancada. Vazia, deixa os ${SALA.pia-SALA.porta} cm da entrada livres; quem senta na ponta usa parte da passagem.`);p(true,'Cabem 3 cadeiras: uma na ponta e duas no lado comprido. A do meio fica rente ao nicho dos eletros: quem senta ali fica com a cabeça perto dele e precisa sair para alguém usar o forno ou a geladeira.');const fol=SALA.mesa-MESA.p-ponta;p(fol>=40,fol>=40?`A porta da geladeira para ${fol} cm antes da mesa.`:`A porta da geladeira para a ${fol} cm da mesa e bate nas cadeiras.`)}
  const alt=SALA.topo-S.h-GEL.topo;
  p(alt>=40,`O armário sobre a geladeira fica com ${alt} cm de altura${alt<40?', baixo para caixas grandes.':'.'}`);
  p(true,S.dob==='esq'?'Com a dobradiça à esquerda, você tira as coisas direto para a bancada. Confira se as gavetas saem com a porta aberta junto da parede.':'A porta abre com a dobradiça à direita. Aberta, ela fica entre você e a pia: tire as coisas pelo lado dos eletros.');
@@ -350,7 +350,7 @@ function nova(){
  else{micro(g,50,131.5,3);fryer(g,25,131.5,20)}
  const e=bx(grupo,12,.6,LAV,M.lav,SALA.pia-2,0,BANC.d,false);e.castShadow=false; // entrada da lavanderia
  const lm=gr(frente);if(S.mesa==='dir'){lm.position.set(SALA.pia,0,BANC.d+LAV+MESA.w);lm.rotation.y=Math.PI}else if(S.mesa==='ent'){lm.position.set(0,0,SALA.mesa);lm.rotation.y=Math.PI/2;cadeira(frente,MESA.w-28,SALA.mesa-MESA.p/2-1)}
- mesa(lm,S.mesa==='esq'?MESA_ESQ:0,MESA.w,MESA.p,S.mesa==='ent'?[CAD_ENT]:undefined);
+ mesa(lm,S.mesa==='esq'?MESA_ESQ:0,MESA.w,MESA.p,S.mesa==='ent'?CAD_ENT:undefined);
  // pratos e copos no C
  const C=itens.find(i=>i.k==='C'),c=noLugar(C,altos);const lar=C.w>50;for(let i=0;i<7;i++)cil(c,11,.9,M.branco,lar?20:C.w/2+.5,143.6+i*1.1,17,12);if(lar)for(let i=0;i<4;i++)cil(c,3.6,9,M.inox,42+i*9,143.6,18);for(let i=0;i<(lar?4:2);i++)cil(c,5,16,M.mad,(lar?15:C.w/2-6)+i*(lar?14:13),176.5,17)
  // varredura da porta da geladeira no piso
