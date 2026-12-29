@@ -130,7 +130,7 @@ const guarda=()=>{try{const{w,h,d,dob,cor,cook,forno,mesa}=S;localStorage.setIte
 // ---------- projeto: toda medida sai daqui ----------
 const GEL={parede:4,fundo:5,topo:10};
 function projeto(){
- const vao=S.w+GEL.parede+2, ini=vao+2, base=S.h+GEL.topo, a=[];
+ const vao=S.w+GEL.parede+2, ini=vao+2, base=Math.max(S.h+GEL.topo,S.forno==='bancada'?180:170), a=[]; // base: B, I e J começam todos nesta altura
  const m=(k,nome,uso,par,u,y,w,h,d,x={})=>a.push({k,nome,uso,par,u,y,w,h,d,...x});
  m('A','Painel da geladeira','Fecha a lateral e segura o armário B','pia',vao,0,2,SALA.topo,62,{tipo:'painel'});
  m('B','Armário do canto, sobre a geladeira','Caixas grandes. O fundo do canto fica para o que se usa pouco','pia',0,base,vao,SALA.topo-base,60,{arrE:37,arrD:2,folhas:[[vao-39,'dir']]});
@@ -145,7 +145,7 @@ function projeto(){
  if(S.forno==='embutir')m('G','Gabinete do cooktop e do forno','Forno elétrico de embutir, com respiro atrás e acima','pia',169,0,66,BANC.h-3,56,{forno:1,chao:1});
  else if(S.cook==='gas')m('G','Gabinete do cooktop','Panelas na prateleira e registro do gás ao alcance, com respiros','pia',169,0,66,BANC.h-3,56,{portas:2,falso:12,respiro:1,prat:1,chao:1}); // gás: portas, para alcançar o registro
  else m('G','Gabinete do cooktop','Dois gavetões para panelas','pia',169,0,66,BANC.h-3,56,{gav:[33,32],falso:12,chao:1});
- const hn=S.forno==='bancada'?55:40;
+ const hn=base-130; // o nicho termina onde começam os armários de cima
  m('H','Nicho dos eletros',S.forno==='bancada'?'Forno de bancada e air fryer, com folga para o calor':'Micro-ondas e air fryer lado a lado','mesa',NICHO_Z,130,ALTO.w,hn,45,{tipo:'nicho'});
  m('I','Armário dos eletros','Caixas e louças','mesa',NICHO_Z,130+hn,ALTO.w,SALA.topo-130-hn,35,{arrE:3,portas:2,prat:1});
  // as duas folhas do J abrem para o lado da entrada, para não bater na porta do B
@@ -160,7 +160,7 @@ function avisos(){
  if(S.mesa==='esq'){const fol=MESA_ESQ-ponta;p(fol>=0,fol>=0?`A porta da geladeira abre até ${ponta} cm do canto e a mesa começa a ${MESA_ESQ} cm.`:`A porta da geladeira bate na mesa por ${-fol} cm. Nessa posição a mesa não cabe.`)}
  else if(S.mesa==='dir'){const pas=SALA.pia-SALA.porta;p(pas-MESA.p>=70,`A mesa vai até a entrada da cozinha e ocupa ${MESA.p} dos ${pas} cm de passagem. Sobram ${pas-MESA.p} cm ao lado dela, sem contar as cadeiras.`);p(true,`O corredor entre a mesa e a bancada tem ${LAV} cm e leva até a lavanderia. É também onde se cozinha: com alguém no cooktop, fica apertado para passar.`);p(true,'A porta da geladeira abre sem bater na mesa.')}
  else{p(true,`A mesa fica no canto, encostada nas duas paredes, a ${SALA.mesa-MESA.p-BANC.d} cm da bancada. Vazia, deixa os ${SALA.pia-SALA.porta} cm da entrada livres; quem senta na ponta usa parte da passagem.`);p(true,'Cabem 3 cadeiras: uma na ponta e duas no lado comprido. A do meio fica em parte embaixo do nicho dos eletros, que começa a 130 cm do chão: quem senta ali pode bater a cabeça e precisa sair para alguém usar o forno ou a geladeira.');const fol=SALA.mesa-MESA.p-ponta;p(fol>=40,fol>=40?`A porta da geladeira para ${fol} cm antes da mesa.`:`A porta da geladeira para a ${fol} cm da mesa e bate nas cadeiras.`)}
- const alt=SALA.topo-S.h-GEL.topo;
+ const alt=projeto().find(i=>i.k==='B').h;
  p(alt>=40,`O armário sobre a geladeira fica com ${alt} cm de altura${alt<40?', baixo para caixas grandes.':'.'}`);
  p(true,S.dob==='esq'?'Com a dobradiça à esquerda, você tira as coisas direto para a bancada. Confira se as gavetas saem com a porta aberta junto da parede.':'A porta abre com a dobradiça à direita. Aberta, ela fica entre você e a pia: tire as coisas pelo lado dos eletros.');
  p(true,'O armário do cooktop fica 82 cm acima da bancada. Confira no manual a distância mínima até as bocas.');

@@ -54,11 +54,13 @@ precisar de tomada, ponto de gás ou circuito para o cooktop, a ser feito por pr
 | E | Gabinete da pia | 67 × 87 × 56 | 0 |
 | F | Gaveteiro | 32 × 87 × 56 | 0 |
 | G | Gabinete do cooktop, com portas e respiros para o gás | 66 × 87 × 56 | 0 |
-| H | Nicho dos eletros | 110 × 55 × 45 | 130 |
-| I | Armário dos eletros | 110 × 55 × 35 | 185 |
+| H | Nicho dos eletros | 110 × 52 × 45 | 130 |
+| I | Armário dos eletros | 110 × 58 × 35 | 182 |
 | J | Ligação do L, acima da porta da geladeira | 78 × 58 × 35 | 182 |
 | K | Nicho do micro-ondas | 60 × 40 × 42 | 142 |
 | L | Armário sobre o micro-ondas | 60 × 58 × 35 | 182 |
+
+B, I e J começam na mesma altura do chão, com as portas alinhadas embaixo e em cima.
 
 No canto do B, uns 37 cm ficam atrás do J: o acesso é pela porta do B, esticando o braço.
 
