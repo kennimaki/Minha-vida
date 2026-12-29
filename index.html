@@ -4,60 +4,371 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Minha vida</title>
-<meta name="claude:search" content="Página inicial de um app pessoal com módulos: finanças, jiu-jitsu e inglês. Cada cartão abre o app daquele módulo. Visual minimalista e escuro, como a tela inicial de um celular com atalhos grandes.">
+<meta name="claude:search" content="Painel pessoal com widgets. Um widget de agenda mostra a semana e a linha do tempo do dia com os eventos do Google Agenda e deixa criar eventos; outro mostra as tarefas do Claude Duet por situação; atalhos abrem módulos como finanças, jiu-jitsu, inglês, trompete, bateria e receitas. Visual escuro e minimalista. Também: dashboard pessoal, página inicial, calendário.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0d0e10;--card:#17181c;--ink:#ececee;--mute:#a0a4ad;--line:#272a30;--press:#202227}
-:root[data-theme=light]{color-scheme:light;--bg:#f6f6f8;--card:#fff;--ink:#111214;--mute:#6b6f76;--line:#ececee;--press:#f1f1f3}
+:root{color-scheme:dark;--bg:#0a0a0b;--card:#17171a;--in:#1b1b1e;--ink:#f1f1f3;--mute:#a0a4ad;--soft:#83868f;--line:#2a2a2e;--press:#232327;--sel:#fff;--selink:#111214;--now:#f5295a;--nowtx:#ff5c7f;--mix:18%}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f4f6;--card:#fff;--in:#fafafb;--ink:#111214;--mute:#5f636b;--soft:#6f737b;--line:#e4e4e8;--press:#efeff2;--sel:#111214;--selink:#fff;--now:#e01548;--nowtx:#c80f3e;--mix:14%}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-main{max-width:640px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom))}
-header{margin-bottom:28px}
+main{max-width:1080px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+header.top{margin-bottom:22px}
 .dia{color:var(--mute);font-size:14px;margin:0 0 4px}
 h1{font-size:34px;line-height:1.08;margin:0;font-weight:700;letter-spacing:-.02em}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-a.mod{display:flex;align-items:center;gap:16px;padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;min-height:96px;transition:transform .12s ease,background .12s ease}
-a.mod:hover{background:var(--press)}
-a.mod:active{transform:scale(.97)}
-a.mod:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-.ic{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
-.ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tx{flex:1}
-.tx strong{display:block;font-size:19px;font-weight:600}
-.tx span{display:block;color:var(--mute);font-size:14px;line-height:1.4}
-.seta{flex:none;color:var(--mute);width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-footer{color:var(--mute);font-size:13px;margin-top:24px;text-align:center}
-@media(prefers-reduced-motion:reduce){a.mod{transition:none}a.mod:active{transform:none}}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.grade{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.larga{grid-column:1/-1}}
+.w{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px;display:flex;flex-direction:column}
+#agenda,#duet{height:600px}
+.cab{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.cab>div{flex:1}
+.cab h2{font-size:19px;line-height:1.25;font-weight:600;margin:0;letter-spacing:-.01em}
+.cab p{margin:0;color:var(--mute);font-size:14px;line-height:1.35}
+.ico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--press);border:1px solid var(--line)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mais{flex:none;width:44px;height:44px;border-radius:14px;background:var(--sel);color:var(--selink);display:grid;place-items:center;transition:transform .12s}
+.mais:active{transform:scale(.94)}
+.txt{flex:none;min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);font-size:14px;font-weight:500;display:inline-flex;align-items:center;text-decoration:none}
+.txt:hover,.vai:hover{background:var(--press)}
+.sem{display:flex;align-items:center;margin:0 -10px 14px}
+.vai{flex:none;width:28px;height:72px;border-radius:10px;color:var(--mute);display:grid;place-items:center}
+.vai svg{width:18px;height:18px}
+#dias{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+#dias button{height:74px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;transition:background .15s}
+#dias button:hover{background:var(--press)}
+#dias small{font-size:13px;color:var(--mute)}
+#dias b{font-size:17px;font-weight:600}
+#dias .hoje b{color:var(--nowtx)}
+#dias i{height:6px;margin-top:4px;display:flex;gap:3px}
+#dias i u{width:4px;height:4px;border-radius:50%;background:var(--soft)}
+#dias [aria-pressed=true]{background:var(--sel);color:var(--selink)}
+#dias [aria-pressed=true] small,#dias [aria-pressed=true] b{color:inherit}
+#inteiro{display:grid;gap:6px;margin-bottom:10px;max-height:132px;overflow-y:auto;flex:none}
+#inteiro:empty{display:none}
+.pil{display:flex;align-items:center;gap:10px;min-height:38px;padding:6px 12px;border:1px solid var(--line);border-radius:19px;font-size:14px;font-weight:500;line-height:1.3;text-decoration:none}
+.pil span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pil em{font-style:normal;color:var(--mute);font-size:13px;font-weight:400;flex:none}
+.pil::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.pil.t::before{width:16px;height:16px;border-radius:5px;background:none;border:1.5px solid var(--soft)}
+.rolo{flex:1;min-height:0;overflow-y:auto;border:1px solid var(--line);border-radius:18px;background:var(--in);scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain}
+#tempo{position:relative;height:1376px;margin:0 10px 0 0}
+.h{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--line);margin-left:58px}
+.h span{position:absolute;left:-58px;width:48px;top:-10px;text-align:right;font-size:13px;line-height:20px;color:var(--soft)}
+.ev{position:absolute;border-radius:14px;background:color-mix(in srgb,var(--c) var(--mix),var(--in));border:1px solid color-mix(in srgb,var(--c) 32%,var(--in));padding:7px 10px 7px 18px;overflow:hidden;text-decoration:none;font-size:14px;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between}
+.ev::before{content:"";position:absolute;left:6px;top:7px;bottom:7px;width:4px;border-radius:2px;background:var(--c)}
+.ev:hover{border-color:var(--c)}
+.ev b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
+.ev small{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.ev small span{overflow:hidden;text-overflow:ellipsis}
+.ev small svg{width:14px;height:14px;flex:none}
+.ev.min{flex-direction:row;align-items:center;gap:8px;padding-block:0}
+.ev.min b{flex:1}.ev.min small{flex:none}
+.ev.nao{opacity:.5}.ev.nao b{text-decoration:line-through}
+#agora{position:absolute;left:0;right:-10px;border-top:1.5px solid var(--now);pointer-events:none;z-index:2}
+#agora span{position:absolute;left:6px;top:-11px;background:var(--now);color:#fff;font-size:13px;font-weight:600;line-height:20px;padding:0 7px;border-radius:10px}
+.aviso{margin:0 0 10px;font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center;justify-content:space-between;flex:none}
+.aviso:empty{display:none}
+#lista{padding:4px 14px 14px}
+#lista h3{font-size:14px;font-weight:600;color:var(--mute);margin:16px 0 2px;display:flex;justify-content:space-between}
+#lista ul{list-style:none;margin:0;padding:0}
+#lista li+li{border-top:1px solid var(--line)}
+#lista li>*{display:flex;gap:12px;padding:11px 0;text-decoration:none;min-height:44px}
+#lista a:hover strong{text-decoration:underline}
+#lista strong{display:block;font-weight:500;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+#lista small{display:block;font-size:13px;color:var(--mute);line-height:1.4;overflow-wrap:anywhere}
+#lista small .atr{color:var(--nowtx);font-weight:600}
+.st{flex:none;width:18px;height:18px;margin-top:1px;border-radius:6px;border:1.8px solid var(--c)}
+.st.conf{background:var(--c);box-shadow:inset 0 0 0 3px var(--in)}
+.st.sug{border-style:dashed;border-radius:50%}
+.vazio{padding:28px 6px;color:var(--mute);font-size:15px;margin:0}
+#mods{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:620px){#mods{grid-template-columns:repeat(6,minmax(0,1fr))}}
+#mods a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px;border-radius:18px;text-decoration:none;font-size:14px;font-weight:500;transition:transform .12s,background .12s}
+#mods a:hover{background:var(--press)}#mods a:active{transform:scale(.95)}
+#mods .ic{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+:root[data-theme=light] #mods .ic{color:color-mix(in srgb,var(--c) 65%,#000)}
+#mods svg{width:28px;height:28px}
+dialog{border:1px solid var(--line);border-radius:26px;background:var(--card);color:var(--ink);padding:22px;width:min(440px,calc(100% - 24px))}
+dialog::backdrop{background:#000a}
+dialog h2{margin:0 0 14px;font-size:20px;font-weight:600}
+dialog label{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-bottom:12px}
+dialog input:not([type=checkbox]){display:block;width:100%;min-height:46px;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:var(--in);color:var(--ink);font-size:16px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+dialog .chk{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);margin:0 0 6px}
+.chk input{width:20px;height:20px;accent-color:#3b82f6}
+#erro{color:var(--nowtx);font-size:14px;margin:0 0 12px}#erro:empty{display:none}
+.acoes{display:flex;justify-content:flex-end;gap:10px}
+.acoes .ok{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.ok:disabled{opacity:.5}
+@media(max-width:480px){.w{padding:16px;border-radius:24px}#agenda{height:580px}#duet{height:auto;max-height:600px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<header>
-<p class="dia" id="dia">Hoje</p>
-<h1 id="ola">Olá</h1>
-</header>
-<ul id="mods" aria-label="Módulos"></ul>
-<footer>Cada módulo abre no próprio app, com os dados salvos de sempre.</footer>
+<header class="top"><p class="dia" id="dia">Hoje</p><h1 id="ola">Olá</h1></header>
+<div class="grade">
+
+<section class="w" id="agenda" aria-labelledby="ag-t">
+<div class="cab">
+<span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg></span>
+<div><h2 id="ag-t">Agenda</h2><p id="ag-sub" aria-live="polite">Carregando…</p></div>
+<button class="txt" id="ir-hoje" hidden>Hoje</button>
+<button class="mais" id="novo" aria-label="Novo evento"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+<div class="sem">
+<button class="vai" id="ant" aria-label="Semana anterior"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<div id="dias" role="group" aria-label="Dias da semana"></div>
+<button class="vai" id="prox" aria-label="Próxima semana"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<div class="aviso" id="ag-aviso" role="status"></div>
+<div id="inteiro"></div>
+<div class="rolo" id="rolo" tabindex="0" aria-label="Linha do tempo do dia"><div id="tempo"></div></div>
+</section>
+
+<section class="w" id="duet" aria-labelledby="du-t">
+<div class="cab">
+<span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.5 1.5L8.5 5M4 13l1.5 1.5L8.5 11.5M4 19.5l1.500 1.5 3-3M12.5 7H20M12.5 13.5H20M12.5 20H20"/></svg></span>
+<div><h2 id="du-t">Tarefas do Duet</h2><p id="du-sub" aria-live="polite">Carregando…</p></div>
+<a class="txt" id="du-abrir" href="https://claude.ai/messages" target="_blank" rel="noopener">Abrir</a>
+</div>
+<div class="aviso" id="du-aviso" role="status"></div>
+<div class="rolo" tabindex="0" aria-label="Lista de tarefas"><div id="lista"></div></div>
+</section>
+
+<nav class="w larga" aria-label="Módulos"><ul id="mods"></ul></nav>
+</div>
 </main>
+
+<dialog id="dlg" aria-labelledby="dlg-t"><form id="form">
+<h2 id="dlg-t">Novo evento</h2>
+<label>Título<input id="f-titulo" maxlength="200" autocomplete="off" required></label>
+<label>Data<input id="f-data" type="date" required></label>
+<label class="chk"><input id="f-todo" type="checkbox">Dia inteiro</label>
+<div class="duas" id="horas"><label>Início<input id="f-ini" type="time"></label><label>Fim<input id="f-fim" type="time"></label></div>
+<label>Local (opcional)<input id="f-local" maxlength="300" autocomplete="off"></label>
+<p id="erro" role="alert"></p>
+<div class="acoes"><button type="button" class="txt" id="f-cancela">Cancelar</button><button class="txt ok" id="f-salva">Salvar na agenda</button></div>
+</form></dialog>
+
 <script>
 {
+const $=i=>document.getElementById(i),GC='Google Calendar',H=57;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const https=u=>typeof u==='string'&&u.startsWith('https://')?u:'';
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const dia=s=>{const [a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
+const mais=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const segunda=d=>mais(d,-((d.getDay()+6)%7));
+const hora=d=>p2(d.getHours())+':'+p2(d.getMinutes());
+const Mai=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const hot=window.claude?.hot;
+
+/* módulos */
 const MODS=[
- {nome:'Finanças',desc:'Gastos do mês, fatura, contas fixas e metas',c:'#4ade80',url:'https://claude.ai/artifact/XMkT36DuY8VxViM9M335bu',
-  ic:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/>'},
- {nome:'Jiu-jitsu',desc:'Caderno de posições com revisão',c:'#ffcc33',url:'https://claude.ai/artifact/9NhMhm6gXNNWbsSBSh1n9Y',
-  ic:'<path d="M2 9h20v4H2z"/><path d="M10.5 13 8 20M13.5 13 16 20"/><rect x="9.5" y="7.5" width="5" height="7" rx="1.5"/>'},
- {nome:'Inglês',desc:'Aprender com o que aparece no feed',c:'#60a5fa',url:'https://claude.ai/artifact/GacCYiaNPisyd73ReKcDnF',
-  ic:'<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2l-3-2h-4"/>'}
+ {nome:'Finanças',c:'#4ade80',url:'https://claude.ai/artifact/XMkT36DuY8VxViM9M335bu',ic:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/>'},
+ {nome:'Jiu-jitsu',c:'#ffcc33',url:'https://claude.ai/artifact/9NhMhm6gXNNWbsSBSh1n9Y',ic:'<path d="M2 9h20v4H2z"/><path d="M10.5 13 8 20M13.5 13 16 20"/><rect x="9.5" y="7.5" width="5" height="7" rx="1.5"/>'},
+ {nome:'Inglês',c:'#60a5fa',url:'https://claude.ai/artifact/GacCYiaNPisyd73ReKcDnF',ic:'<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2l-3-2h-4"/>'},
+ {nome:'Trompete',c:'#f472b6',url:'https://claude.ai/artifact/BoZ3Jz5hTAEsLPXNhrPHut',ic:'<path d="M2 10h13c3 0 5-1.5 7-4v11c-2-2.5-4-4-7-4h-4"/><path d="M2 8.5v3M7 6v11M10 6v11M13 6v11M7 13H6a2 2 0 0 0 0 4h8a2 2 0 0 0 1-3.7"/>'},
+ {nome:'Bateria',c:'#fb923c',url:'https://claude.ai/artifact/7BLwFnuF47bud7vQJi2R5f',ic:'<ellipse cx="12" cy="11" rx="8" ry="3"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M8 13.7v5.6M16 13.7v5.6M11 10 4 3M13 10l7-7"/>'},
+ {nome:'Receitas',c:'#f87171',url:'https://claude.ai/artifact/VDomuLFrgA3ZPu9Y1A6e5V',ic:'<path d="M3 11h18a9 9 0 0 1-6 8.5V21H9v-1.5A9 9 0 0 1 3 11z"/><path d="M6 11a4 4 0 0 1 6-4.5A4 4 0 0 1 18 11M12 6.5c0-2 1-3 3-3.5"/>'}
 ];
-const seta='<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-document.getElementById('mods').innerHTML=MODS.map(m=>`<li><a class="mod" href="${m.url}" target="_blank" rel="noopener" style="--c:${m.c}">
-<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${m.ic}</svg></span>
-<span class="tx"><strong>${m.nome}</strong><span>${m.desc}</span></span>${seta}</a></li>`).join('');
-const d=new Date(),h=d.getHours();
-document.getElementById('ola').textContent=h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
-const s=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
-document.getElementById('dia').textContent=s.charAt(0).toUpperCase()+s.slice(1);
+$('mods').innerHTML=MODS.map(m=>`<li><a href="${m.url}" target="_blank" rel="noopener" style="--c:${m.c}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${m.ic}</svg></span>${m.nome}</a></li>`).join('');
+
+/* estado */
+let hoje=iso(new Date()),sel=hoje,mcp=null,db=null,parar=null,evs=null,duet=null,semana='';
+const COR=['#22b8f0','#a78bfa','#fb6f84','#facc15','#34d399'];
+const GCOR={1:'#8b9cf7',2:'#34d399',3:'#a78bfa',4:'#fb6f84',5:'#facc15',6:'#fb923c',7:'#22b8f0',8:'#9ca3af',9:'#6381f5',10:'#22a35a',11:'#ef4444'};
+const cor=e=>GCOR[e.colorId]||COR[[...(e.summary||'')].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%5];
+
+function saudar(){
+  const d=new Date(),h=d.getHours();
+  $('ola').textContent=h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+  $('dia').textContent=Mai(d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}));
+}
+
+/* agenda */
+function doDia(s){ // eventos que tocam o dia s
+  const a=dia(s),b=mais(a,1),int=[],hr=[];
+  for(const e of evs||[]){
+    if(e.start?.date){if(e.start.date<=s&&s<(e.end?.date||e.start.date+'~'))int.push(e)}
+    else if(e.start?.dateTime){const i=new Date(e.start.dateTime),f=new Date(e.end?.dateTime||e.start.dateTime);if(i<b&&(f>a||+i===+f&&i>=a))hr.push({e,i,f,a:Math.max(0,(i-a)/36e5),b:Math.min(24,(f-a)/36e5)})}
+  }
+  hr.sort((x,y)=>x.i-y.i||y.f-x.f);
+  return{int,hr};
+}
+const abertas=()=>(duet?.tasks||[]).filter(t=>t&&!t.done);
+const tarefasDe=s=>(duet?.tasks||[]).filter(t=>t&&t.due===s);
+function colunas(hr){ // eventos simultâneos ficam lado a lado
+  let grupo=[],fim=-1;
+  const fecha=()=>{const n=Math.max(0,...grupo.map(x=>x.col+1));grupo.forEach(x=>x.n=n);grupo=[]};
+  for(const x of hr){
+    const vb=Math.max(x.b,x.a+.5);
+    if(x.a>=fim){fecha();fim=-1}
+    const usadas=new Set(grupo.filter(y=>y.vb>x.a).map(y=>y.col));let c=0;while(usadas.has(c))c++;
+    x.col=c;x.vb=vb;grupo.push(x);fim=Math.max(fim,vb);
+  }
+  fecha();
+}
+const VID='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 11l6-3.5v9L15 13"/></svg>',LOC='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11.5a7 7 0 0 0-14 0C5 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+function onde(e){
+  const l=e.location||'',t=JSON.stringify(e.conferenceData||'')+l;
+  const v=/meet\.google/.test(t)?'Google Meet':/zoom\.us/.test(t)?'Zoom':/teams\.microsoft/.test(t)?'Teams':'';
+  return v?[VID,v]:l?[LOC,l.split(',')[0]]:['',''];
+}
+function desenhaDias(){
+  const s=segunda(dia(sel));
+  $('dias').innerHTML=Array.from({length:7},(_,k)=>{
+    const d=mais(s,k),id=iso(d),x=doDia(id),n=x.int.length+x.hr.length+tarefasDe(id).length;
+    return `<button data-d="${id}" class="${id===hoje?'hoje':''}" aria-pressed="${id===sel}" aria-label="${esc(d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))}, ${pl(n,'item','itens')}"><small>${Mai(d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''))}</small><b>${d.getDate()}</b><i>${'<u></u>'.repeat(Math.min(3,n))}</i></button>`}).join('');
+}
+function linhaAgora(){
+  const n=$('agora');if(n)n.remove();
+  document.querySelectorAll('.h span').forEach(e=>e.hidden=false);
+  if(sel!==hoje)return;
+  const d=new Date(),h=d.getHours()+d.getMinutes()/60,e=document.createElement('div');
+  e.id='agora';e.style.top=h*H+4+'px';e.innerHTML=`<span>${hora(d)}</span>`;$('tempo').append(e);
+  const r=Math.round(h);if(Math.abs(h-r)*H<20){const l=document.querySelector(`.h[data-h="${r}"] span`);if(l)l.hidden=true}
+}
+function desenhaDia(rolar){
+  const {int,hr}=doDia(sel),ts=tarefasDe(sel),d=dia(sel);
+  const feitas=ts.filter(t=>t.done).length;
+  $('ag-sub').textContent=Mai(d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'short'}).replace(/\.$/,''))+(evs?' · '+pl(int.length+hr.length,'evento','eventos'):'')+(ts.length?`, ${feitas}/${pl(ts.length,'tarefa','tarefas')}`:'');
+  $('ir-hoje').hidden=sel===hoje;
+  $('inteiro').innerHTML=int.map(e=>{const u=https(e.htmlLink),t=u?'a':'div';return `<${t} class="pil" style="--c:${cor(e)}"${u?` href="${esc(u)}" target="_blank" rel="noopener"`:''}><span>${esc(e.summary||'(sem título)')}</span><em>Dia inteiro</em></${t}>`}).join('')
+    +ts.map(t=>`<div class="pil t"><span>${esc(t.title)}</span><em>${t.done?'Concluída':'Prazo'}</em></div>`).join('');
+  colunas(hr);
+  $('tempo').innerHTML=Array.from({length:25},(_,h)=>`<div class="h" data-h="${h}" style="top:${h*H+4}px">${h?`<span>${p2(h%24)}:00</span>`:''}</div>`).join('')
+    +hr.map(x=>{const e=x.e,alt=Math.max((x.b-x.a)*H-3,26),[ic,l]=onde(e),u=https(e.htmlLink),t=u?'a':'div',w=100/x.n,min=alt<48;
+      const nao=(e.attendees||[]).some(a=>a.self&&a.responseStatus==='declined'),q=hora(x.i)+' – '+hora(x.f);
+      return `<${t} class="ev${min?' min':''}${nao?' nao':''}" title="${esc((e.summary||'')+' · '+q+(l?' · '+l:''))}" style="--c:${cor(e)};top:${x.a*H+5}px;height:${alt}px;left:calc(60px + (100% - 60px)*${x.col*w/100});width:calc((100% - 60px)*${w/100} - 3px)"${u?` href="${esc(u)}" target="_blank" rel="noopener"`:''}><b>${esc(e.summary||'(sem título)')}</b>${min&&x.n>1?'':`<small>${min?'':ic}<span>${q}${l&&!min?' · '+esc(l):''}</span></small>`}</${t}>`}).join('');
+  linhaAgora();
+  if(rolar){const n=new Date(),h=sel===hoje?n.getHours()-1:hr.length?hr[0].a-.5:8;$('rolo').scrollTop=Math.max(0,h*H)}
+}
+function agenda(rolar){desenhaDias();desenhaDia(rolar)}
+function aviso(el,msg,rot,fn){el.textContent='';if(!msg)return;const s=document.createElement('span');s.textContent=msg;el.append(s);if(rot){const b=document.createElement('button');b.className='txt';b.textContent=rot;b.onclick=fn;el.append(b)}}
+const entrada=()=>{const s=dia(semana);return{startTime:semana+'T00:00:00',endTime:iso(mais(s,7))+'T00:00:00',orderBy:'startTime',pageSize:250,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone}};
+function recebe(r,rolar){
+  const p=r?.payload;
+  if(!p||typeof p!=='object'){aviso($('ag-aviso'),'A agenda respondeu de um jeito que não entendi.','Tentar de novo',pedir);return}
+  const primeira=!evs;evs=(p.events||[]).filter(e=>e&&e.status!=='cancelled');aviso($('ag-aviso'),'');agenda(primeira||rolar);
+}
+function falhou(e){
+  const c=e?.code,neg=['needs_reauth','server_not_connected','blocked_by_policy','approval_required','not_in_manifest','consent_required','selection_required'].includes(c);
+  if(neg){evs=null;agenda()}
+  const m={needs_reauth:'A conexão com o Google Agenda expirou. Reconecte em claude.ai, Configurações, Conectores.',server_not_connected:'O Google Agenda não está conectado. Veja em claude.ai, Configurações, Conectores.',selection_required:'Há mais de um Google Agenda conectado. Escolha qual usar.',approval_required:'Falta você permitir a leitura da agenda.',not_in_manifest:'A leitura da agenda não foi permitida nesta página.',consent_required:'Falta você permitir a leitura da agenda.',blocked_by_policy:'A leitura da agenda está desligada neste conector.',rate_limited:'Muitas leituras seguidas. Espere um pouco.'}[c]||(evs?'Não consegui atualizar. Mostrando a última leitura.':'Não consegui ler a agenda agora.');
+  aviso($('ag-aviso'),m,'Tentar',pedir);
+  if(!evs)$('ag-sub').textContent='Agenda não carregada';
+}
+async function pedir(){
+  const s=semana;aviso($('ag-aviso'),'Lendo a agenda…');
+  try{const r=await mcp.callTool(GC,'list_events',entrada(),{cache:{refresh:true}});if(s===semana)recebe(r,true)}catch(e){if(s===semana)falhou(e)}
+}
+function vigiar(){
+  const s=iso(segunda(dia(sel)));if(s===semana&&parar)return;
+  parar?.();parar=null;if(s!==semana)evs=null;semana=s;if(!mcp)return;
+  aviso($('ag-aviso'),'Lendo a agenda…');
+  parar=mcp.watchTool(GC,'list_events',entrada(),ev=>{if(semana!==s)return;ev.type==='data'?recebe(ev.result):falhou(ev.error)},{cache:{staleTime:60000,gcTime:864e5},refetchInterval:300000});
+}
+function ir(d){sel=d;vigiar();agenda(true)}
+$('dias').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;ir(d);document.querySelector(`#dias [data-d="${d}"]`)?.focus()};
+$('ant').onclick=()=>ir(iso(mais(dia(sel),-7)));
+$('prox').onclick=()=>ir(iso(mais(dia(sel),7)));
+$('ir-hoje').onclick=()=>ir(hoje);
+
+/* novo evento */
+const F=['f-titulo','f-data','f-ini','f-fim','f-local'];
+const horas=()=>{$('horas').hidden=$('f-todo').checked};
+$('f-todo').onchange=horas;
+$('novo').onclick=()=>{
+  $('form').reset();$('erro').textContent='';$('f-data').value=sel;
+  const h=sel===hoje?Math.min(22,new Date().getHours()+1):9;$('f-ini').value=p2(h)+':00';$('f-fim').value=p2(h+1)+':00';
+  horas();$('dlg').showModal();$('f-titulo').focus();
+};
+let iniAntes='';$('f-ini').onfocus=()=>iniAntes=$('f-ini').value;
+$('f-ini').onchange=()=>{ // mantém a duração quando o início muda
+  const m=s=>{const [a,b]=s.split(':').map(Number);return a*60+b},v=$('f-ini').value,f=$('f-fim').value;
+  if(v&&f&&iniAntes&&m(f)>m(iniAntes)){const x=Math.min(1439,m(v)+m(f)-m(iniAntes));$('f-fim').value=p2(x/60|0)+':'+p2(x%60)}iniAntes=v;
+};
+$('f-cancela').onclick=()=>$('dlg').close();
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  const titulo=$('f-titulo').value.trim(),d=$('f-data').value,todo=$('f-todo').checked,a=$('f-ini').value,b=$('f-fim').value,l=$('f-local').value.trim();
+  const er=$('erro');er.textContent='';
+  if(!titulo||!d){er.textContent='Preencha o título e a data.';return}
+  if(!todo&&(!a||!b||b<=a)){er.textContent='O fim precisa ser depois do início.';return}
+  if(!mcp){er.textContent='Abra esta página pelo claude.ai para salvar na agenda.';return}
+  const inp=todo?{summary:titulo,allDay:true,startTime:d+'T00:00:00',endTime:iso(mais(dia(d),1))+'T00:00:00'}:{summary:titulo,startTime:d+'T'+a+':00',endTime:d+'T'+b+':00',timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone};
+  if(l)inp.location=l;
+  const bt=$('f-salva');bt.disabled=true;bt.textContent='Salvando…';
+  try{
+    await mcp.callTool(GC,'create_event',inp);$('dlg').close();sel=d;vigiar();agenda(true);
+    mcp.invalidate(GC,'list_events').catch(()=>{});
+  }catch(x){
+    const c=x?.code;
+    er.textContent=['approval_required','not_in_manifest','consent_required','cancelled'].includes(c)?'O evento não foi criado: falta permitir que a página crie eventos.':['needs_reauth','server_not_connected','selection_required'].includes(c)?'O evento não foi criado: confira a conexão do Google Agenda em claude.ai, Configurações, Conectores.':c==='blocked_by_policy'?'O evento não foi criado: criar eventos está desligado neste conector.':c==='rate_limited'?'O evento não foi criado: muitas chamadas seguidas. Espere um pouco.':c==='tool_error'?'O Google recusou: '+(x.message||'erro'):'Não sei se o evento foi criado. Confira na agenda antes de tentar de novo.';
+    if(!['approval_required','rate_limited','not_in_manifest'].includes(c))mcp.invalidate(GC,'list_events').catch(()=>{});
+  }finally{bt.disabled=false;bt.textContent='Salvar na agenda'}
+};
+
+/* tarefas do Duet: documento duet/atual, gravado pelo Duet (formato no README) */
+function prazo(s){
+  if(!/^\d{4}-\d\d-\d\d$/.test(s||''))return'';
+  if(s<hoje)return `<span class="atr">Atrasada, ${esc(dia(s).toLocaleDateString('pt-BR',{day:'numeric',month:'short'}))}</span>`;
+  return s===hoje?'<span class="atr">Hoje</span>':s===iso(mais(dia(hoje),1))?'Amanhã':'Até '+esc(dia(s).toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}));
+}
+function idade(t){
+  const m=(Date.now()-t)/6e4,d=new Date(t);
+  return m<2?'agora':m<60?`há ${m|0} min`:iso(d)===hoje?`hoje às ${hora(d)}`:'em '+d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'})+' às '+hora(d);
+}
+function tarefas(){
+  if(!duet)return;
+  const t=abertas(),s=duet.suggestions||[],at=Date.parse(duet.syncedAt);
+  $('du-sub').textContent=pl(t.length,'aberta','abertas')+(at?', lidas '+idade(at):'');
+  aviso($('du-aviso'),at&&Date.now()-at<864e5?'':'Esta lista tem mais de um dia. Peça ao Duet para atualizar o painel.');
+  const g=[['Para você confirmar que terminou','conf','#34d399',t.filter(x=>x.proposed_done)],['Agora','','#22b8f0',t.filter(x=>!x.proposed_done&&x.section==='now')],['Aguardando','','#facc15',t.filter(x=>!x.proposed_done&&x.section==='waiting')],['Depois','','#9ca3af',t.filter(x=>!x.proposed_done&&!['now','waiting'].includes(x.section))],['Sugestões do Duet','sug','#a78bfa',s]];
+  $('lista').innerHTML=g.filter(x=>x[3].length).map(([n,k,c,l])=>`<h3><span>${n}</span><span>${l.length}</span></h3><ul>${[...l].sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).map(x=>{
+    const u=https(x.url),e=u?'a':'div',sub=[prazo(x.due),esc(x.project||''),esc(x.why||'')].filter(Boolean).join(' · ');
+    return `<li><${e}${u?` href="${esc(u)}" target="_blank" rel="noopener"`:''}><i class="st ${k}" style="--c:${c}"></i><span><strong>${esc(x.title)}</strong>${sub?`<small>${sub}</small>`:''}</span></${e}></li>`}).join('')}</ul>`).join('')||'<p class="vazio">Nenhuma tarefa aberta no Duet.</p>';
+}
+function semDuet(m){if(!duet){$('du-sub').textContent='Tarefas não carregadas';$('lista').innerHTML='<p class="vazio"></p>';$('lista').firstChild.textContent=m}}
+
+/* início */
+function minuto(){
+  const n=iso(new Date());saudar();
+  if(n!==hoje){const eraHoje=sel===hoje;hoje=n;if(eraHoje){ir(n)}else agenda()}
+  linhaAgora();tarefas();
+}
+setInterval(minuto,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)minuto()});
+hot?.snapshot?.(()=>({sel:sel===hoje?'':sel,form:$('dlg').open?{todo:$('f-todo').checked,v:F.map(k=>$(k).value)}:null}));
+function start(d){
+  if(d?.sel)sel=d.sel;
+  saudar();vigiar();agenda(true);
+  if(d?.form){F.forEach((k,i)=>$(k).value=d.form.v[i]);$('f-todo').checked=d.form.todo;horas();$('dlg').showModal()}
+  const fora='Abra esta página pelo claude.ai, com sua conta.',usar=n=>Promise.resolve(window.claude?.use?.(n)).catch(()=>null);
+  const t1=setTimeout(()=>{if(!mcp){$('ag-sub').textContent='Agenda não carregada';aviso($('ag-aviso'),fora)}},12000);
+  usar('mcp').then(m=>{clearTimeout(t1);if(!m){$('ag-sub').textContent='Agenda não carregada';aviso($('ag-aviso'),fora);return}mcp=m;vigiar()});
+  const t2=setTimeout(()=>semDuet(fora),12000);
+  usar('db').then(x=>{
+    if(!x){clearTimeout(t2);semDuet(fora);return}db=x;
+    db.doc('duet/atual').onSnapshot(s=>{
+      if(!s.exists&&s.metadata?.fromCache)return;
+      clearTimeout(t2);
+      if(!s.exists){duet=null;semDuet('O Duet ainda não enviou as tarefas para este painel.');return}
+      const v=s.data();duet={...v,tasks:Array.isArray(v.tasks)?v.tasks:[],suggestions:Array.isArray(v.suggestions)?v.suggestions:[]};
+      tarefas();agenda();
+    },()=>{clearTimeout(t2);duet?aviso($('du-aviso'),'Conexão perdida. Abra a página de novo.'):semDuet('Não consegui carregar as tarefas. Abra a página de novo.')});
+  });
+}
+hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
 </body>
