@@ -13,7 +13,7 @@ e com peças que dê para montar em casa com MDF já cortado.
 - A geladeira vai para o canto da parede da pia, onde fica o micro-ondas.
 - O fogão sai e entra um cooktop a gás encanado, de embutir na bancada.
 - Entra um forno elétrico de bancada, num nicho alto na parede dos eletros, junto da air fryer.
-- A mesa gira 90 graus e encosta na parede de 140 cm, alinhada ao fim dela. A entrada da cozinha e o caminho até a lavanderia ficam livres, e as cadeiras não ficam embaixo do nicho dos eletros.
+- A mesa gira 90 graus e fica no canto, encostada na parede dos eletros e na de 140 cm. Uma cadeira fica na ponta e outra no lado comprido, fora de baixo do nicho dos eletros.
 - O micro-ondas vai para um nicho alto na parede da pia, acima da bancada livre, porque não cabe ao lado do forno.
 - Bancada, gabinetes, gaveteiro e armários suspensos são novos. A torre do projeto anterior sai.
 - Os armários altos I, J, B, C, L e D formam um L contínuo, da entrada até o fim da parede da pia.
