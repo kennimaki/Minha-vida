@@ -12,7 +12,8 @@ e com peças que dê para montar em casa com MDF já cortado.
 
 - A geladeira vai para o canto da parede da pia, onde fica o micro-ondas.
 - O fogão sai e entra um cooktop a gás encanado, de embutir na bancada.
-- Entra um forno elétrico de bancada, no nicho acima da mesa, junto da air fryer.
+- Entra um forno elétrico de bancada, num nicho alto na parede dos eletros, junto da air fryer.
+- A mesa sai dessa parede e vai para o lado oposto. No desenho ela ocupa 60 dos 95 cm da passagem; encostada na parede da entrada, a passagem fica livre.
 - O micro-ondas vai para um nicho alto na parede da pia, acima da bancada livre, porque não cabe ao lado do forno.
 - Bancada, gabinetes, gaveteiro e armários suspensos são novos. A torre do projeto anterior sai.
 - Os armários altos I, J, B, C, L e D formam um L contínuo, da entrada até o fim da parede da pia.
@@ -31,7 +32,7 @@ precisar de tomada, ponto de gás ou circuito para o cooktop, a ser feito por pr
 | Item | Medida | Origem |
 | --- | --- | --- |
 | Parede da pia | 235 | Informada |
-| Parede da mesa | 248 | Informada no rascunho |
+| Parede dos eletros (onde hoje fica a mesa) | 248 | Informada no rascunho |
 | Parede do lado da entrada | 140 | Informada |
 | Passagem da entrada, sem porta | 95 | Calculada (235 − 140), conferir |
 | Teto | cerca de 250 | Informada |
@@ -53,7 +54,7 @@ precisar de tomada, ponto de gás ou circuito para o cooktop, a ser feito por pr
 | F | Gaveteiro | 32 × 87 × 56 | 0 |
 | G | Gabinete do cooktop, com portas e respiros para o gás | 66 × 87 × 56 | 0 |
 | H | Nicho dos eletros | 110 × 55 × 45 | 130 |
-| I | Armário da mesa | 110 × 55 × 35 | 185 |
+| I | Armário dos eletros | 110 × 55 × 35 | 185 |
 | J | Ligação do L, acima da porta da geladeira | 78 × 58 × 35 | 182 |
 | K | Nicho do micro-ondas | 60 × 40 × 42 | 142 |
 | L | Armário sobre o micro-ondas | 60 × 58 × 35 | 182 |
@@ -70,15 +71,15 @@ Existentes, marcadas pelo dono na página:
 | Entrada | 121 | 130 | Livre |
 | Entrada | 119 | 43 | Livre |
 
-Na parede da entrada, a distância conta a partir da parede da mesa.
+Na parede da entrada, a distância conta a partir da parede dos eletros.
 
 A criar, em posições de partida para o eletricista e o instalador de gás confirmarem:
 
 | Uso | Parede | Do canto | Do chão | Onde |
 | --- | --- | --- | --- | --- |
 | Micro-ondas | Pia | 139 | 190 | Dentro do armário L |
-| Forno | Mesa | 145 | 160 | No nicho H, circuito próprio |
-| Air fryer | Mesa | 211 | 160 | No nicho H |
+| Forno | Eletros | 145 | 160 | No nicho H, circuito próprio |
+| Air fryer | Eletros | 211 | 160 | No nicho H |
 | Cooktop | Pia | 180 | 60 | Atrás do módulo G |
 | Bancada | Pia | 152 | 110 | Acima da bancada livre |
 | Ponto de gás com registro | Pia | 225 | 50 | Dentro do módulo G, ao alcance pela porta |
@@ -94,7 +95,7 @@ A criar, em posições de partida para o eletricista e o instalador de gás conf
 - [ ] Circuito elétrico para forno, air fryer e micro-ondas, com um eletricista
 - [ ] Marcar na página onde ficam o ponto de gás, a água e o quadro de luz (que precisa continuar acessível)
 - [ ] Confirmar com o eletricista as tomadas a criar
-- [ ] Se a parede de 140 cm da entrada encosta na parede da mesa
+- [ ] Se a parede de 140 cm da entrada encosta na parede dos eletros, e se há parede do lado direito para encostar a mesa
 - [ ] O que há atrás do azulejo e da pintura, para escolher as buchas
-- [ ] Resolver a mancha de umidade acima da mesa
+- [ ] Resolver a mancha de umidade na parede dos eletros
 - [ ] Pedir a alguém qualificado que revise a fixação e o armário do cooktop
