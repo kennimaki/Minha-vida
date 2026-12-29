@@ -130,16 +130,16 @@ const guarda=()=>{try{const{w,h,d,dob,cor,cook,forno,mesa}=S;localStorage.setIte
 // ---------- projeto: toda medida sai daqui ----------
 const GEL={parede:4,fundo:5,topo:10};
 function projeto(){
- const vao=S.w+GEL.parede+2, ini=vao+2, base=Math.max(S.h+GEL.topo,S.forno==='bancada'?180:170), a=[]; // base: B, I e J começam todos nesta altura
+ const vao=S.w+GEL.parede+2, ini=vao+2, base=Math.max(S.h+GEL.topo,S.forno==='bancada'?180:170), a=[]; // base: B, D, I, J e L começam todos nesta altura
  const m=(k,nome,uso,par,u,y,w,h,d,x={})=>a.push({k,nome,uso,par,u,y,w,h,d,...x});
  m('A','Painel da geladeira','Fecha a lateral e segura o armário B','pia',vao,0,2,SALA.topo,62,{tipo:'painel'});
  m('B','Armário do canto, sobre a geladeira','Caixas grandes. O fundo do canto fica para o que se usa pouco','pia',0,base,vao,SALA.topo-base,60,{arrE:37,arrD:2,folhas:[[vao-39,'dir']]});
  if(S.forno==='bancada'){ // micro-ondas no alto, sobre o trecho livre da bancada
   m('C','Armário da pia','Pratos, copos e mantimentos','pia',ini,142,109-ini,SALA.topo-142,35,{arrE:2,folhas:[[107-ini,'esq']],prat:2});
-  m('K','Nicho do micro-ondas','Micro-ondas acima da bancada livre','pia',109,142,60,40,42,{tipo:'nicho'});
-  m('L','Armário sobre o micro-ondas','Copos e o que se usa menos','pia',109,182,60,SALA.topo-182,35,{portas:2,prat:1});
+  m('K','Nicho do micro-ondas','Micro-ondas acima da bancada livre','pia',109,142,60,base-142,42,{tipo:'nicho'});
+  m('L','Armário sobre o micro-ondas','Copos e o que se usa menos','pia',109,base,60,SALA.topo-base,35,{portas:2,prat:1});
  }else m('C','Armário da pia','Pratos, copos e mantimentos','pia',ini,142,169-ini,SALA.topo-142,35,{arrE:2,portas:2,prat:2});
- m('D','Armário do cooktop','Panelas e formas, com chapa de inox embaixo','pia',169,172,66,SALA.topo-172,35,{portas:2,prat:1,inox:1});
+ m('D','Armário do cooktop','Panelas e formas, com chapa de inox embaixo','pia',169,base,66,SALA.topo-base,35,{portas:2,prat:1,inox:1});
  m('E','Gabinete da pia','Limpeza, lixo e sifão','pia',ini,0,137-ini,BANC.h-3,56,{arrE:2,portas:2,prat:0,chao:1});
  m('F','Gaveteiro','Talheres, utensílios, panos e potes','pia',137,0,32,BANC.h-3,56,{gav:[16,18,20,23],chao:1});
  if(S.forno==='embutir')m('G','Gabinete do cooktop e do forno','Forno elétrico de embutir, com respiro atrás e acima','pia',169,0,66,BANC.h-3,56,{forno:1,chao:1});
@@ -163,7 +163,7 @@ function avisos(){
  const alt=projeto().find(i=>i.k==='B').h;
  p(alt>=40,`O armário sobre a geladeira fica com ${alt} cm de altura${alt<40?', baixo para caixas grandes.':'.'}`);
  p(true,S.dob==='esq'?'Com a dobradiça à esquerda, você tira as coisas direto para a bancada. Confira se as gavetas saem com a porta aberta junto da parede.':'A porta abre com a dobradiça à direita. Aberta, ela fica entre você e a pia: tire as coisas pelo lado dos eletros.');
- p(true,'O armário do cooktop fica 82 cm acima da bancada. Confira no manual a distância mínima até as bocas.');
+ p(true,`O armário do cooktop fica ${projeto().find(i=>i.k==='D').y-BANC.h} cm acima da bancada. Confira no manual a distância mínima até as bocas.`);
  return r;
 }
 
@@ -373,7 +373,7 @@ function marcas(){
  if(S.quando==='hoje'){for(const[t,...p]of[['Micro-ondas',29,150,24],['Pia',110,132,30],['Fogão',196,108,30],['Mesa',35,108,175]])nomes.push({t,p:V3(p)});cota('pia',[0,-8,60],[SALA.pia,-8,60],'235 cm');return}
  const vao=S.w+GEL.parede+2,z=62,L=(v,a,b)=>cota(v,a,b,Math.round(V3(a).distanceTo(V3(b)))+'');
  L('pia',[0,-9,z],[vao+2,-9,z]);L('pia',[vao+2,-9,z],[137,-9,z]);L('pia',[137,-9,z],[169,-9,z]);L('pia',[169,-9,z],[235,-9,z]);L('pia',[0,-24,z],[235,-24,z]);
- L('pia',[243,0,z],[243,90,z]);L('pia',[243,90,z],[243,172,z]);L('pia',[243,172,z],[243,240,z]);L('pia',[ini(),142,36],[ini(),90,36]);
+ L('pia',[243,0,z],[243,90,z]);const yD=itens.find(i=>i.k==='D').y;L('pia',[243,90,z],[243,yD,z]);L('pia',[243,yD,z],[243,240,z]);L('pia',[ini(),142,36],[ini(),90,36]);
  L('mesa',[62,-9,0],[62,-9,NICHO_Z]);L('mesa',[62,-9,NICHO_Z],[62,-9,SALA.mesa]);const y1=itens.find(i=>i.k==='I').y;L('mesa',[46,130,SALA.mesa+6],[46,y1,SALA.mesa+6]);L('mesa',[46,y1,SALA.mesa+6],[46,240,SALA.mesa+6]);L('mesa',[46,0,SALA.mesa+6],[46,130,SALA.mesa+6]);
  L('mesa',[36,248,0],[36,248,ALTO.z0]);L('mesa',[36,248,ALTO.z0],[36,248,NICHO_Z]);L('mesa',[36,248,NICHO_Z],[36,248,SALA.mesa]);
  L('cima',[0,95,-16],[235,95,-16]);L('cima',[-16,95,0],[-16,95,248]);L('cima',[vao+8,96,0],[vao+8,96,58]);if(S.mesa==='esq')L('cima',[MESA.p+4,92,NICHO_Z+50],[SALA.pia,92,NICHO_Z+50]);

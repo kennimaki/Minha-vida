@@ -50,7 +50,7 @@ precisar de tomada, ponto de gás ou circuito para o cooktop, a ser feito por pr
 | A | Painel da geladeira | 2 × 240 × 62 | 0 |
 | B | Armário do canto, sobre a geladeira | 68 × 58 × 60 | 182 |
 | C | Armário da pia | 39 × 98 × 35 | 142 |
-| D | Armário do cooktop | 66 × 68 × 35 | 172 |
+| D | Armário do cooktop | 66 × 58 × 35 | 182 |
 | E | Gabinete da pia | 67 × 87 × 56 | 0 |
 | F | Gaveteiro | 32 × 87 × 56 | 0 |
 | G | Gabinete do cooktop, com portas e respiros para o gás | 66 × 87 × 56 | 0 |
@@ -60,7 +60,7 @@ precisar de tomada, ponto de gás ou circuito para o cooktop, a ser feito por pr
 | K | Nicho do micro-ondas | 60 × 40 × 42 | 142 |
 | L | Armário sobre o micro-ondas | 60 × 58 × 35 | 182 |
 
-B, I e J começam na mesma altura do chão, com as portas alinhadas embaixo e em cima.
+B, D, I, J e L começam na mesma altura do chão, com as portas alinhadas embaixo e em cima.
 
 No canto do B, uns 37 cm ficam atrás do J: o acesso é pela porta do B, esticando o braço.
 
