@@ -19,6 +19,6 @@ apenas avisa que precisa ser usada por lá.
 
 ## Receitas
 
-**Meu livro de receitas** (`receitas/index.html`): foto, ingredientes com quantidades
-ajustáveis e modo de preparo. Para incluir uma receita, acrescente um item na lista
-`RECEITAS` da página.
+**Meu livro de receitas** (`receitas/index.html`): esteira giratória com um prato por
+ingrediente, quantidades ajustáveis e modo de preparo. Para incluir uma receita, acrescente um item na lista
+`RECEITAS` da página; o desenho de cada ingrediente fica em `ARTE`.

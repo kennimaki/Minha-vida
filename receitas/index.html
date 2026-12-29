@@ -4,48 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meu livro de receitas</title>
-<meta name="claude:search" content="Livro de receitas pessoal, com foto, ingredientes e modo de preparo. A primeira receita é uma salada de tomate, picles e queijo branco. Dá para multiplicar as quantidades e marcar os ingredientes já separados. Visual de cartaz em azul e creme, com letras em bloco muito pesadas; um caderno de receitas ou cookbook.">
+<meta name="claude:search" content="Livro de receitas pessoal em forma de esteira de sushi: os pratos com os ingredientes giram na tela e a pessoa pega cada um conforme separa. Traz uma salada de tomate, picles e queijo branco, com quantidades ajustáveis e modo de preparo. Visual escuro com esteira em perspectiva; um caderno de receitas, cookbook ou kaiten.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--azul:#3840af;--creme:#fff1cf}
 *{box-sizing:border-box;min-width:0}
-body{color-scheme:light;margin:0;background:var(--creme);color:var(--azul);font:500 17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}
-section,header,aside{--g:var(--creme);--t:var(--azul);background:var(--g);color:var(--t)}
-.az{--g:var(--azul);--t:var(--creme)}
-.w{max-width:1160px;margin:auto;padding:clamp(28px,5vw,60px) max(4vw,16px)}
-.bl{display:block;fill:var(--t);stroke:var(--g);overflow:visible}
-.livro{font-size:18px;font-weight:700;margin-bottom:clamp(18px,3vw,32px)}
-.topo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,2.4vw,30px);align-items:stretch}
-.tit{display:grid;gap:clamp(8px,1.3vw,16px);align-content:start}
-.tit .bl{width:100%;height:auto}
-.intro{font-size:clamp(18px,2vw,22px);line-height:1.35;max-width:34ch;margin-top:clamp(16px,2.4vw,28px)}
-.foto{position:relative;min-height:300px;border-radius:0 0 90px 0;overflow:hidden}
-.foto img{position:absolute;width:100%;height:100%;object-fit:cover}
-.foto::before,.foto::after{content:'';position:absolute;z-index:1;background:var(--g);height:16px;width:46%}
-.foto::before{right:0;top:30%;border-radius:8px 0 0 8px;width:22%}
-.foto::after{left:0;bottom:24%;border-radius:0 8px 8px 0;width:22%}
-h3 .bl{height:clamp(38px,6vw,64px);width:auto;max-width:100%}
-.cab{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-bottom:22px}
-.qt{display:flex;align-items:center;gap:6px}
-.qt output{min-width:96px;text-align:center;font-weight:700}
-button{width:48px;height:48px;border:0;background:var(--t);color:var(--g);font:800 28px/1 Outfit,sans-serif;cursor:pointer}
-button:first-child{border-radius:0 0 0 18px}button:last-child{border-radius:0 0 18px 0}
-button:disabled{opacity:.4;cursor:default}
-:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+body{color-scheme:dark;margin:0;background:#0a0a0b;color:#f6f6f5;font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;--mute:#a9a9ad;--line:#2b2b2f}
+h1,h2,h3,p{margin:0;font-weight:600}
+p{font-weight:400}
+.w{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+.hero{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:24px;align-items:center;min-height:min(92vh,720px);padding-block:32px}
+h1{font-size:16px;font-weight:500;color:var(--mute);margin-bottom:16px}
+h2{font-size:clamp(32px,3.9vw,50px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.como{color:var(--mute);margin:18px 0 26px;max-width:40ch}
+.ver{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;background:#fff;color:#0a0a0b;font-weight:600;text-decoration:none}
+.palco{position:relative;aspect-ratio:900/440;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.palco:active{cursor:grabbing}
+.palco>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.prato{position:absolute;left:0;top:0;width:17.2%;aspect-ratio:1;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;will-change:transform}
+.prato svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.prato .com{transition:opacity .25s,transform .25s;transform-origin:0 0}
+.prato .ok{opacity:0;transition:opacity .25s}
+.prato[aria-pressed=true] .com{opacity:0;transform:translateY(-14px)}
+.prato[aria-pressed=true] .ok{opacity:1}
+.visor{position:absolute;left:50%;top:39.5%;width:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;line-height:1.2;font-size:clamp(13px,1.6vw,18px);color:var(--mute)}
+.visor b{display:block;color:#fff;font-weight:600;font-size:clamp(15px,2vw,24px)}
+.ctl{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.bt{width:44px;height:44px;padding:0;border:1px solid #3a3a3f;border-radius:50%;background:#1a1a1d;color:#fff;display:grid;place-items:center;cursor:pointer}
+.bt:hover{background:#2a2a2e}.bt:disabled{opacity:.4;cursor:default}
+.bt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.rec{border-top:1px solid var(--line)}
+.rec .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px clamp(36px,6vw,88px);padding-block:clamp(36px,5vw,64px)}
+h3{font-size:28px;line-height:1.1;letter-spacing:-.01em}
+.cab{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.qt{display:flex;align-items:center;gap:6px}.qt output{min-width:82px;text-align:center;font-weight:500}
 ul,ol{list-style:none;margin:0;padding:0}
-ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:40px}
-label{display:flex;gap:14px;align-items:center;min-height:60px;border-bottom:3px solid var(--t);cursor:pointer;font-size:20px}
-label b{font-weight:800}
-input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:3px solid var(--t);border-radius:0 0 9px 0;cursor:pointer}
-input:checked{background:var(--t)}
-label:has(:checked) span{text-decoration:line-through;text-decoration-thickness:3px}
-ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;margin-top:28px}
-ol li{display:flex;gap:16px;align-items:center;font-size:19px;line-height:1.35}
-ol .bl{flex:none;height:76px;width:auto}
-.dica p{font-size:clamp(18px,2vw,22px);line-height:1.4;max-width:60ch;margin-top:20px}
-@media(max-width:640px){.topo{grid-template-columns:minmax(0,1fr)}.foto{aspect-ratio:1/.9}}
+label{display:flex;gap:14px;align-items:center;min-height:54px;border-bottom:1px solid var(--line);cursor:pointer}
+input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:3px solid var(--c);border-radius:50%;cursor:pointer}
+input:checked{background:var(--c);box-shadow:inset 0 0 0 3px #0a0a0b}
+label b{font-weight:600}label:has(:checked) span{color:var(--mute);text-decoration:line-through}
+ol{counter-reset:p;margin-top:20px}
+ol li{counter-increment:p;display:flex;gap:18px;padding-bottom:20px;font-size:18px}
+ol li::before{content:counter(p);flex:none;width:34px;height:34px;margin-top:-3px;border-radius:50%;border:2px solid #6b6b70;display:grid;place-items:center;font-weight:600;font-size:16px}
+.dica{color:var(--mute);border-top:1px solid var(--line);padding-top:20px;margin-top:4px}
+.dica b{color:#fff;font-weight:600}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:30px}.como{margin:14px 0 20px}.palco{margin-inline:-8px}}
+@media(max-width:640px){.rec .w{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -53,87 +59,143 @@ ol .bl{flex:none;height:76px;width:auto}
 <script>
 {
 // Para incluir uma receita nova, acrescente um item em RECEITAS.
-// Ingrediente: [quantidade, singular, plural]; quantidade null = a gosto.
+// Ingrediente: q = quantidade (null = a gosto), s/p = singular/plural, arte = desenho em ARTE,
+// c = cor do aro, louca = cor do prato.
 const RECEITAS=[{
  id:'salada-tomate-picles',
- titulo:['Salada','tomate, picles','e queijo branco'], // linhas do cartaz
- nome:'Salada de tomate, picles e queijo branco',
- intro:'Tudo em cubinhos, com a cebola e o caldo do limão fazendo o molho.',
- foto:'salada.jpg',alt:'Salada com cubos de tomate, queijo branco, picles de pepino e cebola picada',
- ing:[[.5,'cebola','cebolas'],[1,'tomate','tomates'],[.5,'limão espremido','limões espremidos'],[2,'picles de pepino','picles de pepino'],[null,'Queijo branco'],[null,'Lemon pepper']],
+ nome:'Salada de tomate, picles e queijo branco',curto:'Salada pronta',
+ foto:'salada.jpg',
+ ing:[
+  {q:1,s:'tomate',p:'tomates',arte:'tomate',c:'#ff3b4e',louca:'#f4f2ec'},
+  {q:.5,s:'cebola',p:'cebolas',arte:'cebola',c:'#a855f7',louca:'#23252b'},
+  {q:.5,s:'limão espremido',p:'limões espremidos',arte:'limao',c:'#22c58b',louca:'#e9eef0'},
+  {q:null,s:'Queijo branco',arte:'queijo',c:'#3b82f6',louca:'#8f1d1d'},
+  {q:2,s:'picles de pepino',p:'picles de pepino',arte:'picles',c:'#84cc16',louca:'#f1ebdc'},
+  {q:null,s:'Lemon pepper',arte:'pimenta',c:'#fbbf24',louca:'#2b2d33'}],
  passos:['Pique a cebola em pedaços pequenos.','Corte o tomate e o queijo branco em cubos.','Corte os picles em pedacinhos.','Junte tudo em uma tigela e esprema o limão por cima.','Tempere com lemon pepper a gosto.','Misture com cuidado, para não desmanchar o queijo, e sirva.'],
  dica:'Prove antes de pôr sal: o picles, o queijo e muitos lemon peppers prontos já são salgados. Se a cebola estiver muito forte, deixe-a alguns minutos no limão antes de juntar o resto.'
 }];
-// Alfabeto em bloco: [largura, raios dos cantos (cima-esq, cima-dir, baixo-dir, baixo-esq), fendas, recortes].
-// Cada letra é um bloco de 174 de altura; fendas são linhas de ponta redonda na cor do fundo.
-const R=32,G={
-A:[100,[R,R,0,0],'M50 190V126M50 48V82'],
-B:[100,[0,R,R,0],'M40 52H60M40 122H60M106 87H92'],
-C:[100,[R,R,R,R],'M106 87H42'],
-D:[100,[0,40,40,0],'M50 50V124'],
-E:[100,[0,0,0,0],'M106 56H24M106 119H24'],
-F:[92,[0,0,0,0],'M98 52H24','M56 108H110V190H56z'],
-G:[100,[R,R,0,R],'M106 58H44V120H62'],
-H:[100,[0,0,0,0],'M50 -10V104M50 190V135'],
-I:[46,[0,0,0,0],''],
-J:[88,[0,0,R,R],'M41 80V122','M-9 -9H48V88H-9z'],
-K:[100,[0,0,0,0],'M70 -10 50 62M70 190 50 112','M101 64V110L84 87z'],
-L:[84,[0,0,0,0],'','M54 -9H99V122H54z'],
-M:[144,[0,0,0,0],'M48 190V56M96 190V56','M56 -1H88L72 26z'],
-N:[106,[0,0,0,0],'M36 190V66M70 -10V108'],
-O:[100,[R,R,R,R],'M50 48V126'],
-P:[96,[0,R,0,0],'M42 54H58','M54 108H110V190H54z'],
-Q:[100,[R,R,0,R],'M50 48V108M108 184 72 142'],
-R:[100,[0,R,0,0],'M40 52H60M50 190V124M106 92H90'],
-S:[100,[R,0,R,0],'M106 56H40M-6 119H60'],
-T:[100,[0,0,0,0],'','M-9 56H25V190H-9zM75 56H110V190H75z'],
-U:[100,[0,0,R,R],'M50 -10V124'],
-V:[100,[0,0,0,0],'M50 -10V92','M-1 90V175H28zM101 90V175H72z'],
-W:[144,[0,0,R,R],'M48 -10V116M96 -10V116'],
-X:[100,[0,0,0,0],'M50 -10V52M50 190V122M-6 87H14M106 87H86'],
-Y:[100,[0,0,R,0],'M50 -10V92M-6 119H52','M-1 84V113H30A30 30 0 0 1 -1 84z'],
-Z:[100,[0,0,0,0],'M-6 56H60M106 119H40'],
-1:[62,[0,0,0,0],'','M-9 52H16V190H-9z'],
-2:[100,[0,R,0,R],'M-6 56H60M106 119H40'],
-3:[100,[0,R,R,0],'M-6 56H60M-6 119H60'],
-4:[100,[0,0,0,0],'M50 -10V74','M-9 112H48V190H-9z'],
-5:[100,[0,0,R,0],'M106 56H40M-6 119H60'],
-6:[100,[R,0,R,R],'M106 52H42M42 119H58'],
-7:[96,[0,0,0,0],'','M-9 52H42V190H-9z'],
-8:[100,[R,R,R,R],'M42 52H58M42 119H58'],
-9:[100,[R,R,R,0],'M42 52H58M-6 119H58'],
-0:[100,[R,R,R,R],'M50 48V126'],
-'!':[48,[0,0,0,0],'M-6 120H54','M-1 -1L8 120H-1zM49 -1L40 120H49z'],
-',':[34,[0,0,0,0],'','M-1 -9H44V128H-1zM-1 120V175H12z']};
-const SINAL={'\u0301':'M44 -14 54 -44H84L66 -14z','\u0300':'M56 -14 46 -44H16L34 -14z','\u0302':'M20 -14 38 -44H62L80 -14H58L50 -26 42 -14z','\u0303':'M16 -38H56V-28H84V-14H44V-24H16z','\u0327':'M40 182H64V214H34V200H46z'};
-const bloco=t=>{let x=0,o='',y0=0,y1=174,ant=0;
- for(const c of t.toUpperCase().normalize('NFD')){
-  if(c===' '){x+=26;continue}
-  if(SINAL[c]){o+=`<path transform="translate(${ant})" d="${SINAL[c]}" stroke="none"/>`;c==='\u0327'?y1=214:y0=-44;continue}
-  const g=G[c];if(!g)continue;
-  const[w,[a,b,d,e],f,k]=g;ant=x;
-  o+=`<g transform="translate(${x})"><path stroke="none" d="M${a} 0H${w-b}a${b} ${b} 0 0 1 ${b} ${b}V${174-d}a${d} ${d} 0 0 1 -${d} ${d}H${e}a${e} ${e} 0 0 1 -${e} -${e}V${a}a${a} ${a} 0 0 1 ${a} -${a}z"/>${k?`<path style="fill:var(--g)" stroke="none" d="${k}"/>`:''}${f?`<path fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" d="${f}"/>`:''}</g>`;
-  x+=w+14}
- return `<svg class="bl" viewBox="0 ${y0} ${x-14} ${y1-y0}" style="overflow:hidden" aria-hidden="true">${o}</svg>`};
+
+// ---- Desenhos da comida (vista de cima, raio útil de uns 34)
+let sem=7;const rnd=()=>(sem=(sem*16807)%2147483647)/2147483647;
+const N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const em=(x,y,r,k,t)=>`<ellipse cx="${x+2.5}" cy="${y+4}" rx="${19*k}" ry="${19*k}" fill="#000" opacity=".32"/><g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${t}</g>`;
+const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gt"><stop offset=".55" stop-color="#f0563c"/><stop offset="1" stop-color="#d42a1c"/></radialGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#eef6b0"/><stop offset="1" stop-color="#b9d64e"/></radialGradient>
+<radialGradient id="gp"><stop offset="0" stop-color="#d9d98a"/><stop offset=".75" stop-color="#a9b04a"/><stop offset="1" stop-color="#7d8a2c"/></radialGradient>
+<linearGradient id="brilho" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+<radialGradient id="fundo"><stop offset=".6" stop-color="#000" stop-opacity=".02"/><stop offset=".97" stop-color="#000" stop-opacity=".26"/><stop offset="1" stop-color="#000" stop-opacity=".05"/></radialGradient>
+<linearGradient id="esteira" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232326"/><stop offset="1" stop-color="#3a3a3e"/></linearGradient>
+<linearGradient id="poco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e0e10"/><stop offset="1" stop-color="#1d1d20"/></linearGradient>
+<linearGradient id="aro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b8b90"/><stop offset="1" stop-color="#d6d6da"/></linearGradient>
+<clipPath id="redondo"><circle r="37"/></clipPath></defs></svg>`;
+const rodelaT=`<circle r="19" fill="#b51d14"/><circle r="17.6" fill="url(#gt)"/>${N(5,i=>`<g transform="rotate(${i*72})"><path d="M-5.500 -13.500Q0 -17 5.500 -13.500Q6.500 -8 0 -4.500Q-6.500 -8 -5.500 -13.500z" fill="#c9301b"/><path d="M-4 -12.800Q0 -15 4 -12.800" stroke="#f58a5e" stroke-width="1" fill="none"/>${[[-2.6,-10.5],[2.600,-10.800],[0,-7.800]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.100" ry="1.700" fill="#f7d98b"/>`).join('')}</g>`)}<circle r="3" fill="#f7a184"/><path d="M-14 -7A16 16 0 0 1 -4 -15.500" stroke="#fff" stroke-width="1.800" stroke-linecap="round" fill="none" opacity=".65"/>`;
+const rodelaL=`<circle r="19" fill="#4c8a1e"/><circle r="17.300" fill="#f3f6d8"/>${N(9,i=>`<path transform="rotate(${i*40})" d="M0 -2.500L4.600 -13.500Q0 -17.500 -4.600 -13.500z" fill="url(#gl)" stroke="#dfeaa0" stroke-width=".5"/><path transform="rotate(${i*40+6})" d="M0 -7V-13" stroke="#fff" stroke-width=".7" opacity=".7"/>`)}<path d="M-13 -8A15.500 15.500 0 0 1 -4 -15" stroke="#fff" stroke-width="1.800" stroke-linecap="round" fill="none" opacity=".7"/>`;
+const rodelaP=`<path d="${N(18,i=>{const a=i*Math.PI/9,b=a+Math.PI/18,c=a+Math.PI/9;return`${i?'':`M${(18*Math.cos(a)).toFixed(1)} ${(18*Math.sin(a)).toFixed(1)}`}Q${(20.5*Math.cos(b)).toFixed(1)} ${(20.5*Math.sin(b)).toFixed(1)} ${(18*Math.cos(c)).toFixed(1)} ${(18*Math.sin(c)).toFixed(1)}`})}z" fill="#4a5a17"/><circle r="16.300" fill="url(#gp)"/><circle r="10.500" fill="#d2d58c" opacity=".55"/>${N(12,i=>`<ellipse transform="rotate(${i*30})" cx="0" cy="${i%2?-8.5:-6}" rx="1.200" ry="2.400" fill="#f0eebb" stroke="#8c9438" stroke-width=".4"/>`)}<path d="M-12 -7A14 14 0 0 1 -3 -13.500" stroke="#fff" stroke-width="1.800" stroke-linecap="round" fill="none" opacity=".6"/>`;
+const rodelaC=[19,15.5,12,8.5,5].map((r,i)=>`<circle r="${r}" fill="${i%2?'#fbf8ea':'#eee9cf'}" stroke="#c6bf93" stroke-width=".8"/>`).join('')+`<circle r="2" fill="#dcd9a4"/><path d="M-14 -7.500A16 16 0 0 1 -4 -15.300M8 11A13.700 13.700 0 0 0 13 4" stroke="#fff" stroke-width="1.600" stroke-linecap="round" fill="none"/>`;
+const cubo=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-11 6L2 13L17 5L6 16L0 17z" fill="#000" opacity=".3"/><path d="M0 -12L12 -6L0 0L-12 -6z" fill="#fffefb"/><path d="M-12 -6L0 0V13L-12 7z" fill="#e9e4d6"/><path d="M12 -6L0 0V13L12 7z" fill="#cfc8b6"/><circle cx="-5" cy="4" r=".9" fill="#c9c2ae"/><circle cx="3" cy="-7" r=".9" fill="#e6e0d0"/><circle cx="6" cy="4" r=".8" fill="#b3ac98"/></g>`;
+const ARTE={
+ tomate:()=>em(-12,-11,10,.92,rodelaT)+em(14,-6,40,.86,rodelaT)+em(-1,14,20,.95,rodelaT),
+ cebola:()=>em(-11,-9,0,.98,rodelaC)+em(13,9,30,.95,rodelaC)+`<path d="M-24 16q8 10 19 9M10 -23q10 1 15 10" fill="none" stroke="#c6bf93" stroke-width="4.600" stroke-linecap="round"/><path d="M-24 16q8 10 19 9M10 -23q10 1 15 10" fill="none" stroke="#fbf8ea" stroke-width="3.200" stroke-linecap="round"/>`,
+ limao:()=>em(-12,-8,0,1,rodelaL)+em(14,10,25,.95,rodelaL),
+ queijo:()=>cubo(0,-17,1.05)+cubo(-17,-5,1.05)+cubo(17,-4,1.050)+cubo(0,4,1.100)+cubo(-12,17,.95)+cubo(14,17,.95),
+ picles:()=>em(-14,-12,0,.8,rodelaP)+em(12,-15,14,.76,rodelaP)+em(17,9,50,.8,rodelaP)+em(-7,13,28,.88,rodelaP),
+ pimenta:()=>`<circle cx="2" cy="3" r="27" fill="#000" opacity=".35"/><circle r="26" fill="#a98f4c"/>${N(330,()=>{const a=rnd()*6.283,d=Math.sqrt(rnd())*28,k=rnd();return`<circle cx="${(d*Math.cos(a)).toFixed(1)}" cy="${(d*Math.sin(a)).toFixed(1)}" r="${(.7+rnd()*1.300).toFixed(1)}" fill="${k<.32?'#221d18':k<.45?'#5a4a35':k<.75?'#e8cf5c':k<.9?'#f7efcf':'#c99b2e'}"/>`})}<ellipse cx="-8" cy="-9" rx="14" ry="11" fill="#fff" opacity=".1"/>`
+};
+const prato=(c,louca,com)=>`<svg viewBox="-50 -50 100 100" aria-hidden="true"><ellipse cx="3" cy="9" rx="48" ry="46" fill="#000" opacity=".45"/><circle cy="2.500" r="48" fill="#000" opacity=".55"/><circle r="48" fill="${louca}"/><circle r="48" fill="url(#brilho)"/><circle r="46" fill="none" stroke="${c}" stroke-width="3.200"/><circle r="37" fill="${louca}"/><circle r="37" fill="url(#fundo)"/><g class="com">${com}</g><path class="ok" d="M-14 1L-4 11L15 -10" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// ---- Quantidades
 const num=n=>(Math.floor(n)||'')+(n%1?(n>1?' ':'')+'½':'');
-const qtd=([q,s,p],x)=>q===null?`${s} <b>a gosto</b>`:`<b>${num(q*x)}</b> ${q*x>1?p:s}`;
-const h3=t=>`<h3 aria-label="${t}">${bloco(t)}</h3>`;
-document.getElementById('livro').innerHTML=RECEITAS.map((r,i)=>`<article id="${r.id}">
-<header><div class="w">${i?'':'<h1 class="livro">Meu livro de receitas</h1>'}
-<div class="topo"><div><h2 class="tit" aria-label="${r.nome}">${r.titulo.map(bloco).join('')}</h2><p class="intro">${r.intro}</p></div><div class="foto"><img src="${r.foto}" alt="${r.alt}"></div></div></div></header>
-<section class="az"><div class="w"><div class="cab">${h3('Ingredientes')}
-<div class="qt" role="group" aria-label="Quantidade da receita"><button data-d="-1" aria-label="Diminuir" disabled>−</button><output>1 receita</output><button data-d="1" aria-label="Aumentar">+</button></div></div>
-<ul>${r.ing.map((g,j)=>`<li><label><input type="checkbox" id="${r.id}-${j}"><span>${qtd(g,1)}</span></label></li>`).join('')}</ul></div></section>
-<section><div class="w">${h3('Preparo')}<ol>${r.passos.map((p,j)=>`<li>${bloco(String(j+1))}<span>${p}</span></li>`).join('')}</ol></div></section>
-<aside class="az dica"><div class="w">${h3('Dica')}<p>${r.dica}</p></div></aside></article>`).join('');
-RECEITAS.forEach(r=>{
- const a=document.getElementById(r.id),[menos,mais]=a.querySelectorAll('button');let x=1;
- a.querySelector('.qt').addEventListener('click',e=>{
-  const d=+e.target.dataset?.d;if(!d)return;
-  x=Math.min(6,Math.max(1,x+d));menos.disabled=x<2;mais.disabled=x>5;
-  a.querySelector('output').textContent=x+(x>1?' receitas':' receita');
-  a.querySelectorAll('label span').forEach((s,j)=>s.innerHTML=qtd(r.ing[j],x));
- });
+const qtd=(g,x)=>g.q===null?`${g.s} <b>a gosto</b>`:`<b>${num(g.q*x)}</b> ${g.q*x>1?g.p:g.s}`;
+const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const PAUSA='M9 6v12M15 6v12',TOCA='M8 5l11 7-11 7z';
+
+// ---- Geometria da esteira: um estádio visto em perspectiva
+const L=205,RC=148,MEIO=80,VOLTA=4*L+2*Math.PI*RC;
+const proj=(u,v)=>{const z=1-v/950;return[450+u/z,174+v*.72/z,1/z]};
+const plano=(s,r)=>{ // s = distância na linha central, r = raio (RC = centro)
+ s=((s%VOLTA)+VOLTA)%VOLTA;const arco=Math.PI*RC;
+ if(s<L)return[s,r];s-=L;
+ if(s<arco){const a=s/RC;return[L+r*Math.sin(a),r*Math.cos(a)]}s-=arco;
+ if(s<2*L)return[L-s,-r];s-=2*L;
+ if(s<arco){const a=s/RC;return[-L-r*Math.sin(a),-r*Math.cos(a)]}s-=arco;
+ return[s-L,r]};
+const pt=(s,r)=>proj(...plano(s,r));
+const contorno=r=>'M'+Array.from({length:120},(_,i)=>{const p=pt(i*VOLTA/120,r);return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join('L')+'z';
+
+document.getElementById('livro').innerHTML=DEFS+RECEITAS.map((r,i)=>`<article id="${r.id}">
+<header class="w hero"><div>${i?'':'<h1>Meu livro de receitas</h1>'}<h2>${r.nome}</h2>
+<p class="como">Pegue cada prato conforme separa o ingrediente. Arraste para girar a esteira.</p>
+<a class="ver" href="#preparo-${i}">Ver o preparo</a></div>
+<div><div class="palco"><svg viewBox="0 0 900 440" aria-hidden="true">
+<path d="${contorno(RC+MEIO+6)}" fill="#000" transform="translate(0 20)" opacity=".7"/><path d="${contorno(RC+MEIO+6)}" fill="#161618" transform="translate(0 11)"/>
+<path d="${contorno(RC+MEIO+6)}" fill="url(#aro)"/><path d="${contorno(RC+MEIO+3)}" fill="url(#esteira)"/><path class="ripas" fill="none" stroke="#0c0c0e" stroke-width="2" opacity=".75"/>
+<path d="${contorno(RC-MEIO+4)}" fill="url(#aro)"/><path d="${contorno(RC-MEIO+1)}" fill="url(#poco)"/></svg>
+<div class="visor" aria-live="polite"></div>
+${r.ing.map((g,j)=>`<button class="prato" data-j="${j}" aria-pressed="false" aria-label="${g.s}">${prato(g.c,g.louca,ARTE[g.arte]())}</button>`).join('')}
+<button class="prato" data-j="${r.ing.length}" aria-label="${r.curto}: ver o preparo">${prato('#fff','#dcd6cb',`<image href="${r.foto}" x="-37" y="-37" width="74" height="74" preserveAspectRatio="xMidYMid slice" clip-path="url(#redondo)"/><circle r="37" fill="url(#fundo)"/>`)}</button></div>
+<div class="ctl"><button class="bt" data-g="-1" aria-label="Girar para a esquerda">${ic('M15 6l-6 6 6 6')}</button><button class="bt" data-g="0" aria-label="Parar a esteira">${ic(PAUSA)}</button><button class="bt" data-g="1" aria-label="Girar para a direita">${ic('M9 6l6 6-6 6')}</button></div></div></header>
+<section class="rec"><div class="w"><div><div class="cab"><h3>Ingredientes</h3>
+<div class="qt" role="group" aria-label="Quantidade da receita"><button class="bt" data-d="-1" aria-label="Diminuir" disabled>${ic('M6 12h12')}</button><output>1 receita</output><button class="bt" data-d="1" aria-label="Aumentar">${ic('M6 12h12M12 6v12')}</button></div></div>
+<ul>${r.ing.map((g,j)=>`<li><label style="--c:${g.c}"><input type="checkbox" id="${r.id}-${j}"><span>${qtd(g,1)}</span></label></li>`).join('')}</ul></div>
+<div id="preparo-${i}"><h3>Modo de preparo</h3><ol>${r.passos.map(p=>`<li>${p}</li>`).join('')}</ol><p class="dica"><b>Dica.</b> ${r.dica}</p></div></div></section></article>`).join('');
+
+RECEITAS.forEach((r,i)=>{
+ const a=document.getElementById(r.id),$=q=>a.querySelector(q),$$=q=>[...a.querySelectorAll(q)];
+ const palco=$('.palco'),visor=$('.visor'),ripas=$('.ripas'),pratos=$$('.prato'),caixas=$$('input'),n=pratos.length,passo=VOLTA/n;
+ const calmo=matchMedia('(prefers-reduced-motion:reduce)');
+ let x=1,off=0,vel=0,alvo=null,parado=calmo.matches,sobre=false,arrasta=null,moveu=false,W=palco.clientWidth,ant=0,visto=true,sujo=true;
+
+ const mostra=j=>{
+  const feitos=caixas.filter(c=>c.checked).length,t=r.ing.length;
+  if(j==null)visor.innerHTML=feitos===t?'<b>Tudo separado</b>Bora preparar':`<b>${feitos} de ${t}</b>separados`;
+  else if(j===t)visor.innerHTML=`<b>${r.curto}</b>Toque para ver o preparo`;
+  else{const g=r.ing[j],s=g.q===null?g.s:(g.q*x>1?g.p:g.s);visor.innerHTML=`<b>${s[0].toUpperCase()+s.slice(1)}</b>${g.q===null?'a gosto':num(g.q*x)}${caixas[j].checked?', já peguei':''}`}
+ };
+ const marca=(j,v)=>{caixas[j].checked=v;pratos[j].setAttribute('aria-pressed',v)};
+ const desenha=()=>{
+  const e=W/900;
+  pratos.forEach((b,j)=>{const[X,Y,k]=pt(off+j*passo,RC),d=b.offsetWidth/2||W*.092;
+   b.style.transform=`translate(${(X*e-d).toFixed(2)}px,${(Y*e-d).toFixed(2)}px) scale(${(k*.98).toFixed(3)},${(k*.86).toFixed(3)})`;b.style.zIndex=Math.round(Y)});
+  let s='';const m=36;for(let q=0;q<m;q++){const o=off+q*VOLTA/m,p=pt(o,RC-MEIO),c=pt(o+16,RC),f=pt(o,RC+MEIO);s+=`M${p[0].toFixed(1)} ${p[1].toFixed(1)}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${f[0].toFixed(1)} ${f[1].toFixed(1)}`}
+  ripas.setAttribute('d',s)};
+ const quadro=t=>{
+  const dt=Math.min(.05,(t-ant)/1000);ant=t;
+  if(visto){
+   const o=off;
+   if(alvo!=null){const d=alvo-off;off+=d*(calmo.matches?1:Math.min(1,dt*6));if(Math.abs(d)<.5){off=alvo;alvo=null}}
+   else if(!arrasta){const v=parado||sobre?0:46;vel+=(v-vel)*Math.min(1,dt*2.4);if(Math.abs(vel)>.4)off+=vel*dt}
+   if(o!==off||sujo){desenha();sujo=false}
+  }
+  requestAnimationFrame(quadro)};
+ const frente=j=>{const p=off+j*passo;alvo=off-(p-Math.round(p/VOLTA)*VOLTA)};
+ const gira=d=>{const b=alvo??off;alvo=(Math.round(b/passo)+d)*passo;vel=0};
+
+ palco.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;sobre=true;const b=e.target.closest('.prato');mostra(b?+b.dataset.j:null)});
+ palco.addEventListener('pointerleave',()=>{sobre=false;mostra()});
+ palco.addEventListener('focusin',e=>{const b=e.target.closest('.prato');if(b&&b.matches(':focus-visible')){sobre=true;frente(+b.dataset.j);mostra(+b.dataset.j)}});
+ palco.addEventListener('focusout',()=>{sobre=false});
+ palco.addEventListener('pointerdown',e=>{if(e.button)return;const y=(e.clientY-palco.getBoundingClientRect().top)/W*900;arrasta={x:e.clientX,x0:e.clientX,t:e.timeStamp,s:y>174?1:-1};moveu=false;vel=0;alvo=null});
+ addEventListener('pointermove',e=>{if(!arrasta)return;
+  if(!moveu&&Math.abs(e.clientX-arrasta.x0)<7)return;moveu=true;
+  const d=(e.clientX-arrasta.x)/W*900*arrasta.s,dt=Math.max(1,e.timeStamp-arrasta.t)/1000;off+=d;sujo=true;vel=vel*.6+Math.max(-1600,Math.min(1600,d/dt))*.4;arrasta.x=e.clientX;arrasta.t=e.timeStamp});
+ for(const k of['pointerup','pointercancel'])addEventListener(k,()=>{arrasta=null});
+ palco.addEventListener('dragstart',e=>e.preventDefault());
+ palco.addEventListener('click',e=>{const b=e.target.closest('.prato');if(!b||moveu)return;const j=+b.dataset.j;
+  if(j===r.ing.length){document.getElementById('preparo-'+i).scrollIntoView({behavior:calmo.matches?'auto':'smooth'});return}
+  marca(j,!caixas[j].checked);mostra(j)});
+ caixas.forEach((c,j)=>c.addEventListener('change',()=>{marca(j,c.checked);mostra()}));
+ $('.ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=+b.dataset.g;
+  if(g)return gira(g);parado=!parado;vel=0;alvo=null;bot()});
+ const bot=()=>{const b=$('[data-g="0"]');b.innerHTML=ic(parado?TOCA:PAUSA);b.setAttribute('aria-label',parado?'Ligar a esteira':'Parar a esteira')};
+ const[menos,mais]=$$('[data-d]');
+ $('.qt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  x=Math.min(6,Math.max(1,x+ +b.dataset.d));menos.disabled=x<2;mais.disabled=x>5;
+  $('output').textContent=x+(x>1?' receitas':' receita');$$('label span').forEach((s,j)=>s.innerHTML=qtd(r.ing[j],x))});
+ const ro=new ResizeObserver(()=>{W=palco.clientWidth;sujo=true});ro.observe(palco);
+ const io=new IntersectionObserver(v=>{visto=v[v.length-1].isIntersecting});io.observe(palco);
+ bot();mostra();desenha();requestAnimationFrame(t=>{ant=t;quadro(t)});
 });
 }
 </script>
