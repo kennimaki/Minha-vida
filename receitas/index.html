@@ -4,199 +4,157 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meu livro de receitas</title>
-<meta name="claude:search" content="Livro de receitas pessoal em forma de esteira de sushi: os pratos com os ingredientes giram na tela e a pessoa pega cada um conforme separa. Traz uma salada de tomate, picles e queijo branco, com quantidades ajustáveis e modo de preparo. Visual escuro com esteira em perspectiva; um caderno de receitas, cookbook ou kaiten.">
+<meta name="claude:search" content="Livro de receitas pessoal que abre na tela: a capa vira, os cards com foto saem e cada card gira para mostrar a receita no verso. Traz uma salada de tomate, picles e queijo branco, com ingredientes para marcar, quantidades ajustáveis e modo de preparo. Visual escuro com uma pasta azul-petróleo em 3D; um caderno de receitas, cookbook ou fichário.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
-body{color-scheme:dark;margin:0;background:#0a0a0b;color:#f6f6f5;font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;--mute:#a9a9ad;--line:#2b2b2f}
-h1,h2,h3,p{margin:0;font-weight:600}
-p{font-weight:400}
-.w{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
-.hero{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:24px;align-items:center;min-height:min(92vh,720px);padding-block:32px}
-h1{font-size:16px;font-weight:500;color:var(--mute);margin-bottom:16px}
-h2{font-size:clamp(32px,3.9vw,50px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-.como{color:var(--mute);margin:18px 0 26px;max-width:40ch}
-.ver{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;background:#fff;color:#0a0a0b;font-weight:600;text-decoration:none}
-.palco{position:relative;aspect-ratio:900/440;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
-.palco:active{cursor:grabbing}
-.palco>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.prato{position:absolute;left:0;top:0;width:17.2%;aspect-ratio:1;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;will-change:transform}
-.prato svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
-.prato .com{transition:opacity .25s,transform .25s;transform-origin:0 0}
-.prato .ok{opacity:0;transition:opacity .25s}
-.prato[aria-pressed=true] .com{opacity:0;transform:translateY(-14px)}
-.prato[aria-pressed=true] .ok{opacity:1}
-.visor{position:absolute;left:50%;top:39.5%;width:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;line-height:1.2;font-size:clamp(13px,1.6vw,18px);color:var(--mute)}
-.visor b{display:block;color:#fff;font-weight:600;font-size:clamp(15px,2vw,24px)}
-.ctl{display:flex;justify-content:center;gap:10px;margin-top:18px}
-.bt{width:44px;height:44px;padding:0;border:1px solid #3a3a3f;border-radius:50%;background:#1a1a1d;color:#fff;display:grid;place-items:center;cursor:pointer}
-.bt:hover{background:#2a2a2e}.bt:disabled{opacity:.4;cursor:default}
-.bt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.rec{border-top:1px solid var(--line)}
-.rec .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px clamp(36px,6vw,88px);padding-block:clamp(36px,5vw,64px)}
-h3{font-size:28px;line-height:1.1;letter-spacing:-.01em}
-.cab{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
-.qt{display:flex;align-items:center;gap:6px}.qt output{min-width:82px;text-align:center;font-weight:500}
+html,body{height:100%}
+body{color-scheme:dark;margin:0;background:radial-gradient(ellipse 60% 55% at 50% 45%,#10201f,#070808 75%) #070808;color:#eef4f4;font:17px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p{margin:0;font-weight:600}p{font-weight:400}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #7fe0dc;outline-offset:4px}
+main{height:100%;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,6vh,56px);--p:min(380px,43vw,48vh);--cz:1.4}
+@media(min-width:700px){main{--cz:1.08}}
+.cena{perspective:1800px;width:var(--p);height:calc(var(--p)*1.34)}
+.livro{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:scale(var(--cz));transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.livro>*{position:absolute}
+.fundo{inset:0 -1% 0 0;border-radius:2px 10px 10px 2px;background:linear-gradient(180deg,#4a9c9b,#0f3c4b 30%,#0d3140 75%,#4a9c9b);box-shadow:0 30px 60px #000a}
+.folha{inset:0;border-radius:2px;background:linear-gradient(100deg,#c3d0d6,#e9eff2 14%,#dfe7ec);box-shadow:0 1px 5px #0005}
+.f1{transform:translateZ(1px) translate(3.5%,2%) rotate(.6deg)}
+.f2{transform:translateZ(2px) translate(1%,-2.4%) rotate(-1.1deg)}
+.f3{transform:translateZ(3px) translate(1.5%,.8%) rotate(.3deg);background:repeating-linear-gradient(transparent 0 25px,#b9c9d1 25px 26px) 0 40px/100% 100%,linear-gradient(100deg,#c3d0d6,#eef3f5 14%,#e4ebef)}
+.lombo{left:-6%;top:0;bottom:0;width:8%;transform:translateZ(4px);background:repeating-linear-gradient(90deg,#d5efee 0 2px,#5fa9a8 2px 5px,#a9d8d6 5px 7px);border-radius:3px 0 0 3px}
+.capa{inset:0;transform-style:preserve-3d;transform-origin:0 50%;transform:translateZ(8px);transition:transform 1s cubic-bezier(.55,0,.2,1);display:block;width:100%;height:100%;text-align:left}
+.capa>span{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 10px 10px 2px;overflow:hidden}
+.frente{background:radial-gradient(circle at var(--mx,60%) var(--my,45%),#7fb6bf66,transparent 45%),linear-gradient(90deg,#8fd0ce66,transparent 9% 90%,#8fd0ce55),linear-gradient(180deg,#5cacaa,#17505d 22%,#0b2a3c 52%,#11485a 80%,#5cacaa);box-shadow:inset 0 0 0 1px #b8e6e44d}
+.dentro{transform:rotateY(180deg);background:radial-gradient(ellipse at 60% 45%,#0b2b3a,#175561 65%,#3f908f);box-shadow:inset 0 0 0 1px #b8e6e433}
+.capa b,.capa i{position:absolute;left:12%;font-style:normal;font-weight:600}
+.capa b{top:24%;font-size:max(13px,calc(var(--p)*.056));line-height:1.3}
+.capa b small{display:block;font-size:max(12px,calc(var(--p)*.044));font-weight:400;color:#cfe6e8}
+.capa i{bottom:5%;right:8%;left:auto;font:400 calc(var(--p)*.21)/1 'Caveat Brush',cursive;transform:rotate(-4deg)}
+.clipe{left:9%;top:-3.5%;width:8%;transform:translateZ(9px);transition:opacity .3s}
+.grampo{right:-6%;top:33%;width:25%;transform:translateZ(12px);transition:transform .8s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.card{width:74%;left:13%;top:12%;background:#fbfcfc;color:#17272b;border-radius:3px;padding:calc(var(--p)*.035) calc(var(--p)*.035) 0;text-align:left;box-shadow:0 8px 22px #0007;transform:translateZ(5px) translateY(-10%) rotate(1deg) scale(.74);transition:transform .8s cubic-bezier(.3,0,.2,1);display:block}
+.card img{display:block;width:100%;aspect-ratio:1/1.12;object-fit:cover;filter:none}
+.card span{display:block;padding:9px 2px 12px;font-weight:600;font-size:max(13px,calc(var(--p)*.05));line-height:1.2}
+.card small{display:block;font-weight:400;font-size:13px;color:#4c6268;margin-top:3px}
+.aberto .livro{transform:translateX(50%)}
+.aberto .capa{transform:translateZ(8px) rotateY(-180deg);transition-delay:.25s}
+.aberto .clipe{opacity:0}
+.aberto .capa{pointer-events:none}
+@media(max-width:700px){main{--gx:-20%;--gy:520%}}
+.aberto .grampo{transform:translateZ(12px) translate(var(--gx,75%),var(--gy,250%)) rotate(24deg)}
+.aberto .card{transform:translateZ(30px) translate(calc(-67.600% + var(--dx)),6%) rotate(var(--r)) scale(var(--s));transition-delay:.7s}
+.aberto.pronto .card{transition:transform .3s}
+.aberto.pronto .card:hover{transform:translateZ(34px) translate(calc(-67.600% + var(--dx)),2%) rotate(0deg) scale(var(--s))}
+.fechado .card{pointer-events:none}
+.fechado .cena:hover .capa{transform:translateZ(8px) rotateY(-9deg)}
+.abrir{min-height:44px;padding:0 20px;font-weight:500;color:#cfe0e1;position:relative;z-index:2}
+.abrir::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#5fd6d0;margin-right:10px;vertical-align:2px}
+.abrir:hover{color:#fff}
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:16px;border:0;background:none;color:#17272b;color-scheme:light;overflow:hidden;perspective:1800px;display:none;place-items:center}
+dialog[open]{display:grid}
+dialog::backdrop{background:#040606c4;animation:surge .5s}
+@keyframes surge{from{opacity:0}}
+.verso{width:min(860px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#fbfcfc;border-radius:5px;padding:clamp(18px,3.4vw,38px);box-shadow:0 30px 80px #000c;backface-visibility:hidden}
+.voa{position:fixed;margin:0;z-index:3;pointer-events:none;transition:none;transform:none}
+.topo{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;border-bottom:2px solid #17272b;padding-bottom:16px}
+h2{font-size:clamp(25px,3.6vw,36px);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+.volta{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:#134653;color:#fff;font-weight:600;font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px clamp(26px,4vw,48px);margin-top:22px}
+h3{font-size:20px}
+.cab{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.qt{display:flex;align-items:center;gap:2px}.qt output{min-width:76px;text-align:center;font-size:15px}
+.qt button{width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;color:#134653;background:#dcebec}.qt button:disabled{opacity:.45;cursor:default}
 ul,ol{list-style:none;margin:0;padding:0}
-label{display:flex;gap:14px;align-items:center;min-height:54px;border-bottom:1px solid var(--line);cursor:pointer}
-input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:3px solid var(--c);border-radius:50%;cursor:pointer}
-input:checked{background:var(--c);box-shadow:inset 0 0 0 3px #0a0a0b}
-label b{font-weight:600}label:has(:checked) span{color:var(--mute);text-decoration:line-through}
-ol{counter-reset:p;margin-top:20px}
-ol li{counter-increment:p;display:flex;gap:18px;padding-bottom:20px;font-size:18px}
-ol li::before{content:counter(p);flex:none;width:34px;height:34px;margin-top:-3px;border-radius:50%;border:2px solid #6b6b70;display:grid;place-items:center;font-weight:600;font-size:16px}
-.dica{color:var(--mute);border-top:1px solid var(--line);padding-top:20px;margin-top:4px}
-.dica b{color:#fff;font-weight:600}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:30px}.como{margin:14px 0 20px}.palco{margin-inline:-8px}}
-@media(max-width:640px){.rec .w{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+label{display:flex;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid #cfdadd;cursor:pointer}
+input{width:20px;height:20px;margin:0;flex:none;accent-color:#134653}
+label b{font-weight:600}label:has(:checked) span{text-decoration:line-through;color:#5b6f74}
+ol{counter-reset:p;margin-top:14px}
+ol li{counter-increment:p;display:flex;gap:12px;padding-bottom:12px}
+ol li::before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:#134653;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+.dica{grid-column:1/-1;background:#dcebec;padding:14px 16px;border-radius:4px;font-size:16px}
+.verso :focus-visible{outline-color:#134653;outline-offset:2px}
+@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,::backdrop{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<main id="livro"></main>
+<main id="app" class="fechado"></main>
+<dialog id="ficha" aria-labelledby="nome"></dialog>
 <script>
 {
-// Para incluir uma receita nova, acrescente um item em RECEITAS.
-// Ingrediente: q = quantidade (null = a gosto), s/p = singular/plural, arte = desenho em ARTE,
-// c = cor do aro, louca = cor do prato.
+// Para incluir uma receita nova, acrescente um item em RECEITAS: ela vira mais um card no livro.
+// Ingrediente: [quantidade, singular, plural]; quantidade null = a gosto.
 const RECEITAS=[{
- id:'salada-tomate-picles',
- nome:'Salada de tomate, picles e queijo branco',curto:'Salada pronta',
- foto:'salada.jpg',
- ing:[
-  {q:1,s:'tomate',p:'tomates',arte:'tomate',c:'#ff3b4e',louca:'#f4f2ec'},
-  {q:.5,s:'cebola',p:'cebolas',arte:'cebola',c:'#a855f7',louca:'#23252b'},
-  {q:.5,s:'limão espremido',p:'limões espremidos',arte:'limao',c:'#22c58b',louca:'#e9eef0'},
-  {q:null,s:'Queijo branco',arte:'queijo',c:'#3b82f6',louca:'#8f1d1d'},
-  {q:2,s:'picles de pepino',p:'picles de pepino',arte:'picles',c:'#84cc16',louca:'#f1ebdc'},
-  {q:null,s:'Lemon pepper',arte:'pimenta',c:'#fbbf24',louca:'#2b2d33'}],
+ nome:'Salada de tomate, picles e queijo branco',foto:'salada.jpg',alt:'Salada com cubos de tomate, queijo branco, picles e cebola',
+ ing:[[.5,'cebola','cebolas'],[1,'tomate','tomates'],[.5,'limão espremido','limões espremidos'],[2,'picles de pepino','picles de pepino'],[null,'Queijo branco'],[null,'Lemon pepper']],
  passos:['Pique a cebola em pedaços pequenos.','Corte o tomate e o queijo branco em cubos.','Corte os picles em pedacinhos.','Junte tudo em uma tigela e esprema o limão por cima.','Tempere com lemon pepper a gosto.','Misture com cuidado, para não desmanchar o queijo, e sirva.'],
  dica:'Prove antes de pôr sal: o picles, o queijo e muitos lemon peppers prontos já são salgados. Se a cebola estiver muito forte, deixe-a alguns minutos no limão antes de juntar o resto.'
 }];
-
-// ---- Desenhos da comida (vista de cima, raio útil de uns 34)
-let sem=7;const rnd=()=>(sem=(sem*16807)%2147483647)/2147483647;
-const N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-const em=(x,y,r,k,t)=>`<ellipse cx="${x+2.5}" cy="${y+4}" rx="${19*k}" ry="${19*k}" fill="#000" opacity=".32"/><g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${t}</g>`;
-const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<radialGradient id="gt"><stop offset=".55" stop-color="#f0563c"/><stop offset="1" stop-color="#d42a1c"/></radialGradient>
-<radialGradient id="gl"><stop offset="0" stop-color="#eef6b0"/><stop offset="1" stop-color="#b9d64e"/></radialGradient>
-<radialGradient id="gp"><stop offset="0" stop-color="#d9d98a"/><stop offset=".75" stop-color="#a9b04a"/><stop offset="1" stop-color="#7d8a2c"/></radialGradient>
-<linearGradient id="brilho" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
-<radialGradient id="fundo"><stop offset=".6" stop-color="#000" stop-opacity=".02"/><stop offset=".97" stop-color="#000" stop-opacity=".26"/><stop offset="1" stop-color="#000" stop-opacity=".05"/></radialGradient>
-<linearGradient id="esteira" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232326"/><stop offset="1" stop-color="#3a3a3e"/></linearGradient>
-<linearGradient id="poco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e0e10"/><stop offset="1" stop-color="#1d1d20"/></linearGradient>
-<linearGradient id="aro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b8b90"/><stop offset="1" stop-color="#d6d6da"/></linearGradient>
-<clipPath id="redondo"><circle r="37"/></clipPath></defs></svg>`;
-const rodelaT=`<circle r="19" fill="#b51d14"/><circle r="17.6" fill="url(#gt)"/>${N(5,i=>`<g transform="rotate(${i*72})"><path d="M-5.500 -13.500Q0 -17 5.500 -13.500Q6.500 -8 0 -4.500Q-6.500 -8 -5.500 -13.500z" fill="#c9301b"/><path d="M-4 -12.800Q0 -15 4 -12.800" stroke="#f58a5e" stroke-width="1" fill="none"/>${[[-2.6,-10.5],[2.600,-10.800],[0,-7.800]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.100" ry="1.700" fill="#f7d98b"/>`).join('')}</g>`)}<circle r="3" fill="#f7a184"/><path d="M-14 -7A16 16 0 0 1 -4 -15.500" stroke="#fff" stroke-width="1.800" stroke-linecap="round" fill="none" opacity=".65"/>`;
-const rodelaL=`<circle r="19" fill="#4c8a1e"/><circle r="17.300" fill="#f3f6d8"/>${N(9,i=>`<path transform="rotate(${i*40})" d="M0 -2.500L4.600 -13.500Q0 -17.500 -4.600 -13.500z" fill="url(#gl)" stroke="#dfeaa0" stroke-width=".5"/><path transform="rotate(${i*40+6})" d="M0 -7V-13" stroke="#fff" stroke-width=".7" opacity=".7"/>`)}<path d="M-13 -8A15.500 15.500 0 0 1 -4 -15" stroke="#fff" stroke-width="1.800" stroke-linecap="round" fill="none" opacity=".7"/>`;
-const rodelaP=`<path d="${N(18,i=>{const a=i*Math.PI/9,b=a+Math.PI/18,c=a+Math.PI/9;return`${i?'':`M${(18*Math.cos(a)).toFixed(1)} ${(18*Math.sin(a)).toFixed(1)}`}Q${(20.5*Math.cos(b)).toFixed(1)} ${(20.5*Math.sin(b)).toFixed(1)} ${(18*Math.cos(c)).toFixed(1)} ${(18*Math.sin(c)).toFixed(1)}`})}z" fill="#4a5a17"/><circle r="16.300" fill="url(#gp)"/><circle r="10.500" fill="#d2d58c" opacity=".55"/>${N(12,i=>`<ellipse transform="rotate(${i*30})" cx="0" cy="${i%2?-8.5:-6}" rx="1.200" ry="2.400" fill="#f0eebb" stroke="#8c9438" stroke-width=".4"/>`)}<path d="M-12 -7A14 14 0 0 1 -3 -13.500" stroke="#fff" stroke-width="1.800" stroke-linecap="round" fill="none" opacity=".6"/>`;
-const rodelaC=[19,15.5,12,8.5,5].map((r,i)=>`<circle r="${r}" fill="${i%2?'#fbf8ea':'#eee9cf'}" stroke="#c6bf93" stroke-width=".8"/>`).join('')+`<circle r="2" fill="#dcd9a4"/><path d="M-14 -7.500A16 16 0 0 1 -4 -15.300M8 11A13.700 13.700 0 0 0 13 4" stroke="#fff" stroke-width="1.600" stroke-linecap="round" fill="none"/>`;
-const cubo=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-11 6L2 13L17 5L6 16L0 17z" fill="#000" opacity=".3"/><path d="M0 -12L12 -6L0 0L-12 -6z" fill="#fffefb"/><path d="M-12 -6L0 0V13L-12 7z" fill="#e9e4d6"/><path d="M12 -6L0 0V13L12 7z" fill="#cfc8b6"/><circle cx="-5" cy="4" r=".9" fill="#c9c2ae"/><circle cx="3" cy="-7" r=".9" fill="#e6e0d0"/><circle cx="6" cy="4" r=".8" fill="#b3ac98"/></g>`;
-const ARTE={
- tomate:()=>em(-12,-11,10,.92,rodelaT)+em(14,-6,40,.86,rodelaT)+em(-1,14,20,.95,rodelaT),
- cebola:()=>em(-11,-9,0,.98,rodelaC)+em(13,9,30,.95,rodelaC)+`<path d="M-24 16q8 10 19 9M10 -23q10 1 15 10" fill="none" stroke="#c6bf93" stroke-width="4.600" stroke-linecap="round"/><path d="M-24 16q8 10 19 9M10 -23q10 1 15 10" fill="none" stroke="#fbf8ea" stroke-width="3.200" stroke-linecap="round"/>`,
- limao:()=>em(-12,-8,0,1,rodelaL)+em(14,10,25,.95,rodelaL),
- queijo:()=>cubo(0,-17,1.05)+cubo(-17,-5,1.05)+cubo(17,-4,1.050)+cubo(0,4,1.100)+cubo(-12,17,.95)+cubo(14,17,.95),
- picles:()=>em(-14,-12,0,.8,rodelaP)+em(12,-15,14,.76,rodelaP)+em(17,9,50,.8,rodelaP)+em(-7,13,28,.88,rodelaP),
- pimenta:()=>`<circle cx="2" cy="3" r="27" fill="#000" opacity=".35"/><circle r="26" fill="#a98f4c"/>${N(330,()=>{const a=rnd()*6.283,d=Math.sqrt(rnd())*28,k=rnd();return`<circle cx="${(d*Math.cos(a)).toFixed(1)}" cy="${(d*Math.sin(a)).toFixed(1)}" r="${(.7+rnd()*1.300).toFixed(1)}" fill="${k<.32?'#221d18':k<.45?'#5a4a35':k<.75?'#e8cf5c':k<.9?'#f7efcf':'#c99b2e'}"/>`})}<ellipse cx="-8" cy="-9" rx="14" ry="11" fill="#fff" opacity=".1"/>`
-};
-const prato=(c,louca,com)=>`<svg viewBox="-50 -50 100 100" aria-hidden="true"><ellipse cx="3" cy="9" rx="48" ry="46" fill="#000" opacity=".45"/><circle cy="2.500" r="48" fill="#000" opacity=".55"/><circle r="48" fill="${louca}"/><circle r="48" fill="url(#brilho)"/><circle r="46" fill="none" stroke="${c}" stroke-width="3.200"/><circle r="37" fill="${louca}"/><circle r="37" fill="url(#fundo)"/><g class="com">${com}</g><path class="ok" d="M-14 1L-4 11L15 -10" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-
-// ---- Quantidades
 const num=n=>(Math.floor(n)||'')+(n%1?(n>1?' ':'')+'½':'');
-const qtd=(g,x)=>g.q===null?`${g.s} <b>a gosto</b>`:`<b>${num(g.q*x)}</b> ${g.q*x>1?g.p:g.s}`;
-const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const PAUSA='M9 6v12M15 6v12',TOCA='M8 5l11 7-11 7z';
+const qtd=([q,s,p],x)=>q===null?`${s} <b>a gosto</b>`:`<b>${num(q*x)}</b> ${q*x>1?p:s}`;
+const app=document.getElementById('app'),ficha=document.getElementById('ficha'),n=RECEITAS.length;
+const calmo=matchMedia('(prefers-reduced-motion:reduce)');
+const GIROS=[-3,2,-1.5,3];
+app.innerHTML=`<div class="cena"><div class="livro"><div class="fundo"></div><div class="folha f1"></div><div class="folha f2"></div><div class="folha f3"></div><div class="lombo"></div>
+${RECEITAS.map((r,i)=>`<button class="card" data-i="${i}" inert aria-label="${r.nome}: virar o card" style="--dx:${n>1?(i-(n-1)/2)*Math.min(106,190/(n-1)):0}%;--r:${GIROS[i%4]}deg;--s:${n>1?.82:1.12}"><img src="${r.foto}" alt="${r.alt}"><span>${r.nome}<small>Toque para virar</small></span></button>`).join('')}
+<button class="capa" aria-expanded="false" aria-label="Abrir o livro"><span class="frente"><b>Meu livro<small>${n} ${n>1?'receitas':'receita'}</small></b><i>Receitas</i></span><span class="dentro"></span></button>
+<svg class="clipe" viewBox="0 0 24 70" aria-hidden="true"><path d="M18 20v32a6.500 6.500 0 0 1-13 0V13a8 8 0 0 1 16 0v43" fill="none" stroke="#0006" stroke-width="2.600" transform="translate(1.500 2)"/><path d="M17 20v32a6 6 0 0 1-12 0V12a8 8 0 0 1 16 0v43" fill="none" stroke="#dfe9ec" stroke-width="2.200" stroke-linecap="round"/></svg>
+<svg class="grampo" viewBox="0 0 90 48" aria-hidden="true"><path d="M58 13C40 12 26 13 12 18a6.500 6.500 0 0 0 0 12c14 5 28 6 46 5" fill="none" stroke="#0007" stroke-width="3.400" transform="translate(1 3)"/><path d="M58 13C40 12 26 13 12 18a6.500 6.500 0 0 0 0 12c14 5 28 6 46 5" fill="none" stroke="#c9d2d5" stroke-width="2.800"/><path d="M56 3h24q5 0 5 5v32q0 5-5 5H56z" fill="#15181a"/><path d="M56 3h9v42h-9z" fill="#2f3538"/><path d="M80 3q5 0 5 5v32q0 5-5 5z" fill="#4a5255"/></svg>
+</div></div><button class="abrir">Abrir livro</button>`;
+const capa=app.querySelector('.capa'),abrir=app.querySelector('.abrir'),cards=[...app.querySelectorAll('.card')];
+let aberto=false,rel;
+const alterna=()=>{
+ aberto=!aberto;clearTimeout(rel);app.className=aberto?'aberto':'fechado';
+ abrir.textContent=aberto?'Fechar livro':'Abrir livro';
+ capa.setAttribute('aria-expanded',aberto);capa.setAttribute('aria-label',aberto?'Fechar o livro':'Abrir o livro');
+ cards.forEach(c=>c.inert=!aberto);
+ if(aberto)rel=setTimeout(()=>app.classList.add('pronto'),calmo.matches?0:1550)};
+capa.addEventListener('click',alterna);abrir.addEventListener('click',alterna);
+// A capa aberta não recebe cliques (cobriria os cards), então o toque nela é visto aqui.
+app.addEventListener('click',e=>{const b=capa.getBoundingClientRect();if(aberto&&!e.target.closest('button')&&e.clientX>b.left&&e.clientX<b.right&&e.clientY>b.top&&e.clientY<b.bottom)alterna()});
+capa.addEventListener('pointermove',e=>{const b=capa.getBoundingClientRect();capa.style.setProperty('--mx',(e.clientX-b.left)/b.width*100+'%');capa.style.setProperty('--my',(e.clientY-b.top)/b.height*100+'%')});
 
-// ---- Geometria da esteira: um estádio visto em perspectiva
-const L=205,RC=148,MEIO=80,VOLTA=4*L+2*Math.PI*RC;
-const proj=(u,v)=>{const z=1-v/950;return[450+u/z,174+v*.72/z,1/z]};
-const plano=(s,r)=>{ // s = distância na linha central, r = raio (RC = centro)
- s=((s%VOLTA)+VOLTA)%VOLTA;const arco=Math.PI*RC;
- if(s<L)return[s,r];s-=L;
- if(s<arco){const a=s/RC;return[L+r*Math.sin(a),r*Math.cos(a)]}s-=arco;
- if(s<2*L)return[L-s,-r];s-=2*L;
- if(s<arco){const a=s/RC;return[-L-r*Math.sin(a),-r*Math.cos(a)]}s-=arco;
- return[s-L,r]};
-const pt=(s,r)=>proj(...plano(s,r));
-const contorno=r=>'M'+Array.from({length:120},(_,i)=>{const p=pt(i*VOLTA/120,r);return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join('L')+'z';
-
-document.getElementById('livro').innerHTML=DEFS+RECEITAS.map((r,i)=>`<article id="${r.id}">
-<header class="w hero"><div>${i?'':'<h1>Meu livro de receitas</h1>'}<h2>${r.nome}</h2>
-<p class="como">Pegue cada prato conforme separa o ingrediente. Arraste para girar a esteira.</p>
-<a class="ver" href="#preparo-${i}">Ver o preparo</a></div>
-<div><div class="palco"><svg viewBox="0 0 900 440" aria-hidden="true">
-<path d="${contorno(RC+MEIO+6)}" fill="#000" transform="translate(0 20)" opacity=".7"/><path d="${contorno(RC+MEIO+6)}" fill="#161618" transform="translate(0 11)"/>
-<path d="${contorno(RC+MEIO+6)}" fill="url(#aro)"/><path d="${contorno(RC+MEIO+3)}" fill="url(#esteira)"/><path class="ripas" fill="none" stroke="#0c0c0e" stroke-width="2" opacity=".75"/>
-<path d="${contorno(RC-MEIO+4)}" fill="url(#aro)"/><path d="${contorno(RC-MEIO+1)}" fill="url(#poco)"/></svg>
-<div class="visor" aria-live="polite"></div>
-${r.ing.map((g,j)=>`<button class="prato" data-j="${j}" aria-pressed="false" aria-label="${g.s}">${prato(g.c,g.louca,ARTE[g.arte]())}</button>`).join('')}
-<button class="prato" data-j="${r.ing.length}" aria-label="${r.curto}: ver o preparo">${prato('#fff','#dcd6cb',`<image href="${r.foto}" x="-37" y="-37" width="74" height="74" preserveAspectRatio="xMidYMid slice" clip-path="url(#redondo)"/><circle r="37" fill="url(#fundo)"/>`)}</button></div>
-<div class="ctl"><button class="bt" data-g="-1" aria-label="Girar para a esquerda">${ic('M15 6l-6 6 6 6')}</button><button class="bt" data-g="0" aria-label="Parar a esteira">${ic(PAUSA)}</button><button class="bt" data-g="1" aria-label="Girar para a direita">${ic('M9 6l6 6-6 6')}</button></div></div></header>
-<section class="rec"><div class="w"><div><div class="cab"><h3>Ingredientes</h3>
-<div class="qt" role="group" aria-label="Quantidade da receita"><button class="bt" data-d="-1" aria-label="Diminuir" disabled>${ic('M6 12h12')}</button><output>1 receita</output><button class="bt" data-d="1" aria-label="Aumentar">${ic('M6 12h12M12 6v12')}</button></div></div>
-<ul>${r.ing.map((g,j)=>`<li><label style="--c:${g.c}"><input type="checkbox" id="${r.id}-${j}"><span>${qtd(g,1)}</span></label></li>`).join('')}</ul></div>
-<div id="preparo-${i}"><h3>Modo de preparo</h3><ol>${r.passos.map(p=>`<li>${p}</li>`).join('')}</ol><p class="dica"><b>Dica.</b> ${r.dica}</p></div></div></section></article>`).join('');
-
-RECEITAS.forEach((r,i)=>{
- const a=document.getElementById(r.id),$=q=>a.querySelector(q),$$=q=>[...a.querySelectorAll(q)];
- const palco=$('.palco'),visor=$('.visor'),ripas=$('.ripas'),pratos=$$('.prato'),caixas=$$('input'),n=pratos.length,passo=VOLTA/n;
- const calmo=matchMedia('(prefers-reduced-motion:reduce)');
- let x=1,off=0,vel=0,alvo=null,parado=calmo.matches,sobre=false,arrasta=null,moveu=false,W=palco.clientWidth,ant=0,visto=true,sujo=true;
-
- const mostra=j=>{
-  const feitos=caixas.filter(c=>c.checked).length,t=r.ing.length;
-  if(j==null)visor.innerHTML=feitos===t?'<b>Tudo separado</b>Bora preparar':`<b>${feitos} de ${t}</b>separados`;
-  else if(j===t)visor.innerHTML=`<b>${r.curto}</b>Toque para ver o preparo`;
-  else{const g=r.ing[j],s=g.q===null?g.s:(g.q*x>1?g.p:g.s);visor.innerHTML=`<b>${s[0].toUpperCase()+s.slice(1)}</b>${g.q===null?'a gosto':num(g.q*x)}${caixas[j].checked?', já peguei':''}`}
- };
- const marca=(j,v)=>{caixas[j].checked=v;pratos[j].setAttribute('aria-pressed',v)};
- const desenha=()=>{
-  const e=W/900;
-  pratos.forEach((b,j)=>{const[X,Y,k]=pt(off+j*passo,RC),d=b.offsetWidth/2||W*.092;
-   b.style.transform=`translate(${(X*e-d).toFixed(2)}px,${(Y*e-d).toFixed(2)}px) scale(${(k*.98).toFixed(3)},${(k*.86).toFixed(3)})`;b.style.zIndex=Math.round(Y)});
-  let s='';const m=36;for(let q=0;q<m;q++){const o=off+q*VOLTA/m,p=pt(o,RC-MEIO),c=pt(o+16,RC),f=pt(o,RC+MEIO);s+=`M${p[0].toFixed(1)} ${p[1].toFixed(1)}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${f[0].toFixed(1)} ${f[1].toFixed(1)}`}
-  ripas.setAttribute('d',s)};
- const quadro=t=>{
-  const dt=Math.min(.05,(t-ant)/1000);ant=t;
-  if(visto){
-   const o=off;
-   if(alvo!=null){const d=alvo-off;off+=d*(calmo.matches?1:Math.min(1,dt*6));if(Math.abs(d)<.5){off=alvo;alvo=null}}
-   else if(!arrasta){const v=parado||sobre?0:46;vel+=(v-vel)*Math.min(1,dt*2.4);if(Math.abs(vel)>.4)off+=vel*dt}
-   if(o!==off||sujo){desenha();sujo=false}
-  }
-  requestAnimationFrame(quadro)};
- const frente=j=>{const p=off+j*passo;alvo=off-(p-Math.round(p/VOLTA)*VOLTA)};
- const gira=d=>{const b=alvo??off;alvo=(Math.round(b/passo)+d)*passo;vel=0};
-
- palco.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;sobre=true;const b=e.target.closest('.prato');mostra(b?+b.dataset.j:null)});
- palco.addEventListener('pointerleave',()=>{sobre=false;mostra()});
- palco.addEventListener('focusin',e=>{const b=e.target.closest('.prato');if(b&&b.matches(':focus-visible')){sobre=true;frente(+b.dataset.j);mostra(+b.dataset.j)}});
- palco.addEventListener('focusout',()=>{sobre=false});
- palco.addEventListener('pointerdown',e=>{if(e.button)return;const y=(e.clientY-palco.getBoundingClientRect().top)/W*900;arrasta={x:e.clientX,x0:e.clientX,t:e.timeStamp,s:y>174?1:-1};moveu=false;vel=0;alvo=null});
- addEventListener('pointermove',e=>{if(!arrasta)return;
-  if(!moveu&&Math.abs(e.clientX-arrasta.x0)<7)return;moveu=true;
-  const d=(e.clientX-arrasta.x)/W*900*arrasta.s,dt=Math.max(1,e.timeStamp-arrasta.t)/1000;off+=d;sujo=true;vel=vel*.6+Math.max(-1600,Math.min(1600,d/dt))*.4;arrasta.x=e.clientX;arrasta.t=e.timeStamp});
- for(const k of['pointerup','pointercancel'])addEventListener(k,()=>{arrasta=null});
- palco.addEventListener('dragstart',e=>e.preventDefault());
- palco.addEventListener('click',e=>{const b=e.target.closest('.prato');if(!b||moveu)return;const j=+b.dataset.j;
-  if(j===r.ing.length){document.getElementById('preparo-'+i).scrollIntoView({behavior:calmo.matches?'auto':'smooth'});return}
-  marca(j,!caixas[j].checked);mostra(j)});
- caixas.forEach((c,j)=>c.addEventListener('change',()=>{marca(j,c.checked);mostra()}));
- $('.ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=+b.dataset.g;
-  if(g)return gira(g);parado=!parado;vel=0;alvo=null;bot()});
- const bot=()=>{const b=$('[data-g="0"]');b.innerHTML=ic(parado?TOCA:PAUSA);b.setAttribute('aria-label',parado?'Ligar a esteira':'Parar a esteira')};
- const[menos,mais]=$$('[data-d]');
- $('.qt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  x=Math.min(6,Math.max(1,x+ +b.dataset.d));menos.disabled=x<2;mais.disabled=x>5;
-  $('output').textContent=x+(x>1?' receitas':' receita');$$('label span').forEach((s,j)=>s.innerHTML=qtd(r.ing[j],x))});
- const ro=new ResizeObserver(()=>{W=palco.clientWidth;sujo=true});ro.observe(palco);
- const io=new IntersectionObserver(v=>{visto=v[v.length-1].isIntersecting});io.observe(palco);
- bot();mostra();desenha();requestAnimationFrame(t=>{ant=t;quadro(t)});
-});
+// ---- Virar o card: a frente gira até ficar de lado e o verso completa o giro já grande
+let ocupado=false,atual=null;const estado=RECEITAS.map(r=>({x:1,ok:r.ing.map(()=>false)}));
+const verso=i=>{const r=RECEITAS[i],s=estado[i];
+ return`<article class="verso" tabindex="-1"><div class="topo"><h2 id="nome">${r.nome}</h2><button class="volta">Virar de volta</button></div>
+<div class="cols"><section><div class="cab"><h3>Ingredientes</h3><div class="qt" role="group" aria-label="Quantidade da receita"><button data-d="-1" aria-label="Diminuir">−</button><output></output><button data-d="1" aria-label="Aumentar">+</button></div></div>
+<ul>${r.ing.map((g,j)=>`<li><label><input type="checkbox" id="ing-${i}-${j}" data-j="${j}"${s.ok[j]?' checked':''}><span></span></label></li>`).join('')}</ul></section>
+<section><h3>Modo de preparo</h3><ol>${r.passos.map(p=>`<li>${p}</li>`).join('')}</ol></section><p class="dica"><b>Dica.</b> ${r.dica}</p></div></article>`};
+const quantos=()=>{const s=estado[atual],[a,b]=ficha.querySelectorAll('[data-d]');a.disabled=s.x<2;b.disabled=s.x>5;
+ ficha.querySelector('output').textContent=s.x+(s.x>1?' receitas':' receita');
+ ficha.querySelectorAll('label span').forEach((e,j)=>e.innerHTML=qtd(RECEITAS[atual].ing[j],s.x))};
+const gira=async(card,ida)=>{
+ const v=ficha.querySelector('.verso');if(calmo.matches)return;
+ const b=card.getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight,k=getComputedStyle(card).getPropertyValue('--s')*1,r=getComputedStyle(card).getPropertyValue('--r');
+ const f=card.cloneNode(true);f.className='card voa';f.inert=true;f.removeAttribute('aria-label');f.ariaHidden='true';
+ Object.assign(f.style,{width:w+'px',left:(innerWidth-w)/2+'px',top:(innerHeight-h)/2+'px'});
+ f.style.setProperty('--p',card.closest('.cena').offsetWidth+'px');
+ const meio=v.offsetHeight/h*.62,q=[
+  {transform:`translate(${b.left+b.width/2-innerWidth/2}px,${b.top+b.height/2-innerHeight/2}px) rotateY(0deg) rotate(${r}) scale(${k})`},
+  {transform:`translate(0,0) rotateY(90deg) rotate(0deg) scale(${meio})`}];
+ const t=[{transform:'rotateY(-90deg) scale(.62)'},{transform:'rotateY(0deg) scale(1)'}];
+ ficha.append(f);
+ const anda=(el,ks,easing,ms)=>el.animate(ida?ks:[...ks].reverse(),{duration:ms,easing,fill:'both'});
+ const A='cubic-bezier(.5,0,.9,.6)',B='cubic-bezier(.1,.4,.3,1)';
+ if(ida){v.style.visibility='hidden';await anda(f,q,A,380).finished;f.remove();v.style.visibility='';const z=anda(v,t,B,480);await z.finished;z.cancel()}
+ else{f.style.visibility='hidden';await anda(v,t,A,340).finished;v.style.visibility='hidden';f.style.visibility='';await anda(f,q,B,460).finished}
+};
+const vira=async card=>{if(ocupado)return;ocupado=true;atual=+card.dataset.i;ficha.innerHTML=verso(atual);quantos();ficha.showModal();
+ ficha.querySelector('.verso').focus({preventScroll:true});
+ const g=gira(card,true);card.style.visibility='hidden';try{await g}finally{ocupado=false}};
+const desvira=async()=>{if(ocupado||!ficha.open)return;ocupado=true;const card=cards[atual];
+ try{await gira(card,false)}finally{card.style.visibility='';ficha.close();ficha.innerHTML='';ocupado=false;card.focus({preventScroll:true})}};
+cards.forEach(c=>c.addEventListener('click',()=>vira(c)));
+ficha.addEventListener('cancel',e=>{e.preventDefault();desvira()});
+ficha.addEventListener('close',()=>{cards.forEach(c=>c.style.visibility='')});
+ficha.addEventListener('click',e=>{
+ if(e.target===ficha||e.target.closest('.volta'))return desvira();
+ const d=e.target.closest('[data-d]');if(d){const s=estado[atual];s.x=Math.min(6,Math.max(1,s.x+ +d.dataset.d));quantos()}});
+ficha.addEventListener('change',e=>{estado[atual].ok[e.target.dataset.j]=e.target.checked});
 }
 </script>
 </body>
