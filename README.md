@@ -15,3 +15,9 @@ fatura do cartão com teto, contas fixas e metas.
 A página (`financas/index.html`) roda como artifact no claude.ai, onde os dados ficam salvos
 na nuvem e sincronizam entre celular e computador. Aberta fora do claude.ai, ela
 apenas avisa que precisa ser usada por lá.
+
+## Receitas
+
+**Meu livro de receitas** (`receitas/index.html`): foto, ingredientes com quantidades
+ajustáveis e modo de preparo. Para incluir uma receita, acrescente um item na lista
+`RECEITAS` da página.
