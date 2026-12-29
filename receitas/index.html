@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meu livro de receitas</title>
-<meta name="claude:search" content="Livro de receitas pessoal, com foto, ingredientes e modo de preparo. A primeira receita é uma salada de tomate, picles e queijo branco. Dá para multiplicar as quantidades e marcar os ingredientes já separados. Visual vermelho-tomate com foto grande; um caderno de receitas ou cookbook.">
+<meta name="claude:search" content="Livro de receitas pessoal, com foto, ingredientes e modo de preparo. A primeira receita é uma salada de tomate, picles e queijo branco. Dá para multiplicar as quantidades e marcar os ingredientes já separados. Visual vermelho-tomate com a foto em uma tigela redonda; um caderno de receitas ou cookbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -16,10 +16,13 @@ h1,h2,h3{font-family:Fredoka,'Nunito Sans',system-ui,sans-serif;font-weight:600;
 .w{max-width:1040px;margin:auto;padding-inline:max(5vw,16px)}
 .capa{background:var(--red);color:#fff}
 .livro{margin:0;padding-block:20px;font-weight:700}
-.topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(20px,4vw,56px);align-items:end}
+.topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(20px,4vw,56px)}
 .topo h2{font-size:clamp(34px,6vw,52px)}
-.topo p{margin:16px 0 40px;max-width:38ch}
-.topo img{display:block;width:100%;aspect-ratio:1/1.08;object-fit:cover;border-radius:28px 28px 0 0}
+.topo p{margin:16px 0 0;max-width:38ch}
+.topo{align-items:center;padding-bottom:40px}
+.tigela{position:relative;width:100%;max-width:400px;margin:auto;aspect-ratio:1;padding:6.5%;border-radius:50%;background:linear-gradient(145deg,#fffdf8,#e6d8c8);box-shadow:inset 0 0 0 2px #fff,14px 20px 0 #0000002b}
+.tigela img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.tigela::after{content:'';position:absolute;inset:6.5%;border-radius:50%;box-shadow:inset 10px 14px 22px #3a180a80,inset 0 0 0 3px #cbb8a3}
 .corpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);padding-block:40px 56px}
 h3{font-size:26px}
 .cab{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -39,7 +42,7 @@ ol li::before{content:counter(p);position:absolute;left:0;top:-3px;width:34px;he
 .dica{background:var(--lime);color:#2a3507}
 .dica .w{padding-block:28px}
 .dica p{margin:8px 0 0;max-width:68ch}
-@media(max-width:640px){.topo,.corpo{grid-template-columns:minmax(0,1fr)}.topo p{margin-bottom:4px}.topo img{aspect-ratio:1/.92}}
+@media(max-width:640px){.topo,.corpo{grid-template-columns:minmax(0,1fr)}.tigela{max-width:330px}}
 </style>
 </head>
 <body>
@@ -62,7 +65,7 @@ const qtd=([q,s,p],x)=>q===null?`${s} <b>a gosto</b>`:`<b>${num(q*x)}</b> ${q*x>
 const L=document.getElementById('livro');
 L.innerHTML=RECEITAS.map((r,i)=>`<article id="${r.id}">
 <div class="capa"><div class="w">${i?'':'<h1 class="livro" style="font-size:18px">Meu livro de receitas</h1>'}
-<div class="topo"><div><h2>${r.nome}</h2><p>${r.intro}</p></div><img src="${r.foto}" alt="${r.alt}"></div></div></div>
+<div class="topo"><div><h2>${r.nome}</h2><p>${r.intro}</p></div><div class="tigela"><img src="${r.foto}" alt="${r.alt}"></div></div></div></div>
 <div class="w corpo"><section><div class="cab"><h3>Ingredientes</h3>
 <div class="qt" role="group" aria-label="Quantidade da receita"><button data-d="-1" aria-label="Diminuir" disabled>−</button><output>1 receita</output><button data-d="1" aria-label="Aumentar">+</button></div></div>
 <ul>${r.ing.map((g,j)=>`<li><label><input type="checkbox" id="${r.id}-${j}"><span>${qtd(g,1)}</span></label></li>`).join('')}</ul></section>
