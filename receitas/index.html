@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meu livro de receitas</title>
-<meta name="claude:search" content="Livro de receitas pessoal que abre na tela: a capa vira, os cards com foto saem e cada card gira para mostrar a receita no verso. Traz uma salada de tomate, picles e queijo branco, e uma costelinha barbecue no forno que calcula o tempero pelos quilos de carne, com ingredientes para marcar e modo de preparo. Visual escuro com uma pasta azul-petróleo em 3D; um caderno de receitas, cookbook ou fichário.">
+<meta name="claude:search" content="Livro de receitas pessoal que abre na tela: a capa vira, os cards com foto saem e cada card gira para mostrar a receita no verso. Traz uma salada de tomate, picles e queijo branco, uma costelinha barbecue no forno que calcula o tempero pelos quilos de carne e quadradinhos de massa folhada, com ingredientes para marcar e modo de preparo. Visual escuro com uma pasta azul-petróleo em 3D; um caderno de receitas, cookbook ou fichário.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -109,6 +109,11 @@ const RECEITAS=[{
   {v:[1,1,1],un:['colher','colheres'],s:'de páprica doce'},{v:[.5,.5,.5],un:['colher de chá','colheres de chá'],s:'de pimenta-do-reino, ou a gosto'},{v:[.5,.5,.5],un:['limão','limões'],antes:'Suco de ',s:''},'Barbecue <b>a gosto</b>'],
  passos:['Remova a película do lado do osso.','Passe o tempero dos dois lados e enrole bem a costelinha no papel-alumínio.','Leve ao forno em temperatura alta, na grade mais alta, por cerca de 2 horas.','Com 1h30, veja se não está queimando no fundo. Abra o papel-alumínio e espete um garfo: se estiver resistente para sair, deixe mais tempo.','Está no ponto quando o garfo entra e sai com facilidade.','Retire o papel-alumínio (se preferir, passe para outra forma), pincele o barbecue, ligue o dourador e deixe cerca de 5 minutos.','Se precisar, passe mais uma camada de barbecue depois de tirar do forno.'],
  dica:'Algumas partes são mais grossas que outras, então fique de olho para não queimar nem ressecar. O tempo de 2 horas é para peças de 1,3 a 1,8 kg: com outro peso, guie-se pelo teste do garfo.'
+},{
+ nome:'Quadradinhos de massa folhada com 4 recheios',foto:'folhada.jpg',alt:'Massa folhada assada e dividida em quadradinhos com pepperoni, bacon, queijo e cebola',
+ ing:[[2,'folha de massa folhada','folhas de massa folhada'],[null,'Catupiry'],[null,'Cream cheese'],[null,'Milho com bacon'],[null,'Gorgonzola'],[null,'Pera picada com mel'],[null,'Muçarela'],[null,'Pepperoni'],[null,'Cebola em rodelas'],[null,'Orégano'],[1,'gema para pincelar','gemas para pincelar']],
+ passos:['Forre o fundo da maior assadeira que tiver com uma folha de massa folhada e corte a sobra.','Marque o meio. Espalhe Catupiry em uma metade e cream cheese na outra, sem chegar até a borda.','Cubra com a outra folha e faça uma marquinha no meio, para saber que lado é de cada um.','Corte em 4 por 4, formando 16 quadradinhos. Aperte bem as laterais, para vazar o mínimo de recheio, e afunde o meio de cada um.','No lado do cream cheese, recheie 4 com milho e bacon e 4 com gorgonzola e pera no mel.','No lado do Catupiry, recheie 4 com muçarela e pepperoni e 4 com muçarela e cebola. Finalize com orégano.','Pincele a gema e leve ao forno a 190 °C por uns 15 minutos.','Passe para uma tábua, separe os quadradinhos e sirva.'],
+ dica:'Cada quadradinho é uma bocada, perfeita para receber amigos de última hora. Se esquecer a gema antes do forno, dá para pincelar assim que sair, como no vídeo.'
 }];
 const num=n=>(Math.floor(n)||'')+(n%1?(n>1?' ':'')+'½':'');
 const qtd=([q,s,p],x)=>q===null?`${s} <b>a gosto</b>`:`<b>${num(q*x)}</b> ${q*x>1?p:s}`;
