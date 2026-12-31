@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meu livro de receitas</title>
-<meta name="claude:search" content="Livro de receitas pessoal que abre na tela: a capa vira, os cards com foto saem e cada card gira para mostrar a receita no verso. Traz uma salada de tomate, picles e queijo branco, com ingredientes para marcar, quantidades ajustáveis e modo de preparo. Visual escuro com uma pasta azul-petróleo em 3D; um caderno de receitas, cookbook ou fichário.">
+<meta name="claude:search" content="Livro de receitas pessoal que abre na tela: a capa vira, os cards com foto saem e cada card gira para mostrar a receita no verso. Traz uma salada de tomate, picles e queijo branco, e uma costelinha barbecue no forno que calcula o tempero pelos quilos de carne, com ingredientes para marcar e modo de preparo. Visual escuro com uma pasta azul-petróleo em 3D; um caderno de receitas, cookbook ou fichário.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -66,11 +66,18 @@ h2{font-size:clamp(25px,3.6vw,36px);line-height:1.08;letter-spacing:-.015em;text
 h3{font-size:20px}
 .cab{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .qt{display:flex;align-items:center;gap:2px}.qt output{min-width:76px;text-align:center;font-size:15px}
-.qt button{width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;color:#134653;background:#dcebec}.qt button:disabled{opacity:.45;cursor:default}
+.qt button,.peso button{flex:none;width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;color:#134653;background:#dcebec}.qt button:disabled{opacity:.45;cursor:default}
 ul,ol{list-style:none;margin:0;padding:0}
-label{display:flex;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid #cfdadd;cursor:pointer}
-input{width:20px;height:20px;margin:0;flex:none;accent-color:#134653}
-label b{font-weight:600}label:has(:checked) span{text-decoration:line-through;color:#5b6f74}
+li label{display:flex;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid #cfdadd;cursor:pointer}
+li input{width:20px;height:20px;margin:0;flex:none;accent-color:#134653}
+li label b{font-weight:600}li label:has(:checked) span{text-decoration:line-through;color:#5b6f74}
+.peso{background:#134653;color:#fff;border-radius:6px;padding:14px 16px;margin:10px 0 8px}
+.peso label{font-weight:600}.peso div{display:flex;align-items:center;gap:10px;margin-top:8px}
+.campo{flex:1;display:flex;align-items:baseline;justify-content:center;gap:6px;font-size:20px;border-bottom:2px solid #7fe0dc}
+#peso{width:4.2ch;border:0;background:none;color:#fff;font:600 32px/1.3 Figtree,sans-serif;text-align:right;outline:none}
+.campo:focus-within{outline:3px solid #7fe0dc;outline-offset:2px}
+#aviso{font-size:14px;color:#ffd9c9}#aviso:not(:empty){margin-top:8px}
+.dica a{color:#134653;font-weight:600}
 ol{counter-reset:p;margin-top:14px}
 ol li{counter-increment:p;display:flex;gap:12px;padding-bottom:12px}
 ol li::before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:#134653;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
@@ -87,14 +94,36 @@ ol li::before{content:counter(p);flex:none;width:26px;height:26px;border-radius:
 {
 // Para incluir uma receita nova, acrescente um item em RECEITAS: ela vira mais um card no livro.
 // Ingrediente: [quantidade, singular, plural]; quantidade null = a gosto.
+// Receita por peso: `peso` traz os pesos conhecidos (kg) e o inicial; cada ingrediente é
+// {v: valor em cada peso, un: 'g' | 'kg' | [singular, plural], s: 'nome'} ou um texto fixo.
 const RECEITAS=[{
  nome:'Salada de tomate, picles e queijo branco',foto:'salada.jpg',alt:'Salada com cubos de tomate, queijo branco, picles e cebola',
  ing:[[.5,'cebola','cebolas'],[1,'tomate','tomates'],[.5,'limão espremido','limões espremidos'],[2,'picles de pepino','picles de pepino'],[null,'Queijo branco'],[null,'Lemon pepper']],
  passos:['Pique a cebola em pedaços pequenos.','Corte o tomate e o queijo branco em cubos.','Corte os picles em pedacinhos.','Junte tudo em uma tigela e esprema o limão por cima.','Tempere com lemon pepper a gosto.','Misture com cuidado, para não desmanchar o queijo, e sirva.'],
  dica:'Prove antes de pôr sal: o picles, o queijo e muitos lemon peppers prontos já são salgados. Se a cebola estiver muito forte, deixe-a alguns minutos no limão antes de juntar o resto.'
+},{
+ nome:'Costelinha barbecue no forno',foto:'costelinha.jpg',alt:'Costelinha suína coberta de barbecue em uma tábua de madeira',
+ fonte:['Gabriel Frazão','https://www.youtube.com/shorts/h28NhncdI_A'],
+ peso:{pontos:[1.3,1.5,1.8],inicial:1.3},
+ ing:[{un:'kg',s:'de costelinha suína'},{v:[15,20,20],un:'g',s:'de sal'},{v:[20,25,30],un:'g',s:'de shoyu'},{v:[30,30,40],un:'g',s:'de mostarda'},{v:[20,30,30],un:'g',s:'de mel'},
+  {v:[1,1,1],un:['colher','colheres'],s:'de páprica doce'},{v:[.5,.5,.5],un:['colher de chá','colheres de chá'],s:'de pimenta-do-reino, ou a gosto'},{v:[.5,.5,.5],un:['limão','limões'],antes:'Suco de ',s:''},'Barbecue <b>a gosto</b>'],
+ passos:['Remova a película do lado do osso.','Passe o tempero dos dois lados e enrole bem a costelinha no papel-alumínio.','Leve ao forno em temperatura alta, na grade mais alta, por cerca de 2 horas.','Com 1h30, veja se não está queimando no fundo. Abra o papel-alumínio e espete um garfo: se estiver resistente para sair, deixe mais tempo.','Está no ponto quando o garfo entra e sai com facilidade.','Retire o papel-alumínio (se preferir, passe para outra forma), pincele o barbecue, ligue o dourador e deixe cerca de 5 minutos.','Se precisar, passe mais uma camada de barbecue depois de tirar do forno.'],
+ dica:'Algumas partes são mais grossas que outras, então fique de olho para não queimar nem ressecar. O tempo de 2 horas é para peças de 1,3 a 1,8 kg: com outro peso, guie-se pelo teste do garfo.'
 }];
 const num=n=>(Math.floor(n)||'')+(n%1?(n>1?' ':'')+'½':'');
 const qtd=([q,s,p],x)=>q===null?`${s} <b>a gosto</b>`:`<b>${num(q*x)}</b> ${q*x>1?p:s}`;
+const kg=w=>w.toLocaleString('pt-BR',{maximumFractionDigits:2});
+// Entre dois pesos conhecidos, interpola; fora deles, segue a proporção da peça mais próxima.
+const noPeso=(v,p,w)=>{const u=p.length-1;if(w<=p[0])return v[0]*w/p[0];if(w>=p[u])return v[u]*w/p[u];
+ const i=p.findIndex(q=>q>=w);return v[i-1]+(v[i]-v[i-1])*(w-p[i-1])/(p[i]-p[i-1])};
+const quarto=n=>{n=Math.max(.25,Math.round(n*4)/4);const f=['','¼','½','¾'][n%1*4],i=Math.floor(n);return[n,(i||'')+(i&&f?' ':'')+f]};
+const linha=(r,g,s)=>{
+ if(!r.peso)return qtd(g,s.x);
+ if(typeof g==='string')return g;
+ if(g.un==='kg')return`<b>${kg(s.w)} kg</b> ${g.s}`;
+ const n=noPeso(g.v,r.peso.pontos,s.w);
+ if(g.un==='g')return`<b>${Math.max(1,Math.round(n+1e-6))} g</b> ${g.s}`;
+ const[m,t]=quarto(n);return`${g.antes||''}<b>${t}</b> ${t==='¼'||t==='¾'?'de ':''}${g.un[m>1?1:0]} ${g.s}`};
 const app=document.getElementById('app'),ficha=document.getElementById('ficha'),n=RECEITAS.length;
 const calmo=matchMedia('(prefers-reduced-motion:reduce)');
 const GIROS=[-3,2,-1.5,3];
@@ -118,15 +147,20 @@ app.addEventListener('click',e=>{const b=capa.getBoundingClientRect();if(aberto&
 capa.addEventListener('pointermove',e=>{const b=capa.getBoundingClientRect();capa.style.setProperty('--mx',(e.clientX-b.left)/b.width*100+'%');capa.style.setProperty('--my',(e.clientY-b.top)/b.height*100+'%')});
 
 // ---- Virar o card: a frente gira até ficar de lado e o verso completa o giro já grande
-let ocupado=false,atual=null;const estado=RECEITAS.map(r=>({x:1,ok:r.ing.map(()=>false)}));
+let ocupado=false,atual=null;const estado=RECEITAS.map((r,i)=>{let w=r.peso?.inicial;try{w=r.peso&&+localStorage.getItem('peso-'+i)||w}catch{}return{x:1,w,ok:r.ing.map(()=>false)}});
 const verso=i=>{const r=RECEITAS[i],s=estado[i];
  return`<article class="verso" tabindex="-1"><div class="topo"><h2 id="nome">${r.nome}</h2><button class="volta">Virar de volta</button></div>
-<div class="cols"><section><div class="cab"><h3>Ingredientes</h3><div class="qt" role="group" aria-label="Quantidade da receita"><button data-d="-1" aria-label="Diminuir">−</button><output></output><button data-d="1" aria-label="Aumentar">+</button></div></div>
+<div class="cols"><section><div class="cab"><h3>Ingredientes</h3>${r.peso?'':`<div class="qt" role="group" aria-label="Quantidade da receita"><button data-d="-1" aria-label="Diminuir">−</button><output></output><button data-d="1" aria-label="Aumentar">+</button></div>`}</div>
+${r.peso?`<div class="peso"><label for="peso">Quantos kg de costelinha você tem?</label><div><button data-p="-.1" aria-label="Diminuir 100 g">−</button><span class="campo"><input id="peso" type="text" inputmode="decimal" autocomplete="off" value="${kg(s.w)}" aria-describedby="aviso"> kg</span><button data-p=".1" aria-label="Aumentar 100 g">+</button></div><p id="aviso" role="status"></p></div>`:''}
 <ul>${r.ing.map((g,j)=>`<li><label><input type="checkbox" id="ing-${i}-${j}" data-j="${j}"${s.ok[j]?' checked':''}><span></span></label></li>`).join('')}</ul></section>
-<section><h3>Modo de preparo</h3><ol>${r.passos.map(p=>`<li>${p}</li>`).join('')}</ol></section><p class="dica"><b>Dica.</b> ${r.dica}</p></div></article>`};
-const quantos=()=>{const s=estado[atual],[a,b]=ficha.querySelectorAll('[data-d]');a.disabled=s.x<2;b.disabled=s.x>5;
- ficha.querySelector('output').textContent=s.x+(s.x>1?' receitas':' receita');
- ficha.querySelectorAll('label span').forEach((e,j)=>e.innerHTML=qtd(RECEITAS[atual].ing[j],s.x))};
+<section><h3>Modo de preparo</h3><ol>${r.passos.map(p=>`<li>${p}</li>`).join('')}</ol></section><p class="dica"><b>Dica.</b> ${r.dica}${r.fonte?`<br>Receita de <a href="${r.fonte[1]}" target="_blank" rel="noopener">${r.fonte[0]}, no YouTube</a>.`:''}</p></div></article>`};
+const quantos=()=>{const s=estado[atual],r=RECEITAS[atual];
+ if(!r.peso){const[a,b]=ficha.querySelectorAll('[data-d]');a.disabled=s.x<2;b.disabled=s.x>5;ficha.querySelector('output').textContent=s.x+(s.x>1?' receitas':' receita')}
+ ficha.querySelectorAll('li label span').forEach((e,j)=>e.innerHTML=linha(r,r.ing[j],s))};
+const MIN=.3,MAX=20;
+const pesa=(w,campo)=>{const ok=w>=MIN&&w<=MAX,c=ficha.querySelector('#peso');
+ ficha.querySelector('#aviso').textContent=ok?'':`Digite um peso entre ${kg(MIN)} e ${MAX} kg.`;c.setAttribute('aria-invalid',!ok);
+ if(!ok)return;const s=estado[atual];s.w=Math.round(w*1000)/1000;if(campo)c.value=kg(s.w);quantos();try{localStorage.setItem('peso-'+atual,s.w)}catch{}};
 const gira=async(card,ida)=>{
  const v=ficha.querySelector('.verso');if(calmo.matches)return;
  const b=card.getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight,k=getComputedStyle(card).getPropertyValue('--s')*1,r=getComputedStyle(card).getPropertyValue('--r');
@@ -153,8 +187,11 @@ ficha.addEventListener('cancel',e=>{e.preventDefault();desvira()});
 ficha.addEventListener('close',()=>{cards.forEach(c=>c.style.visibility='')});
 ficha.addEventListener('click',e=>{
  if(e.target===ficha||e.target.closest('.volta'))return desvira();
- const d=e.target.closest('[data-d]');if(d){const s=estado[atual];s.x=Math.min(6,Math.max(1,s.x+ +d.dataset.d));quantos()}});
-ficha.addEventListener('change',e=>{estado[atual].ok[e.target.dataset.j]=e.target.checked});
+ const d=e.target.closest('[data-d]');if(d){const s=estado[atual];s.x=Math.min(6,Math.max(1,s.x+ +d.dataset.d));quantos()}
+ const p=e.target.closest('[data-p]');if(p)pesa(Math.min(MAX,Math.max(MIN,Math.round((estado[atual].w+ +p.dataset.p)*100)/100)),true)});
+ficha.addEventListener('input',e=>{if(e.target.id==='peso')pesa(/^\s*\d*[.,]?\d+[.,]?\s*$/.test(e.target.value)?parseFloat(e.target.value.replace(',','.')):NaN)});
+ficha.addEventListener('focusin',e=>{if(e.target.id==='peso')e.target.select()});
+ficha.addEventListener('change',e=>{if(e.target.id==='peso'){pesa(estado[atual].w,true);return}estado[atual].ok[e.target.dataset.j]=e.target.checked});
 }
 </script>
 </body>
