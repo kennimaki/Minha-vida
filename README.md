@@ -65,3 +65,10 @@ leva uma cópia dos dados em um objeto próprio (`MINHA-PRATICA:<base64>:FIM`). 
 
 O limite é de dois gongyos por dia em todas as formas de registro. O segundo abre uma tela de parabéns, e **Retirar
 último gongyo** remove o mais recente de hoje.
+
+### Aplicativo Android
+
+`gongyo/android/` monta um APK com a mesma página dentro (funciona sem internet e sem conta). `monta.sh` explica as
+ferramentas e o uso; `aparelho.js` faz as vezes do claude.ai (salvar arquivos, guardar os dados, botão voltar). Os dados
+ficam só no celular. A chave de assinatura não fica no repositório: sem a mesma chave, o celular não aceita atualizar.
+Para cada versão nova, aumente `versionCode` no `AndroidManifest.xml`.

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.app.minhapratica" android:versionCode="1" android:versionName="1.0">
+  <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
+  <!-- A página vem de dentro do aplicativo; o WebView só exige esta permissão para abrir o endereço interno. -->
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <application android:label="@string/nome" android:icon="@mipmap/icone" android:theme="@style/Tema" android:allowBackup="true" android:fullBackupContent="true">
+    <activity android:name=".Principal" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+      android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|navigation|density|fontScale|layoutDirection|locale">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+  </application>
+</manifest>
