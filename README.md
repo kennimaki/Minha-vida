@@ -39,13 +39,15 @@ apenas avisa que precisa ser usada por lá.
 
 ## Gongyo
 
-**Livreto do gongyo** (`gongyo/index.html`): páginas do sutra com pronúncia e tradução, sino,
-repetições e tempo de daimoku. Ao concluir a última página conta um gongyo, e a capa mostra o
-total, os de hoje e os do mês. Roda como artifact no claude.ai (usa `db` e `user`); cada mês é um
+**Minha prática budista** (`gongyo/index.html`): abre no **Início**, com o total de gongyos, os minutos de
+daimoku e a semana em sete lótus (a flor abre com os gongyos do dia, o caule cresce com o daimoku). Um dock
+leva a Início, **Sutra**, Daimoku e Tema; durante a leitura ele vira Início, Anterior e Próxima. O Sutra tem
+pronúncia e tradução, sino, repetições e tempo de daimoku. Ao concluir a última página conta um gongyo e volta
+ao Início. Roda como artifact no claude.ai (usa `db` e `user`); cada mês é um
 documento em `data/users/<id>/<AAAA-MM>`, e o que não sincronizou fica guardado no aparelho.
 
 A aba **Daimoku** tem cronômetro, sino e uma flor de lótus com 300 pedaços de 20 minutos (100 horas),
-que se pinta com o tempo somado, além de barras por semana, mês e ano. O cronômetro do livreto soma no
+que se pinta com o tempo somado, além de barras por semana, mês e ano. O cronômetro do sutra soma no
 mesmo lugar quando o gongyo é concluído. No documento do mês, `g` guarda os gongyos e `d` os daimokus
 (`{v: data e hora, s: segundos, o: g | t | m}`); `null` marca um registro desfeito.
 
