@@ -62,3 +62,6 @@ de variáveis CSS em `[data-tema=...]`; a escolha fica em `data/users/<id>/tema`
 soma um no dia de hoje. Nos dois casos o gongyo guarda só a data, sem hora.
 **Histórico** salva todos os registros em PDF ou planilha (CSV com `;`) e lê os dois de volta sem repetir registros. O PDF
 leva uma cópia dos dados em um objeto próprio (`MINHA-PRATICA:<base64>:FIM`). Usa a capacidade `downloads` do artifact.
+
+O limite é de dois gongyos por dia em todas as formas de registro. O segundo abre uma tela de parabéns, e **Retirar
+último gongyo** remove o mais recente de hoje.

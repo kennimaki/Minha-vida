@@ -186,7 +186,8 @@ dialog{font-family:var(--sans)}dialog p{margin:0 0 14px}dialog h3{margin:22px 0 
 .erro{color:var(--ac);font-weight:700}
 .arq{display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--rb);cursor:pointer;position:relative;margin:0 0 12px}.arq input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .arq:focus-within{outline:3px solid var(--ac);outline-offset:2px}
-.sai{width:100%;margin-top:10px}.resto .duo{margin:0}.duo button{min-height:58px;font:700 18px/1.15 var(--sans)}#jafiz{border:2px solid var(--ct)}.resto .par{margin-top:12px}
+.sai{width:100%;margin-top:10px}.resto .duo{margin:0}.duo button{min-height:58px;font:700 18px/1.15 var(--sans)}#jafiz{border:2px solid var(--ct)}#jafiz:disabled{opacity:1;border:1px solid var(--line);color:var(--soft);cursor:default}#volta{width:100%;border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;margin-top:4px}#volta+.par{margin-top:4px}
+#festa{background:var(--papel,none) var(--top);color:var(--on);text-align:center;padding:28px 24px 24px;width:min(380px,calc(100% - 32px))}#festa svg{display:block;width:min(240px,80%);height:auto;margin:0 auto 18px;overflow:visible}#festa h2{font-size:38px;margin:0 0 8px}#festa p{text-wrap:balance;font-size:19px;margin:0 0 20px}.resto .par{margin-top:12px}
 #toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--card);color:var(--cink);border:2px solid var(--cac);border-radius:var(--rc);padding:6px 8px 6px 16px;display:flex;align-items:center;gap:12px;font:500 17px/1.3 var(--sans);z-index:9;min-height:56px}
 #toast span{min-width:0}#toast button{flex:none;border:0;color:var(--cac);font-weight:700}
 #n{flex:1}footer #n{color:inherit;text-align:center}
@@ -214,7 +215,7 @@ body.gong #toast{bottom:auto;top:68px}#ini:not([hidden])~#toast{bottom:auto;top:
 <div id="reg" hidden><p class="linha"><span id="regt" role="status"></span><button id="desf" aria-label="Desfazer este gongyo">Desfazer</button></p>
 <p id="regd"></p><div class="chips" id="chips" role="group" aria-label="Somar minutos de daimoku"></div></div>
 <dl class="nums"><div><dt id="rot">gongyos feitos</dt><dd id="tot">–</dd><dd id="sub"></dd></div><div><dt id="minr">minutos de daimoku</dt><dd id="min">–</dd><dd id="mins"></dd></div></dl>
-<div class="par duo"><button class="cta" id="faz">Fazer gongyo</button><button id="jafiz">Registrar gongyo</button></div><div class="par"><button data-a="cad">Dias anteriores</button><button data-a="dos">Histórico</button></div><p class="small" id="nuvem" hidden>Por enquanto, tudo está guardado só neste aparelho. Salve seu histórico de vez em quando para não perder nada.</p>
+<div class="par duo"><button class="cta" id="faz">Fazer gongyo</button><button id="jafiz">Registrar gongyo</button></div><button id="volta" hidden>Retirar último gongyo</button><div class="par"><button data-a="cad">Dias anteriores</button><button data-a="dos">Histórico</button></div><p class="small" id="nuvem" hidden>Por enquanto, tudo está guardado só neste aparelho. Salve seu histórico de vez em quando para não perder nada.</p>
 </div></section>
 <nav id="fer" aria-label="Ferramentas" hidden>
 <select id="ir" aria-label="Ir para"></select>
@@ -257,6 +258,7 @@ body.gong #toast{bottom:auto;top:68px}#ini:not([hidden])~#toast{bottom:auto;top:
 <div class="cad" aria-hidden="true" style="margin-bottom:4px"><span>Dia</span><span>Gongyos</span><span>Daimoku (min)</span></div><div id="linhas"></div><button type="button" id="mais1">Mais um dia</button><p class="erro" id="cad-e" role="alert" hidden></p><button class="ok f">Salvar</button><button type="button" class="sai">Cancelar</button></form></dialog>
 <dialog id="dos" aria-labelledby="dos-t"><h2 id="dos-t">Histórico</h2><p id="dos-r"></p><div class="par"><button id="d-pdf">Salvar em PDF</button><button id="d-csv">Salvar planilha</button></div><p class="small" id="dos-m" role="status"></p>
 <h3>Importar histórico</h3><p>Escolha um PDF ou uma planilha salvos aqui. Registros repetidos são ignorados.</p><label class="arq"><span id="arq-t">Escolher arquivo</span><input type="file" id="arq" accept=".pdf,.csv,.txt,application/pdf,text/csv"></label><p id="arq-r" role="status" hidden></p><button class="ok f" id="arq-ok" hidden></button><button class="sai">Fechar</button></dialog>
+<dialog id="festa" aria-labelledby="festa-t"><svg viewBox="-155 -145 310 160" class="abre" aria-hidden="true"><g class="lot" id="festa-f"></g></svg><h2 id="festa-t">Parabéns!</h2><p id="festa-p"></p><button class="ok f sai">Continuar</button></dialog>
 <div id="toast" role="status" hidden><span id="toast-t"></span><button id="toast-b">Desfazer</button></div>
 <nav id="dock" aria-label="Menu"><button data-v="ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 10.500C6.500 9.500 10 7 12 3.500c2 3.500 5.500 6 9.500 7M5 10.500V20h14v-9.500M10 20v-5.500h4V20"/></svg><span>Início</span></button><button data-v="gongyo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.500 4.500 6 4 2.500 4.500V19c3.500-.5 7 0 9.500 1.500 2.500-1.500 6-2 9.500-1.500V4.500C18 4 14.500 4.500 12 6zM12 6v14.500M15.500 9v6M18.500 8.700v6M5.500 8.700v6M8.500 9v6"/></svg><span>Sutra</span></button><button data-v="daimoku"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="20.0" cy="10.5" r="1.700"/><circle cx="18.5" cy="14.6" r="1.700"/><circle cx="14.5" cy="17.2" r="1.700"/><circle cx="9.5" cy="17.2" r="1.700"/><circle cx="5.5" cy="14.6" r="1.700"/><circle cx="4.0" cy="10.5" r="1.700"/><circle cx="5.5" cy="6.4" r="1.700"/><circle cx="9.5" cy="3.8" r="1.700"/><circle cx="14.5" cy="3.8" r="1.700"/><circle cx="18.5" cy="6.4" r="1.700"/><path d="M12 19.200v3"/></svg><span id="dk-d">Daimoku</span></button><button id="tema" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18z"/></svg><span>Tema</span></button></nav>
 <footer hidden><button id="casa" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 10.500C6.500 9.500 10 7 12 3.500c2 3.500 5.500 6 9.500 7M5 10.500V20h14v-9.500M10 20v-5.500h4V20"/></svg></button><button id="ant">Anterior</button><span id="n" aria-live="polite"></span><button id="prox">Próxima</button></footer>
@@ -509,10 +511,12 @@ const v=Object.values(g).filter(x=>typeof x=='string'),h=agora(),q=n=>v.filter(x
 $('tot').textContent=v.length;$('rot').textContent=v.length==1?'gongyo feito':'gongyos feitos';
 $('sub').textContent=`${q(10)} hoje, ${q(7)} neste mês`;$('nuvem').hidden=!(falhou&&Object.keys(pend).length);
 $('reg').hidden=!ult;if(ult)$('regt').textContent=`Gongyo das ${ult.v.slice(11)} registrado.`;
-$('fim').textContent=feito&&ult?'Gongyo registrado. Toque em Concluir para voltar ao início.':'';pintaD()};
+$('fim').textContent=feito&&cheio?'Os dois gongyos de hoje já estavam registrados.':feito&&ult?'Gongyo registrado. Toque em Concluir para voltar ao início.':'';pintaD()};
 const muda=(id,m,v,c='g')=>varios([{id,m,v,c}]),varios=a=>{a.forEach(x=>pend[x.id]={m:x.m,v:x.v,c:x.c});grava('gongyo-pend',pend);pinta();envia()};
 const novo=c=>c+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const registra=()=>{if(feito)return;feito=true;const v=agora(),id=novo('g');ult={id,v,ids:noGongyo};noGongyo=[];muda(id,v.slice(0,7),v)};
+// Limite de dois gongyos por dia, em qualquer forma de registro.
+const LIM=2,doDia=d=>{const g=tudo('g');return Object.keys(g).filter(k=>typeof g[k]=='string'&&g[k].startsWith(d))},hojeG=()=>doDia(agora().slice(0,10));let cheio=false;
+const registra=()=>{if(feito)return;feito=true;cheio=hojeG().length>=LIM;if(cheio){noGongyo=[];pinta();return}const v=agora(),id=novo('g');ult={id,v,ids:noGongyo};noGongyo=[];muda(id,v.slice(0,7),v)};
 const envia=async()=>{if(!col||indo)return;indo=true;
 try{let ids;while((ids=Object.keys(pend)).length){const m=pend[ids[0]].m,g={},env={};for(const k of ids)if(pend[k].m==m){const c=pend[k].c||'g';env[k]=pend[k];(g[c]??={})[k]=pend[k].v}
 const doc=col.doc(m);
@@ -561,7 +565,7 @@ if(calmo.matches){termina();mostra();return}solta(foi==(a.d>0)?-W:W)};
 book.addEventListener('pointerup',larga);book.addEventListener('pointercancel',larga);
 book.addEventListener('click',e=>{if(book.dataset.arr){e.stopPropagation();e.preventDefault()}},true);
 const ro=new ResizeObserver(()=>monta());ro.observe(book);document.fonts?.ready.then(()=>{medida='';monta()});document.fonts?.addEventListener('loadingdone',()=>{medida='';monta()});
-$('ant').onclick=()=>go(cur-1);let fim0=0;$('prox').onclick=()=>{if(Date.now()-fim0<800)return;if(!cur)noGongyo=[];if(cur==L.length-1){fim0=Date.now();fecha();registra();abriu=true;go(0,1);vai('ini');$('reg').scrollIntoView({block:'nearest'})}else go(cur+1)};$('desf').onclick=()=>{const u=ult;ult=null;if(u)muda(u.id,u.v.slice(0,7),null)};
+$('ant').onclick=()=>go(cur-1);let fim0=0;$('prox').onclick=()=>{if(Date.now()-fim0<800)return;if(!cur)noGongyo=[];if(cur==L.length-1){fim0=Date.now();fecha();registra();abriu=true;go(0,1);vai('ini');if(cheio)avisa('Os dois gongyos de hoje já estavam registrados.');else{$('reg').scrollIntoView({block:'nearest'});festeja()}}else go(cur+1)};$('desf').onclick=()=>{const u=ult;ult=null;if(u)muda(u.id,u.v.slice(0,7),null)};
 // Telas: início, sutra (#gongyo) e daimoku. O início é sempre a entrada do aplicativo.
 const aba=v=>{tela=v;$('ini').hidden=v!='ini';$('dai').hidden=v!='daimoku';book.hidden=v!='gongyo';abas();if(v=='gongyo')monta();else{diaS=null;pinta();abriu=false}};
 const rota=()=>{const h=location.hash.slice(1);aba(['gongyo','daimoku'].includes(h)?h:'ini')};
@@ -625,15 +629,16 @@ else if(per.p=='m'){const i=new Date(Y,M+o,1),n=new Date(i.getFullYear(),i.getMo
 nome=o?MESL[i.getMonth()]+' de '+i.getFullYear():'neste mês'}
 else{const y=Y+o;for(let k=0;k<12;k++)B.push({k:y+'-'+d2(k+1),l:MES[k],c:MESL[k]});nome=o?'em '+y:'neste ano'}
 return{B,nome,hoje}};
-// Início: cada dia da semana é uma lótus. Ela abre com os gongyos (1 = meia flor, 2 ou mais = aberta) e o caule cresce com os minutos de daimoku.
+// Início: cada dia da semana é uma lótus. Ela abre com os gongyos (1 = meia flor, 2 = aberta) e o caule cresce com os minutos de daimoku.
 const LP=[['M0 0C-60 20-122 8-150-26-124-38-104-38-88-33','M0 0C60 20 122 8 150-26 124-38 104-38 88-33'],['M0 0C-70 2-112-30-122-76-96-76-72-66-56-50','M0 0C70 2 112-30 122-76 96-76 72-66 56-50'],['M0 0C-62-18-84-66-66-118-38-102-22-76-19-50','M0 0C62-18 84-66 66-118 38-102 22-76 19-50'],['M0 0C-44-34-44-92 0-140 44-92 44-34 0 0Z']];
 const lotus=n=>LP.slice(n>1?0:n?2:3).map((g,i,a)=>g.map(d=>`<path fill="var(--f${a.length-i})" d="${d}"/>`).join('')).join('');
-$('leg').innerHTML=[['1 gongyo',1],['2 ou mais',2]].map(([x,n])=>`<span><svg viewBox="-150 -140 300 165" class="lot" aria-hidden="true">${lotus(n)}</svg>${x}</span>`).join('')+'<span>O caule cresce com o daimoku</span>';
+$('leg').innerHTML=[['1 gongyo',1],['2 gongyos',2]].map(([x,n])=>`<span><svg viewBox="-150 -140 300 165" class="lot" aria-hidden="true">${lotus(n)}</svg>${x}</span>`).join('')+'<span>O caule cresce com o daimoku</span>';
 const curto=s=>{const m=Math.floor(s/60);return m<60?m+'<i> min</i>':Math.floor(m/60)+'h'+(m%60?d2(m%60):'')};
 const pintaI=R=>{if(tela!='ini')return;const h=new Date(),hoje=dk(h),G=Object.values(tudo('g')).filter(x=>typeof x=='string'),nf=n=>n.toLocaleString('pt-BR'),sm=f=>Math.floor(R.reduce((a,x)=>a+(x.v.startsWith(f)?x.s:0),0)/60);
 $('hoje').textContent=h.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
 const mt=sm('');$('min').textContent=nf(mt);$('minr').textContent=mt==1?'minuto de daimoku':'minutos de daimoku';$('mins').textContent=`${nf(sm(hoje))} hoje, ${nf(sm(hoje.slice(0,7)))} neste mês`;
 const ds=[];for(let k=0;k<7;k++){const d=new Date(h.getFullYear(),h.getMonth(),h.getDate()-h.getDay()+k),c=dk(d);ds.push({c,d,g:G.filter(x=>x.startsWith(c)).length,s:R.reduce((a,x)=>a+(x.v.startsWith(c)?x.s:0),0)})}
+const nh=ds.find(x=>x.c==hoje).g;$('jafiz').disabled=nh>=LIM;$('jafiz').textContent=nh>=LIM?'Gongyos de hoje completos':'Registrar gongyo';$('volta').hidden=!nh;
 const mx=Math.max(3600,...ds.map(x=>x.s)),fr=(g,s)=>[g?g+(g==1?' gongyo':' gongyos'):'',s?dur(s)+' de daimoku':''].filter(Boolean).join(' e ');
 $('lago').innerHTML=ds.map((x,k)=>{const fut=x.c>hoje,y=150-16-96*x.s/mx,tem=x.g||x.s;
 return`<button data-k="${k}" aria-pressed="${diaS==x.c}" aria-label="${SEM[k]}, ${cm(x.d)}: ${fr(x.g,x.s)||(fut?'ainda não chegou':'sem registro')}" class="${x.c==hoje?'hj':fut?'fut':''}${abriu&&x.c==hoje?' abre':''}"><svg viewBox="0 0 48 172" aria-hidden="true"><path class="ond" d="M0 152q6-4 12 0t12 0 12 0 12 0M0 160q6-4 12 0t12 0 12 0 12 0M0 168q6-4 12 0t12 0 12 0 12 0"/>${tem?`<path class="cau" d="M24 152Q${k%2?20:28} ${(152+y)/2} 24 ${y}"/><g transform="translate(24 ${y}) scale(.155)"><g class="lot">${lotus(x.g)}</g></g>`:fut?'':'<ellipse class="fol" cx="24" cy="151" rx="11" ry="3.500"/>'}</svg><span>${SEM[k]}</span><small>${x.s?curto(x.s):'&nbsp;'}</small></button>`}).join('');
@@ -667,19 +672,23 @@ $('p-ant').onclick=()=>{per.o--;esc=null;pintaD()};$('p-prox').onclick=()=>{per.
 $('graf').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k){esc=esc==k?null:k;pintaD();$('graf').querySelector(`[data-k="${k}"]`).focus()}};
 
 // Dias anteriores: cada linha é um dia. Gongyo feito sem o app guarda só a data, sem hora.
-const linha=(d='',g='',m='')=>{const l=document.createElement('div');l.className='cad';l.innerHTML='<input type="date" aria-label="Dia"><input type="number" inputmode="numeric" min="0" max="20" step="1" aria-label="Gongyos"><input type="number" inputmode="numeric" min="0" max="1440" step="1" aria-label="Minutos de daimoku">';const i=l.children;i[0].value=d;i[0].max=dk(new Date());i[1].value=g;i[2].value=m;$('linhas').append(l);return l};
-$('jafiz').onclick=()=>{const v=dk(new Date()),a=[{id:novo('g'),m:v.slice(0,7),v,c:'g'}];diaS=null;abriu=true;varios(a);abriu=false;avisa('Gongyo de hoje registrado.',()=>varios(a.map(x=>({...x,v:null}))))};
+const linha=(d='',g='',m='')=>{const l=document.createElement('div');l.className='cad';l.innerHTML='<input type="date" aria-label="Dia"><input type="number" inputmode="numeric" min="0" max="2" step="1" aria-label="Gongyos"><input type="number" inputmode="numeric" min="0" max="1440" step="1" aria-label="Minutos de daimoku">';const i=l.children;i[0].value=d;i[0].max=dk(new Date());i[1].value=g;i[2].value=m;$('linhas').append(l);return l};
+const festeja=()=>{const d=dk(new Date());if(doDia(d).length!=LIM)return false;const s=todos().reduce((a,x)=>a+(x[2].startsWith(d)?x[3]:0),0);$('festa-f').innerHTML=lotus(2);$('festa-p').textContent='Você completou os dois gongyos de hoje'+(s>=60?' e fez '+dur(s)+' de daimoku.':'.');clearTimeout(tt);$('toast').hidden=true;$('festa').showModal();return true};
+// Retira o gongyo de hoje registrado por último (o id leva o momento do registro).
+$('volta').onclick=()=>{const g=tudo('g'),mo=k=>parseInt(k.slice(1,-4),36)||0,k=hojeG().sort((a,b)=>mo(a)-mo(b)).at(-1);if(!k)return pinta();const v=g[k];if(ult?.id==k)ult=null;muda(k,v.slice(0,7),null);avisa('Último gongyo retirado.',()=>{if(hojeG().length<LIM||v.slice(0,10)!=dk(new Date()))muda(k,v.slice(0,7),v)})};
+$('jafiz').onclick=()=>{if(hojeG().length>=LIM)return pinta();const v=dk(new Date()),a=[{id:novo('g'),m:v.slice(0,7),v,c:'g'}];diaS=null;abriu=true;varios(a);abriu=false;if(!festeja())avisa('Gongyo de hoje registrado.',()=>varios(a.map(x=>({...x,v:null}))))};
 const linhas=()=>[...$('linhas').children].map(l=>[...l.children].map(i=>i.value));
 const abreCad=r=>{$('linhas').textContent='';$('cad-e').hidden=true;(r||[[dk(new Date())]]).forEach(x=>linha(...x));$('cad').showModal()};
 $('cadf').oninput=()=>$('cad-e').hidden=true;
 $('mais1').onclick=()=>{$('cad-e').hidden=true;const u=linhas().at(-1)?.[0],h=dk(new Date());let d=h;if(u){const x=new Date(+u.slice(0,4),u.slice(5,7)-1,+u.slice(8,10)+1);if(dk(x)<h)d=dk(x)}linha(d).children[1].focus()};
-$('cadf').onsubmit=e=>{e.preventDefault();const h=dk(new Date()),a=[],erro=(x,i)=>{$('cad-e').textContent=x;$('cad-e').hidden=false;i.focus()};let g=0,s=0;
+$('cadf').onsubmit=e=>{e.preventDefault();const h=dk(new Date()),a=[],por={},erro=(x,i)=>{$('cad-e').textContent=x;$('cad-e').hidden=false;i.focus()};let g=0,s=0;
 for(const l of $('linhas').children){const[d,n,m]=l.children,N=+n.value,M=+m.value;
-if(n.validity.badInput||!Number.isInteger(N)||N<0||N>20)return erro('Em gongyos, use um número inteiro de 0 a 20.',n);if(m.validity.badInput||!Number.isInteger(M)||M<0||M>1440)return erro('Em daimoku, use minutos inteiros, até 1440 por dia.',m);
+if(n.validity.badInput||!Number.isInteger(N)||N<0||N>LIM)return erro('O limite é de dois gongyos por dia.',n);if(m.validity.badInput||!Number.isInteger(M)||M<0||M>1440)return erro('Em daimoku, use minutos inteiros, até 1440 por dia.',m);
 if(!N&&!M)continue;if(!d.value||d.value>h)return erro('Escolha hoje ou um dia que já passou.',d);
+if(N){const ja=doDia(d.value).length;por[d.value]=(por[d.value]||0)+N;if(ja+por[d.value]>LIM)return erro(`${dBR(d.value)} já tem ${ja+por[d.value]-N} ${ja+por[d.value]-N==1?'gongyo':'gongyos'}. O limite é de dois por dia.`,n)}
 const mes=d.value.slice(0,7);for(let k=0;k<N;k++)a.push({id:novo('g'),m:mes,v:d.value,c:'g'});if(M)a.push({id:novo('d'),m:mes,v:{v:d.value+'T12:00',s:M*60,o:'m'},c:'d'});g+=N;s+=M*60}
 if(!a.length)return erro('Preencha os gongyos ou os minutos de pelo menos um dia.',$('linhas').querySelector('input:nth-child(2)'));
-$('cad').close();varios(a);avisa([g&&g+(g==1?' gongyo':' gongyos'),s&&dur(s)+' de daimoku'].filter(Boolean).join(' e ')+' no seu histórico.',()=>varios(a.map(x=>({...x,v:null}))))};
+$('cad').close();varios(a);if(!(por[h]&&festeja()))avisa([g&&g+(g==1?' gongyo':' gongyos'),s&&dur(s)+' de daimoku'].filter(Boolean).join(' e ')+' no seu histórico.',()=>varios(a.map(x=>({...x,v:null}))))};
 
 // Histórico: PDF e planilha com todos os registros. Os dois podem ser lidos de volta; o PDF leva uma cópia dos dados dentro dele.
 // Linha de dados: [tipo g|d, id, data e hora, segundos, origem].
@@ -724,8 +733,9 @@ try{if(f.size<2e7){const b=new Uint8Array(await f.arrayBuffer());if(b[0]==37&&b[
 if(!Array.isArray(R))return arqR('Não encontrei dados da prática neste arquivo. Escolha o PDF ou a planilha salvos por este app.',1);
 const ok=R.map(x=>Array.isArray(x)?certo(x):null).filter(Boolean).sort((a,b)=>a[2]<b[2]?-1:1),ruins=R.length-ok.length,tem=new Set(),sig=new Map();for(const x of todos()){tem.add(x[0]+x[1]);const k=x[0]+x[2]+x[3];sig.set(k,(sig.get(k)||0)+1)}
 novos=ok.filter(x=>{if(x[1]){if(tem.has(x[0]+x[1]))return false;tem.add(x[0]+x[1]);return true}const k=x[0]+x[2]+x[3],n=sig.get(k)||0;if(n)sig.set(k,n-1);return!n});
+const pd={};let exc=0;novos=novos.filter(x=>{if(x[0]!='g')return true;const k=x[2].slice(0,10);pd[k]??=doDia(k).length;if(pd[k]>=LIM){exc++;return false}pd[k]++;return true});
 if(!ok.length)return arqR('O arquivo não tem nenhum registro que o app consiga ler.',1);
-arqR('O arquivo tem '+conta2(ok)+'.'+(novos.length==ok.length?'':novos.length?` ${ok.length-novos.length} já ${ok.length-novos.length==1?'está':'estão'} no app.`:' Tudo já está no app.')+(ruins?` ${ruins} ${ruins==1?'linha não pôde ser lida.':'linhas não puderam ser lidas.'}`:''));
+const rep=ok.length-novos.length-exc;arqR('O arquivo tem '+conta2(ok)+'.'+(rep==ok.length?' Tudo já está no app.':rep?` ${rep} já ${rep==1?'está':'estão'} no app.`:'')+(exc?` ${exc} ${exc==1?'gongyo passa':'gongyos passam'} do limite de dois por dia e não ${exc==1?'entra':'entram'}.`:'')+(ruins?` ${ruins} ${ruins==1?'linha não pôde ser lida.':'linhas não puderam ser lidas.'}`:''));
 $('arq-ok').hidden=!novos.length;$('arq-ok').textContent=novos.length==1?'Adicionar 1 registro':`Adicionar ${novos.length.toLocaleString('pt-BR')} registros`};
 $('arq-ok').onclick=()=>{const a=novos.map(([c,id,v,s,o])=>({id:id||novo(c),m:v.slice(0,7),c,v:c=='g'?v:{v,s,o}}));limpaArq();$('dos').close();varios(a);avisa(a.length==1?'1 registro adicionado.':a.length.toLocaleString('pt-BR')+' registros adicionados.',()=>varios(a.map(x=>({...x,v:null}))))};
 const abreDos=()=>{const R=todos();limpaArq();diz('');$('dos-r').textContent=R.length?conta2(R)+'.':'Ainda não há registros. Se você já tem um histórico salvo, importe abaixo.';$('d-pdf').disabled=$('d-csv').disabled=!R.length;$('dos').showModal()};
