@@ -6,7 +6,7 @@ módulo, que abre o app daquele módulo no claude.ai:
 - **Finanças** (`financas/index.html`)
 - **Jiu-jitsu**: Caderno de posições (artifact no claude.ai)
 - **Inglês**: Inglês do meu feed (artifact no claude.ai)
-- **Leitura** (`leitura/index.html`): ainda sem cartão na página inicial
+- **Leitura** (`leitura/index.html`)
 
 ## Finanças
 
