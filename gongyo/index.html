@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Livreto do gongyo</title>
+<meta name="claude:search" content="Livreto digital para recitar o gongyo: trechos dos capítulos Hōben e Juryō do Sutra do Lótus, com pronúncia e tradução em português linha a linha. A pessoa vira as páginas, esconde a tradução, muda o tamanho da letra, marca repetições, toca um sino e cronometra o daimoku. Ao concluir a última página, conta um gongyo e mostra o total na capa. Capa verde-água escura com uma flor de lótus rosa. Também: livro de orações budista, liturgia, sutra book.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2224);--ink:light-dark(#14282a,#f0f4f2);--soft:light-dark(#4d6264,#a9c0c0);--pond:#0d4248;--pink:light-dark(#b3205f,#ff9cc2);--line:light-dark(#d3dfde,#2b4648);--fs:23px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "EB Garamond",Georgia,serif;display:flex;flex-direction:column;overflow:hidden}
+button,select{font:inherit;font-size:16px;min-height:44px;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;padding:0 12px;cursor:pointer}
+option{color:#14282a;background:#fff}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+nav{display:flex;gap:8px;padding:8px 16px;background:var(--pond);color:#fff;flex:none;justify-content:center}
+nav button,nav select{border-color:#5c8a8e}
+nav select{flex:1;max-width:320px}
+nav button[aria-pressed=true]{background:#fff;color:#0d4248}
+#book{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#book::-webkit-scrollbar{display:none}
+.leaf{flex:0 0 100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:22px 20px 28px}
+.in{max-width:600px;margin:auto}
+h1{font-size:clamp(38px,9vw,52px);line-height:1.05;margin:0 0 10px;font-weight:600}
+h2{font-size:28px;line-height:1.1;margin:0 0 10px;font-weight:600}
+.cue{color:var(--pink);font-size:17px;margin:0 0 16px}
+.v{margin:0 0 .5em}
+.v b{display:block;font-weight:400;font-size:var(--fs);line-height:1.25}
+.v.s b{font-weight:600}
+.v i{display:block;font-style:normal;font-size:max(15px,calc(var(--fs)*.7));line-height:1.3;color:var(--soft)}
+.notr .v i{display:none}.notr .v{margin-bottom:.75em}
+.pr{font-size:var(--fs);line-height:1.4;margin:0 0 .8em}
+.nam{font-size:calc(var(--fs)*1.35);line-height:1.2;font-weight:600;margin:.4em 0 .7em}
+.rep,.go{display:inline-flex;align-items:center;gap:10px;border-color:var(--pink);color:var(--pink);margin-top:6px}
+.rep span{width:13px;height:13px;border-radius:50%;border:2px solid currentColor}
+.rep span.on{background:currentColor}
+#clock{font-size:64px;line-height:1.1;font-variant-numeric:tabular-nums;margin:16px 0 8px}
+.small{font-size:16px;color:var(--soft)}
+footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+footer>button{min-width:96px}
+.mid{display:flex;flex-direction:column;align-items:center;gap:2px}
+.sino{position:relative;border:0;padding:0;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.sino svg{display:block;width:92px;height:64px;overflow:visible}
+.big{margin:12px auto 18px}.big svg{width:230px;height:160px}.big em{display:block;font-style:normal;color:var(--pink);font-size:17px}
+.sino .m{transform-origin:112px 4px;transform:rotate(-14deg)}
+.sino .o{opacity:0;transform-origin:54px 34px}
+.hit .m{animation:m .45s ease-out}.hit .o{animation:o 1.6s ease-out}.hit .w{animation:w .5s linear}
+@keyframes m{25%{transform:rotate(4deg)}}
+@keyframes o{0%{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(1.35)}}
+@keyframes w{20%,60%{transform:translateX(-1.2px)}40%,80%{transform:translateX(1.2px)}}
+#n{font-size:16px;color:var(--soft);text-align:center}
+.cover{background:var(--pond);color:#fff;padding:0;display:flex;flex-direction:column}
+.cover svg{width:100%;flex:1 1 50%;min-height:200px;display:block}
+.cover div{padding:20px 24px 32px;max-width:640px;width:100%;margin:0 auto;font-size:18px}
+.cover p{margin:0}
+.cover .wid{display:flex;align-items:center;gap:16px;background:#fff;color:#14282a;border-radius:18px;padding:14px 18px;margin:0 0 18px;max-width:none}
+.wid b{font-size:56px;line-height:1;font-weight:600;color:#b3205f;font-variant-numeric:lining-nums tabular-nums}
+.wid span{display:block;line-height:1.3}.wid span+span{font-size:16px;color:#4d6264}
+.cover #reg{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.cover #reg[hidden]{display:none}
+#reg button{border-color:#5c8a8e}
+</style></head><body>
+<nav aria-label="Ferramentas">
+<select id="ir" aria-label="Ir para"></select>
+<button id="tr" aria-pressed="true">Tradução</button>
+<button id="menos" aria-label="Diminuir letra">A−</button><button id="mais" aria-label="Aumentar letra">A+</button>
+</nav>
+<main id="book" tabindex="0" aria-label="Páginas do livreto">
+<section class="leaf cover" data-t="Capa">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Flor de lótus sobre a água">
+<defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#f7b5cd"/><stop offset="1" stop-color="#1d6a70"/></linearGradient><linearGradient id="p" x2="0" y2="1"><stop stop-color="#e0558f"/><stop offset="1" stop-color="#ffe3ec"/></linearGradient><linearGradient id="q" x2="0" y2="1"><stop stop-color="#b93673"/><stop offset="1" stop-color="#f3a6c3"/></linearGradient></defs>
+<path fill="url(#a)" d="M0 0h400v190H0z"/><circle cx="200" cy="92" r="66" fill="#ffe9d6"/>
+<path fill="#0d4248" d="M0 186h400v114H0z"/>
+<path fill="#1f7467" d="M20 226a92 20 0 0 1 184 0 92 20 0 0 1-184 0zM210 246a88 18 0 0 1 176 0 88 18 0 0 1-176 0z"/>
+<ellipse cx="200" cy="222" rx="96" ry="15" fill="#08303a"/>
+<g fill="url(#q)"><path id="b" d="M200 216C150 170 158 110 200 70c42 40 50 100 0 146z" transform="rotate(-34 200 216)"/><path d="M200 216C150 170 158 110 200 70c42 40 50 100 0 146z" transform="rotate(34 200 216)"/><path d="M200 216C160 180 164 130 200 92c36 38 40 88 0 124z" transform="rotate(-66 200 216)"/><path d="M200 216C160 180 164 130 200 92c36 38 40 88 0 124z" transform="rotate(66 200 216)"/></g>
+<g fill="url(#p)"><path d="M200 218C146 172 156 104 200 58c44 46 54 114 0 160z"/><path d="M200 220C156 184 156 130 186 96c38 32 46 84 14 124z" transform="rotate(-24 200 220)"/><path d="M200 220C244 184 244 130 214 96c-38 32-46 84-14 124z" transform="rotate(24 200 220)"/><path d="M200 222C166 200 160 160 182 132c32 22 42 58 18 90z" transform="rotate(-54 200 222)"/><path d="M200 222C234 200 240 160 218 132c-32 22-42 58-18 90z" transform="rotate(54 200 222)"/></g>
+</svg>
+<div><h1>Livreto do gongyo</h1>
+<section class="wid" aria-label="Gongyos concluídos"><b id="tot">–</b><p><span id="rot">gongyos concluídos</span><span id="sub"></span></p></section>
+<p id="reg" hidden><span id="regt" role="status"></span><button id="desf">Desfazer</button></p>
+<p>Capítulos Hōben e Juryō do Sutra do Lótus, com tradução linha a linha. Deslize para virar a página.</p></div>
+</section>
+</main>
+<footer><button id="ant">Anterior</button><div class="mid"><button class="sino" id="sino" aria-label="Tocar o sino"></button><span id="n" aria-live="polite"></span></div><button id="prox">Próxima</button></footer>
+<script>
+{
+const S={
+5:`*Myō hō ren ge kyō.|Sutra do Lótus da Lei Maravilhosa
+*Hō ben pon. Dai ni.|Capítulo 2, "Meios Apropriados"
+Ni ji se son.|Naquele momento, o Honrado pelo Mundo
+Jū san mai.|do samádi, a meditação profunda,
+An jō ni ki.|levantou-se serenamente
+Gō shari hotsu.|e disse a Shariputra:
+Sho but-chi e.|"A sabedoria dos budas
+Jin jin mu ryō.|é infinitamente profunda e imensurável.
+Go chi e mon.|O portal dessa sabedoria
+Nan ge nan nyū.|é difícil de compreender e de adentrar.
+Is-sai shō mon.|Nenhum dos ouvintes da voz
+Hyaku shi butsu.|nem dos que despertam por si próprios`,
+6:`Sho fu nō chi.|é capaz de compreendê-la.
+Sho i sha ga.|Por que razão?
+Butsu zō shin gon.|Porque um buda esteve junto de
+Hyaku sen man noku.|centenas, milhares, milhões
+Mu shu sho butsu.|de incontáveis budas
+Jin gyō sho butsu.|e praticou por completo
+Mu ryō dō hō.|os imensuráveis ensinamentos deles.
+Yū myō shō jin.|Esforçou-se com coragem e dedicação,
+Myō shō fu mon.|e seu nome se espalhou por toda parte.
+Jō ju jin jin.|Realizou a Lei profunda
+Mi zō u hō.|e jamais conhecida antes,
+Zui gi sho setsu.|e a ensina conforme cada pessoa,`,
+7:`I shu nan ge.|mas sua intenção é difícil de compreender.
+Shari hotsu.|Shariputra,
+Go jū jō butsu i rai.|desde que atingi o estado de buda,
+Shu ju in nen.|por meio de várias causas e relações
+Shu ju hi yu.|e de várias parábolas,
+Kō en gon kyō.|expus amplamente os ensinamentos
+Mu shu hō ben.|e, com incontáveis meios apropriados,
+In dō shu jō.|conduzi os seres vivos,
+Ryō ri sho jaku.|levando-os a se libertar dos apegos.
+Sho i sha ga.|Por que razão?
+Nyo rai hō ben.|Porque os meios apropriados do Buda
+Chi ken hara mitsu.|e a perfeição da sabedoria,`,
+8:`Kai i gu soku.|ele já os possui plenamente.
+Shari hotsu.|Shariputra,
+Nyo rai chi ken.|a sabedoria do Buda
+Kō dai jin non.|é vasta e profunda.
+Mu ryō mu ge.|Sua compaixão é imensurável; sua eloquência, sem limites.
+Riki. Mu sho i.|Tem poderes, destemor,
+Zen jō.|concentração,
+Ge das-san mai.|libertação e samádis.
+Jin nyū mu sai.|Penetrou fundo no ilimitado
+Jō ju is-sai.|e realizou por completo
+Mi zō u hō.|uma Lei jamais conhecida antes.
+Shari hotsu.|Shariputra,`,
+9:`Nyo rai nō.|o Buda é capaz de
+Shu ju fun betsu.|fazer variadas distinções
+Gyō ses-sho hō.|e expor com habilidade os ensinamentos.
+Gon ji nyū nan.|Suas palavras são suaves e gentis
+Ek-ka shu shin.|e alegram o coração das pessoas.
+Shari hotsu.|Shariputra,
+Shu yō gon shi.|em essência:
+Mu ryō mu hen.|imensurável, ilimitada
+Mi zō u hō.|e inédita é a Lei
+Bus-shitsu jō ju.|que o Buda realizou por completo.
+Shi shari hotsu.|Basta, Shariputra,
+Fu shu bu setsu.|não é preciso dizer mais.`,
+10:`Sho i sha ga.|Por que razão?
+Bus-sho jō ju.|Porque o que o Buda realizou
+Dai ichi ke u.|é a Lei mais rara
+Nan ge shi hō.|e difícil de compreender.
+Yui butsu yo butsu.|Somente entre budas
+Nai nō ku jin.|se pode compreender plenamente
+Sho hō jis-sō.|o verdadeiro aspecto de todos os fenômenos.`,
+11:`!Sho i sho hō.|Isto é, todos os fenômenos têm:
+!Nyo ze sō.|aparência
+!Nyo ze shō.|natureza
+!Nyo ze tai.|entidade
+!Nyo ze riki.|poder
+!Nyo ze sa.|ação
+!Nyo ze in.|causa interna
+!Nyo ze en.|condição
+!Nyo ze ka.|efeito latente
+!Nyo ze hō.|efeito manifesto
+!Nyo ze hon mak-ku kyō tō.|e consistência do início ao fim."`,
+12:`*Myō hō ren ge kyō.|Sutra do Lótus da Lei Maravilhosa
+*Nyo rai ju ryō hon.|"A Duração da Vida do Buda"
+*Dai jū roku.|Capítulo 16
+Ji ga toku bur-rai.|"Desde que atingi o estado de buda,
+Sho kyō sho kos-shu.|as eras que se passaram
+Mu ryō hyaku sen man.|são imensuráveis, centenas, milhares, milhões
+Oku sai a sō gi.|de incontáveis eras.
+Jō sep-pō kyō ke.|Sem cessar ensinei a Lei, guiando
+Mu shu oku shu jō.|incontáveis milhões de seres
+Ryō nyū o butsu dō.|para que entrem no caminho do Buda.
+Ni rai mu ryō kō.|Desde então passaram eras sem medida.
+I do shu jō ko.|Para salvar os seres,`,
+13:`Hō ben gen ne han.|como meio apropriado, aparento entrar no nirvana,
+Ni jitsu fu metsu do.|mas na verdade não me extingo:
+Jō jū shi sep-pō.|estou sempre aqui, ensinando a Lei.
+Ga jō jū o shi.|Estou sempre aqui,
+I sho jin zū riki.|mas, com meus poderes,
+Ryō ten dō shu jō.|faço com que os seres confusos
+Sui gon ni fu ken.|não me vejam, embora eu esteja perto.
+Shu ken ga metsu do.|Quando todos me veem extinto,
+Kō ku yō shari.|fazem oferendas às minhas relíquias,
+Gen kai e ren bo.|enchem-se de saudade
+Ni shō katsu gō shin.|e têm sede de me encontrar.
+Shu jō ki shin buku.|Quando se tornam devotos,`,
+14:`Shichi jiki i nyū nan.|sinceros e de coração gentil,
+Is-shin yok-ken butsu.|e desejam de todo o coração ver o Buda,
+Fu ji shaku shin myō.|sem poupar a própria vida,
+Ji ga gyū shu sō.|então eu e a assembleia de monges
+Ku shutsu ryō ju sen.|aparecemos juntos no Pico da Águia.
+Ga ji go shu jō.|Digo então aos seres
+Jō zai shi fu metsu.|que estou sempre aqui e não me extingo;
+I hō ben rik-ko.|é pela força dos meios apropriados
+Gen u metsu fu metsu.|que pareço me extinguir ou não.
+Yo koku u shu jō.|Se em outras terras há seres
+Ku gyō shin gyō sha.|que têm respeito e fé sincera,
+Ga bu o hi chū.|também entre eles`,
+15:`I setsu mu jō hō.|ensino a Lei suprema.
+Nyo tō fu mon shi.|Vocês não ouviram isso
+Tan ni ga metsu do.|e por isso pensam que me extingui.
+Ga ken sho shu jō.|Vejo os seres vivos
+Motsu zai o ku kai.|mergulhados num mar de sofrimento.
+Ko fu i gen shin.|Por isso não me mostro,
+Ryō go shō katsu gō.|para que tenham sede de me ver.
+In go shin ren bo.|Quando o coração deles anseia por mim,
+Nai shutsu i sep-pō.|surjo e ensino a Lei.
+Jin zū riki nyo ze.|Assim são meus poderes.
+O a sō gi kō.|Por incontáveis eras
+Jō zai ryō ju sen.|estou sempre no Pico da Águia`,
+16:`Gyū yo sho jū sho.|e em muitos outros lugares.
+Shu jō ken kō jin.|Quando os seres veem o fim de uma era
+Dai ka sho shō ji.|e tudo arder num grande fogo,
+Ga shi do an non.|esta minha terra permanece segura e tranquila,
+Ten nin jō jū man.|sempre cheia de seres celestiais e humanos.
+On rin sho dō kaku.|Seus jardins, bosques e palácios
+Shu ju hō shō gon.|são adornados com muitas joias.
+Hō ju ta ke ka.|Árvores preciosas dão flores e frutos,
+Shu jō sho yū raku.|e ali os seres vivem felizes.
+Sho ten gyaku ten ku.|Os deuses tocam tambores celestes,
+Jō sas-shu gi gaku.|fazendo sempre música,
+U man da ra ke.|e flores de mandarava caem`,
+17:`San butsu gyū dai shu.|sobre o Buda e a grande multidão.
+Ga jō do fu ki.|Minha terra pura não é destruída,
+Ni shu ken shō jin.|mas as pessoas a veem queimar,
+U fu sho ku nō.|e tristeza, medo e sofrimento
+Nyo ze shitsu jū man.|a preenchem por toda parte.
+Ze sho zai shu jō.|Esses seres de faltas pesadas,
+I aku gō in nen.|por causa do seu mau carma,
+Ka a sō gi kō.|passam incontáveis eras
+Fu mon san bō myō.|sem ouvir o nome dos Três Tesouros.
+Sho u shu ku doku.|Mas os que praticam o bem
+Nyū wa shichi jiki sha.|e são gentis, pacíficos e sinceros
+Sok-kai ken ga shin.|todos me verão`,
+18:`Zai shi ni sep-pō.|aqui, ensinando a Lei.
+Waku ji i shi shu.|Às vezes, para essas pessoas,
+Setsu butsu ju mu ryō.|digo que a vida do Buda é imensurável.
+Ku nai ken bus-sha.|Aos que só o veem depois de muito tempo,
+I setsu butsu nan chi.|digo que é difícil encontrar o Buda.
+Ga chi riki nyo ze.|Tal é o poder da minha sabedoria:
+E kō shō mu ryō.|sua luz brilha sem limites.
+Ju myō mu shu kō.|Minha vida dura incontáveis eras,
+Ku shu gō sho toku.|fruto de uma longa prática.
+Nyo tō u chi sha.|Vocês, que têm sabedoria,
+Mot-to shi shō gi.|não tenham dúvidas sobre isso.
+Tō dan ryō yō jin.|Eliminem-nas para sempre,`,
+19:`Butsu go jip-pu ko.|pois as palavras do Buda são verdadeiras.
+Nyo i zen hō ben.|Como o médico que, com um bom meio,
+I ji ō shi ko.|para curar os filhos confusos,
+Jitsu zai ni gon shi.|diz que morreu, embora esteja vivo,
+Mu nō sek-ko mō.|e ninguém pode chamá-lo de mentiroso,
+Ga yaku i se bu.|eu também sou o pai deste mundo
+Ku sho ku gen sha.|e salvo os que sofrem.
+I bon bu ten dō.|Como as pessoas comuns estão confusas,
+Jitsu zai ni gon metsu.|digo que me extingo, embora esteja vivo.
+I jō ken ga ko.|Pois, se me vissem sempre,
+Ni shō kyō shi shin.|ficariam arrogantes e egoístas,
+Hō itsu jaku go yoku.|descuidadas e presas aos desejos,`,
+20:`Da o aku dō chū.|e cairiam nos maus caminhos.
+Ga jō chi shu jō.|Conheço sempre os seres:
+Gyō dō fu gyō dō.|quem pratica o caminho e quem não pratica.
+Zui ō sho ka do.|Conforme o que precisam para se salvar,
+I ses-shu ju hō.|ensino a eles de várias formas.
+Mai ji sa ze nen.|Penso constantemente:
+I ga ryō shu jō.|como posso fazer com que os seres
+Toku nyū mu jō dō.|entrem no caminho supremo
+Soku jō ju bus-shin.|e alcancem logo o estado de buda?"`};
+const nam='<p class="nam">Nam-myoho-renge-kyo</p>',
+bell=`<svg viewBox="0 0 120 80" aria-hidden="true"><ellipse class="o" cx="54" cy="34" rx="44" ry="15" fill="none" stroke="#d9a520" stroke-width="2.5"/><path fill="#a3245c" d="M20 66q34-9 68 0l5 9q-39 8-78 0z"/><g class="w"><path fill="#c08a1e" d="M14 32q0 37 40 37t40-37z"/><path fill="#e9bf55" d="M14 32q0 34 31 36Q26 58 27 34z"/><ellipse cx="54" cy="32" rx="40" ry="9" fill="#f2d27c"/><ellipse cx="54" cy="33" rx="34" ry="6.500" fill="#7a5410"/></g><g class="m"><path stroke="#8a4b25" stroke-width="5" stroke-linecap="round" d="M114 2 100 30"/><path stroke="#2f7d84" stroke-width="10" stroke-linecap="round" d="M105 20 99 32"/></g></svg>`,
+sino=`<button class="sino big">${bell}<em>Toque para bater o sino</em></button>`,
+rep='<button class="rep" aria-label="Marcar repetição"><span></span><span></span><span></span><em style="font-style:normal">Bata o sino ou toque aqui</em></button>';
+const P=[['Abertura',`<h2>Abertura</h2><p class="pr">De frente para o Gohonzon, toque o sino e recite três vezes:</p>${sino}${nam}${rep}<p class="pr" style="margin-top:1em">Faça o oferecimento às divindades celestiais e comece o capítulo Hōben.</p><p class="small">A página 4 do seu livreto apareceu cortada na foto. Confira nela a orientação completa.</p><p class="small">O traço sobre a vogal (ō, ū) indica som mais longo. As linhas com (*) são pronunciadas somente por quem lidera.</p>`]];
+for(const k in S){const n=+k,ls=S[k].split('\n').map(l=>{const m='*!'.includes(l[0])?l[0]:'',[a,b]=l.slice(m?1:0).split('|');return`<p class="v ${m?'s':''}"><b lang="ja-Latn">${m=='*'?'(*) ':''}${a}</b><i>${b}</i></p>`}).join('');
+P.push([n==5?'Capítulo Hōben':n==11?'Dez fatores (3 vezes)':n==12?'Capítulo Juryō (Jigage)':'',(n==11?'<p class="cue">Recite esta página três vezes.</p>':'')+ls+(n==11?rep+'<p class="cue" style="margin-top:16px">Depois da terceira vez, toque o sino e siga para o Juryō.</p>':n==20?'<p class="cue" style="margin-top:16px">Toque o sino e recite o daimoku continuamente.</p>':''),n==10?'p. 10':n==11?'p. 10 e 11':'p. '+n])}
+P.push(['Daimoku',`<h2>Daimoku</h2><p class="pr">Recite continuamente:</p>${nam}<div id="clock">00:00</div><button class="go" id="go">Iniciar tempo</button> <button id="zero">Zerar</button><p class="pr" style="margin-top:1.2em">Ao terminar, toque o sino e recite três vezes:</p>${sino}${nam}${rep}`,'p. 20 e 21'],
+['Gratidão ao Gohonzon',`<h2>Gratidão ao Gohonzon</h2><p class="cue">Ofereça mentalmente</p><p class="pr">Devoto-me com gratidão ao Gohonzon do Nam-myoho-renge-kyo, a essência do Sutra do Lótus.</p><p class="pr">Devoto-me com gratidão a Nichiren Daishonin, o Buda dos Últimos Dias da Lei.</p><p class="pr">Devoto-me com gratidão a Nikko Shonin.</p><p class="cue">(*) Recite três vezes</p>${nam}${rep}`,'p. 21 e 22'],
+['Gratidão aos presidentes',`<h2>Gratidão aos três primeiros presidentes</h2><p class="cue">Ofereça mentalmente</p><p class="pr">Manifesto gratidão à virtude da dedicação abnegada em propagar a Lei, do primeiro presidente da Soka Gakkai, Tsunesaburo Makiguchi, do segundo presidente, Josei Toda, e do terceiro presidente, Daisaku Ikeda, reverenciando-os como eternos mestres do kosen-rufu.</p><p class="cue">(*) Recite três vezes</p>${nam}${rep}`,'p. 22'],
+['Kosen-rufu e falecidos',`<h2>Realização do kosen-rufu e em memória dos falecidos</h2><p class="cue">Ofereça mentalmente</p><p class="pr">Oro pela concretização do grande desejo do kosen-rufu mundial e pela eterna prosperidade da Soka Gakkai Internacional.</p><p class="pr">Oro pela minha revolução humana, pela transformação do meu destino e pela realização dos meus objetivos.</p><p class="cue">Ofereça orações pelos objetivos pessoais.</p><p class="pr">Oro em memória de meus parentes, amigos e de todos os membros falecidos.</p><p class="cue">Ofereça orações aos falecidos tocando o sino continuamente.</p>${sino.replace('big"','big" data-livre')}<p class="cue">(*) Recite três vezes</p>${nam}${rep}`,'p. 23 e 24'],
+['Encerramento',`<h2>Encerramento</h2><p class="cue">Por fim, ofereça mentalmente</p><p class="pr">Oro pela paz mundial e felicidade de todas as pessoas.</p><p class="cue">Toque o sino e conclua o gongyo recitando três vezes</p>${sino}${nam}${rep}<p class="cue" id="fim" role="status" style="margin-top:16px"></p><p class="small" style="margin-top:2em">Pronúncia e orações conforme o seu livreto da Soka Gakkai. A tradução do sutra é livre, feita para estudo, e não é a oficial.</p>`,'p. 24']);
+const $=i=>document.getElementById(i),book=$('book'),root=document.documentElement;
+book.insertAdjacentHTML('beforeend',P.map(p=>`<section class="leaf"><div class="in">${p[1]}</div></section>`).join(''));
+const L=[...book.children],T=[['Capa'],...P];
+$('ir').innerHTML=T.map((p,i)=>p[0]?`<option value="${i}">${p[0]}</option>`:'').join('');
+let cur=0;
+// Contador. Cada gongyo tem um id e fica no documento do seu mês: {g:{id:"2027-01-01T07:10"}}; null = desfeito.
+// "pend" guarda no aparelho o que ainda não chegou na nuvem; "visto" é a última cópia conhecida da nuvem.
+const ler=(k)=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}},grava=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let feito=false,ult=null,visto=ler('gongyo-visto'),pend=ler('gongyo-pend'),col=null,indo=false,falhou=false;
+const d2=x=>String(x).padStart(2,'0'),agora=()=>{const d=new Date();return`${d.getFullYear()}-${d2(d.getMonth()+1)}-${d2(d.getDate())}T${d2(d.getHours())}:${d2(d.getMinutes())}`};
+const pinta=()=>{const g={...visto};for(const k in pend)g[k]=pend[k].v;
+const v=Object.values(g).filter(x=>typeof x=='string'),h=agora(),q=n=>v.filter(x=>x.slice(0,n)==h.slice(0,n)).length;
+$('tot').textContent=v.length;$('rot').textContent=v.length==1?'gongyo concluído':'gongyos concluídos';
+$('sub').textContent=`Hoje: ${q(10)} · Este mês: ${q(7)}`+(falhou&&Object.keys(pend).length?' · Guardado só neste aparelho por enquanto':'');
+$('reg').hidden=!ult;if(ult)$('regt').textContent=`Gongyo das ${ult.v.slice(11)} registrado.`;
+$('fim').textContent=feito&&ult?'Gongyo registrado. Toque em Concluir para voltar à capa.':''};
+const muda=(id,m,v)=>{pend[id]={m,v};grava('gongyo-pend',pend);pinta();envia()};
+const registra=()=>{if(feito)return;feito=true;const v=agora(),id='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);ult={id,v};muda(id,v.slice(0,7),v)};
+const envia=async()=>{if(!col||indo)return;indo=true;
+try{let ids;while((ids=Object.keys(pend)).length){const m=pend[ids[0]].m,g={};for(const k of ids)if(pend[k].m==m)g[k]=pend[k].v;
+const doc=col.doc(m);
+try{await doc.update({g})}catch(e){if(e?.code!='invalid_argument')throw e;const s=await doc.get();if(s.exists||s.metadata.fromCache)throw e;await doc.set({g})}
+for(const k in g){visto[k]=g[k];if(pend[k].v===g[k])delete pend[k]}
+grava('gongyo-visto',visto);grava('gongyo-pend',pend)}falhou=false}catch{falhou=true}
+indo=false;pinta()};
+const liga=async()=>{let db,user,id;try{[db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);id=await user?.id()}catch{}
+if(!db||!id){falhou=true;pinta();return}
+col=db.collection('data/users/'+id);
+col.onSnapshot(s=>{const g={};s.docs.forEach(d=>Object.assign(g,d.data().g));if(s.metadata.fromCache&&!s.docs.length)return;visto=g;grava('gongyo-visto',g);pinta()},()=>{falhou=true;pinta()});
+envia()};
+addEventListener('online',()=>envia());setInterval(()=>{if(falhou)envia()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){pinta();envia()}});
+const show=()=>{$('n').textContent=cur?`${cur} de ${P.length}`+(T[cur][2]?` (${T[cur][2]})`:''):'';
+let s=cur;while(!T[s][0])s--;$('ir').value=s;$('ant').disabled=!cur;
+$('ant').style.opacity=cur?1:.35;$('prox').textContent=cur==L.length-1?'Concluir':cur?'Próxima':'Começar';if(cur&&cur<L.length-1&&ult){ult=null;pinta()}if(cur<2&&feito){feito=false;zera()}};
+const go=(i,b)=>{i=Math.max(0,Math.min(L.length-1,i));if(i!=cur)L[i].scrollTop=0;cur=i;book.scrollTo({left:i*book.clientWidth,behavior:b||(matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth')});show()};
+let st;book.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(book.scrollLeft/book.clientWidth);if(i!=cur){cur=i;show()}limpa()},90)});
+const ro=new ResizeObserver(()=>{book.scrollLeft=cur*book.clientWidth});ro.observe(book);
+const limpa=()=>{if(!cur)zera()};
+$('ant').onclick=()=>go(cur-1);$('prox').onclick=()=>{if(cur==L.length-1){registra();go(0)}else go(cur+1)};$('desf').onclick=()=>{const u=ult;ult=null;if(u)muda(u.id,u.v.slice(0,7),null)};$('ir').onchange=e=>go(+e.target.value,'auto');
+addEventListener('keydown',e=>{if(e.target.tagName=='SELECT')return;const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(cur+d)}});
+let o={fs:23,tr:true};try{o={...o,...JSON.parse(localStorage.getItem('gongyo')||'{}')}}catch{}
+const opt=()=>{root.style.setProperty('--fs',o.fs+'px');root.classList.toggle('notr',!o.tr);$('tr').setAttribute('aria-pressed',o.tr);try{localStorage.setItem('gongyo',JSON.stringify(o))}catch{}};
+$('tr').onclick=()=>{o.tr=!o.tr;opt()};$('mais').onclick=()=>{o.fs=Math.min(39,o.fs+2);opt()};$('menos').onclick=()=>{o.fs=Math.max(17,o.fs-2);opt()};
+const conta=(b,n)=>{if(n==3&&b.closest('.leaf')==L[L.length-1])registra();[...b.querySelectorAll('span')].forEach((x,i)=>x.className=i<n?'on':'');b.dataset.n=n;b.lastChild.textContent=n==3?'Três vezes, completo':n?`${n} de 3`:'Bata o sino ou toque aqui'};
+const bate=(b,n)=>{b.dataset.n=n;b.querySelector('em').textContent=n?n+(n==1?' batida':' batidas'):'Toque para bater o sino'};
+const zera=()=>{book.querySelectorAll('.rep').forEach(b=>conta(b,0));book.querySelectorAll('.big').forEach(b=>bate(b,0))};
+book.addEventListener('click',e=>{const b=e.target.closest('.rep');if(b){const n=+b.dataset.n||0;conta(b,n==3?0:n+1)}});
+$('sino').innerHTML=bell;
+let A;
+const toca=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+if(!A){try{navigator.audioSession.type='playback'}catch{}A=new C();A.out=A.createDynamicsCompressor();A.out.connect(A.destination)}
+if(A.state!='running')A.resume().catch(()=>{});
+const t=A.currentTime+.01;
+for(const[f,v,d]of[[430,.3,8],[431.6,.2,8],[1165,.16,5],[1168,.08,5],[2190,.07,2.6],[3460,.035,1.2],[4900,.02,.5]]){const a=A.createOscillator(),g=A.createGain();a.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);a.connect(g).connect(A.out);a.start(t);a.stop(t+d)}};
+document.addEventListener('click',e=>{const b=e.target.closest('.sino');if(!b)return;try{toca()}catch{}
+const livre=b.hasAttribute('data-livre'),g=b.id?L[cur].querySelector('.big:not([data-livre])'):b,c=livre?null:L[cur].querySelector('.rep');
+if(g)bate(g,(+g.dataset.n||0)+1);if(c)conta(c,Math.min(3,(+c.dataset.n||0)+1));
+b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')});
+let ac=0,t0=0;const el=()=>ac+(t0?Date.now()-t0:0),tick=()=>{const s=Math.floor(el()/1000),f=x=>String(x).padStart(2,'0');$('clock').textContent=(s>=3600?Math.floor(s/3600)+':':'')+f(Math.floor(s/60)%60)+':'+f(s%60)};
+setInterval(tick,500);
+$('go').onclick=()=>{if(t0){ac=el();t0=0}else t0=Date.now();$('go').textContent=t0?'Pausar':'Continuar';tick()};
+$('zero').onclick=()=>{ac=0;t0=0;$('go').textContent='Iniciar tempo';tick()};
+opt();show();pinta();liga();
+}
+</script></body></html>
