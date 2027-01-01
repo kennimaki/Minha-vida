@@ -20,6 +20,8 @@ apenas avisa que precisa ser usada por lá.
 ## Diário
 
 Uma página por dia, a partir de 1º de janeiro de 2027: texto, humor, o que teve no dia e fotos.
-O mês aparece como pads que acendem nos dias escritos e podem ser tocados como música.
+O mês é uma lagoa ilustrada que muda com a hora: cada dia escrito vira um lótus na cor do humor
+e dá para ouvir o mês como música. O painel tem pergunta do dia, sequência, curva de humor,
+cartas para o futuro, fotos e o ano.
 Roda em https://claude.ai/artifact/CTzbqe6KaQbTi8CNnvtNGq e salva cada dia em
-`data/users/<id>/lists/dias/<AAAA-MM-DD>`.
+`data/users/<id>/lists/dias/<AAAA-MM-DD>`; as cartas ficam em `data/users/<id>/lists/cartas`.
