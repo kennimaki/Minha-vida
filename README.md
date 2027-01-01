@@ -4,6 +4,7 @@ App pessoal dividido em módulos. A página inicial (`index.html`) tem um cartã
 módulo, que abre o app daquele módulo no claude.ai:
 
 - **Finanças** (`financas/index.html`)
+- **Diário** (`diario/index.html`)
 - **Jiu-jitsu**: Caderno de posições (artifact no claude.ai)
 - **Inglês**: Inglês do meu feed (artifact no claude.ai)
 
@@ -15,3 +16,10 @@ fatura do cartão com teto, contas fixas e metas.
 A página (`financas/index.html`) roda como artifact no claude.ai, onde os dados ficam salvos
 na nuvem e sincronizam entre celular e computador. Aberta fora do claude.ai, ela
 apenas avisa que precisa ser usada por lá.
+
+## Diário
+
+Uma página por dia, a partir de 1º de janeiro de 2027: texto, humor, o que teve no dia e fotos.
+O mês aparece como pads que acendem nos dias escritos e podem ser tocados como música.
+Roda em https://claude.ai/artifact/CTzbqe6KaQbTi8CNnvtNGq e salva cada dia em
+`data/users/<id>/lists/dias/<AAAA-MM-DD>`.
