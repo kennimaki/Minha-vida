@@ -52,3 +52,6 @@ mesmo lugar quando o gongyo é concluído. No documento do mês, `g` guarda os g
 As páginas viram como as de um livreto, seguindo o dedo, e o texto do sutra é dividido em folhas que cabem
 na tela. O sino só aparece onde o livreto pede: abertura, fim dos dez fatores, fim do Juryō, fim do
 daimoku, em memória dos falecidos e encerramento. Estudos de visual em `gongyo/estudos/`.
+
+O botão **Tema** escolhe entre Sutra iluminado, Papel e tinta, Gravura japonesa e Lagoa. Cada tema é um bloco
+de variáveis CSS em `[data-tema=...]`; a escolha fica em `data/users/<id>/tema` e no aparelho.
