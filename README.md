@@ -1,11 +1,32 @@
 # Minha vida
 
-App pessoal dividido em módulos. A página inicial (`index.html`) tem um cartão para cada
-módulo, que abre o app daquele módulo no claude.ai:
+Painel pessoal com widgets. A página inicial (`index.html`) roda como artifact no claude.ai e tem:
 
-- **Finanças** (`financas/index.html`)
-- **Jiu-jitsu**: Caderno de posições (artifact no claude.ai)
-- **Inglês**: Inglês do meu feed (artifact no claude.ai)
+- **Agenda**: semana e linha do tempo do dia, lidas ao vivo do Google Agenda de quem abre a
+  página (conector "Google Calendar", ferramentas `list_events` e `create_event`). O botão `+`
+  cria um evento na agenda principal.
+- **Tarefas do Duet**: somente leitura. Uma página não consegue ler as tarefas do Claude Duet
+  direto; quem as grava no banco do artifact é o próprio Duet (formato abaixo).
+- **Módulos**: atalhos para os outros apps, como Finanças (`financas/index.html`), Jiu-jitsu,
+  Inglês, Trompete, Bateria, Receitas e Gongyo (`gongyo/index.html`).
+
+Nenhum dado pessoal fica neste repositório: os eventos vêm do conector e as tarefas, do banco.
+
+### Formato das tarefas do Duet
+
+Um único documento, `duet/atual`, sempre substituído por inteiro:
+
+```json
+{
+  "syncedAt": "data e hora da leitura, ISO 8601 com fuso",
+  "tasks": [{"id": "", "title": "", "section": "now | waiting | later", "due": "AAAA-MM-DD ou vazio",
+             "project": "", "done": false, "proposed_done": false, "url": "https://..."}],
+  "suggestions": [{"id": "", "title": "", "why": "", "project": ""}]
+}
+```
+
+`proposed_done` marca o que o Duet acha que terminou e espera confirmação. Se `syncedAt` tiver
+mais de um dia, o widget avisa que a lista está velha.
 
 ## Finanças
 
