@@ -57,3 +57,8 @@ daimoku, em memória dos falecidos e encerramento. Estudos de visual em `gongyo/
 
 O botão **Tema** escolhe entre Sutra iluminado, Papel e tinta, Gravura japonesa, Glicínia e Lagoa. Cada tema é um bloco
 de variáveis CSS em `[data-tema=...]`; a escolha fica em `data/users/<id>/tema` e no aparelho.
+
+**Passar do caderno** soma vários dias de uma vez (gongyos e minutos de daimoku); o botão **Já fiz sem o app**
+soma um no dia de hoje. Nos dois casos o gongyo guarda só a data, sem hora.
+**Dossiê** salva todos os registros em PDF ou planilha (CSV com `;`) e lê os dois de volta sem repetir registros. O PDF
+leva uma cópia dos dados em um objeto próprio (`MINHA-PRATICA:<base64>:FIM`). Usa a capacidade `downloads` do artifact.
