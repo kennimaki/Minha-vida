@@ -48,3 +48,7 @@ A aba **Daimoku** tem cronômetro, sino e uma flor de lótus com 300 pedaços de
 que se pinta com o tempo somado, além de barras por semana, mês e ano. O cronômetro do livreto soma no
 mesmo lugar quando o gongyo é concluído. No documento do mês, `g` guarda os gongyos e `d` os daimokus
 (`{v: data e hora, s: segundos, o: g | t | m}`); `null` marca um registro desfeito.
+
+As páginas viram como as de um livreto, seguindo o dedo, e o texto do sutra é dividido em folhas que cabem
+na tela. O sino só aparece onde o livreto pede: abertura, fim dos dez fatores, fim do Juryō, fim do
+daimoku, em memória dos falecidos e encerramento. Estudos de visual em `gongyo/estudos/`.
