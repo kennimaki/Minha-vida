@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Livreto do gongyo</title>
-<meta name="claude:search" content="Livreto digital para recitar o gongyo: trechos dos capítulos Hōben e Juryō do Sutra do Lótus, com pronúncia e tradução em português linha a linha. A pessoa vira as páginas, esconde a tradução, muda o tamanho da letra, marca repetições, toca um sino e cronometra o daimoku. Ao concluir a última página, conta um gongyo e mostra o total na capa. Capa verde-água escura com uma flor de lótus rosa. Também: livro de orações budista, liturgia, sutra book.">
+<meta name="claude:search" content="Livreto digital para recitar o gongyo: trechos dos capítulos Hōben e Juryō do Sutra do Lótus, com pronúncia e tradução em português linha a linha, sino e contador de gongyos na capa. A aba Daimoku tem cronômetro e um gráfico em forma de flor de lótus vista de cima, que se pinta a cada 20 minutos, além de barras por semana, mês e ano. Verde-lagoa, rosa e latão. Também: livro de orações budista, sutra book, gráfico de daimoku.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@700&text=%E5%A6%99%E6%B3%95%E8%93%AE%E8%8F%AF%E7%B5%8C&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2224);--ink:light-dark(#14282a,#f0f4f2);--soft:light-dark(#4d6264,#a9c0c0);--pond:#0d4248;--pink:light-dark(#b3205f,#ff9cc2);--line:light-dark(#d3dfde,#2b4648);--fs:23px}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2224);--ink:light-dark(#14282a,#f0f4f2);--soft:light-dark(#4d6264,#a9c0c0);--pond:#0d4248;--pink:light-dark(#b3205f,#ff9cc2);--line:light-dark(#d3dfde,#2b4648);--mist:light-dark(#eaf3f1,#12302f);--brass:#ecc35c;--serif:Alegreya,Georgia,serif;--sans:"Alegreya Sans",system-ui,sans-serif;--fs:23px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "EB Garamond",Georgia,serif;display:flex;flex-direction:column;overflow:hidden}
-button,select{font:inherit;font-size:16px;min-height:44px;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;padding:0 12px;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 var(--serif);font-variant-numeric:lining-nums;display:flex;flex-direction:column;overflow:hidden}
+button,select,input{font:500 17px/1.2 var(--sans);min-height:44px;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;padding:0 12px;cursor:pointer}
 option{color:#14282a;background:#fff}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -20,23 +21,25 @@ nav select{flex:1;max-width:320px}
 nav button[aria-pressed=true]{background:#fff;color:#0d4248}
 #book{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 #book::-webkit-scrollbar{display:none}
+[hidden]{display:none!important}
 .leaf{flex:0 0 100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:22px 20px 28px}
 .in{max-width:600px;margin:auto}
 h1{font-size:clamp(38px,9vw,52px);line-height:1.05;margin:0 0 10px;font-weight:600}
 h2{font-size:28px;line-height:1.1;margin:0 0 10px;font-weight:600}
-.cue{color:var(--pink);font-size:17px;margin:0 0 16px}
+.cue{color:var(--pink);font:500 18px/1.35 var(--sans);margin:0 0 16px}
 .v{margin:0 0 .5em}
 .v b{display:block;font-weight:400;font-size:var(--fs);line-height:1.25}
 .v.s b{font-weight:600}
-.v i{display:block;font-style:normal;font-size:max(15px,calc(var(--fs)*.7));line-height:1.3;color:var(--soft)}
+.v i{display:block;font-style:normal;font-family:var(--sans);font-size:max(16px,calc(var(--fs)*.74));line-height:1.3;color:var(--soft)}
 .notr .v i{display:none}.notr .v{margin-bottom:.75em}
 .pr{font-size:var(--fs);line-height:1.4;margin:0 0 .8em}
 .nam{font-size:calc(var(--fs)*1.35);line-height:1.2;font-weight:600;margin:.4em 0 .7em}
 .rep,.go{display:inline-flex;align-items:center;gap:10px;border-color:var(--pink);color:var(--pink);margin-top:6px}
 .rep span{width:13px;height:13px;border-radius:50%;border:2px solid currentColor}
 .rep span.on{background:currentColor}
-#clock{font-size:64px;line-height:1.1;font-variant-numeric:tabular-nums;margin:16px 0 8px}
-.small{font-size:16px;color:var(--soft)}
+#clock{font:500 64px/1.1 var(--sans);font-variant-numeric:tabular-nums lining-nums;margin:16px 0 8px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}.ctl .go{margin:0}
+.small{font-family:var(--sans);font-size:16px;color:var(--soft)}
 footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 footer>button{min-width:96px}
 .mid{display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -49,18 +52,74 @@ footer>button{min-width:96px}
 @keyframes m{25%{transform:rotate(4deg)}}
 @keyframes o{0%{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(1.35)}}
 @keyframes w{20%,60%{transform:translateX(-1.2px)}40%,80%{transform:translateX(1.2px)}}
-#n{font-size:16px;color:var(--soft);text-align:center}
-.cover{background:var(--pond);color:#fff;padding:0;display:flex;flex-direction:column}
-.cover svg{width:100%;flex:1 1 50%;min-height:200px;display:block}
-.cover div{padding:20px 24px 32px;max-width:640px;width:100%;margin:0 auto;font-size:18px}
-.cover p{margin:0}
-.cover .wid{display:flex;align-items:center;gap:16px;background:#fff;color:#14282a;border-radius:18px;padding:14px 18px;margin:0 0 18px;max-width:none}
-.wid b{font-size:56px;line-height:1;font-weight:600;color:#b3205f;font-variant-numeric:lining-nums tabular-nums}
+#n{font-family:var(--sans);font-size:16px;color:var(--soft);text-align:center}
+.cover{background:var(--pond);color:#fff;padding:0;display:flex;flex-direction:column;position:relative}
+.cover>svg{width:100%;flex:1 1 46%;min-height:210px;display:block}
+.slip{position:absolute;top:0;left:20px;width:54px;padding:26px 0 16px;background:#fff;color:#14282a;border:solid #b3205f;border-width:0 3px 3px;display:flex;justify-content:center;font:700 30px/1 "Kaisei Opti","Hiragino Mincho ProN","Noto Serif CJK JP",serif;writing-mode:vertical-rl;align-items:center;letter-spacing:.06em}
+.capa{padding:20px 20px 24px;max-width:600px;width:100%;margin:0 auto;font:18px/1.4 var(--sans)}
+.capa h1{font-family:var(--serif)}
+.capa p{margin:0}
+.wid{display:flex;align-items:center;gap:16px;background:#fff;color:#14282a;border-radius:4px 22px 4px 22px;padding:14px 18px;margin:0 0 14px}
+.wid b{font-size:58px;line-height:1;font-weight:700;color:#b3205f;font-variant-numeric:lining-nums}
 .wid span{display:block;line-height:1.3}.wid span+span{font-size:16px;color:#4d6264}
-.cover #reg{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.cover #reg[hidden]{display:none}
-#reg button{border-color:#5c8a8e}
+.linha{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px!important}
+.cover button,.topo button{border-color:#5c8a8e;color:#fff}
+.chips{display:flex;gap:8px;margin:8px 0 16px}.chips button{flex:1;max-width:72px;padding:0}
+.abas button{flex:1;max-width:220px;border-color:transparent;font-size:18px}
+.abas button[aria-current=true]{background:#fff;color:#0d4248}
+#dai{flex:1;min-height:0;overflow-y:auto;font-family:var(--sans)}
+.topo{background:var(--pond);color:#fff;padding:12px 20px 24px;display:flex;flex-direction:column;align-items:center}
+.flor{position:relative;width:min(100%,400px,54vh);min-width:min(100%,290px);aspect-ratio:1}
+.flor svg{display:block;width:100%;height:100%}
+.flor path{fill:#1d6066;stroke:#0d4248;stroke-width:.55;transition:fill .7s}
+.flor path.on{fill:var(--c)}.flor path.ag{fill:var(--brass);transition:none}
+.flor circle{fill:#0a353a}
+.meio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-weight:500;font-size:clamp(34px,10.500vw,46px);line-height:1;font-variant-numeric:tabular-nums lining-nums}
+.meio.h{font-size:clamp(26px,8vw,34px)}
+.topo .ctl{justify-content:center;margin:12px 0 0;min-height:48px;align-items:center}
+.topo .ctl .go{background:#fff;color:#0d4248;border-color:#fff;padding:0 22px;min-height:48px;font-weight:700}
+.topo .big{margin:0 4px 0 0}.topo .big svg{width:84px;height:58px}
+.topo .big em{display:none}
+.soma{font-size:30px;font-weight:700;line-height:1.15;margin:16px 0 4px;text-align:center}
+.nota{margin:0;text-align:center;max-width:34em;color:#c9dedd;text-wrap:balance}
+.dados{padding:24px 20px 110px;max-width:640px;margin:0 auto;width:100%}
+.dados h2{font-family:var(--serif);font-size:26px;margin:0 0 12px}
+.seg{display:flex;gap:4px;background:var(--mist);border-radius:10px;padding:4px;margin:0 0 16px}
+.seg button{flex:1;border:0;padding:0 6px}.seg button[aria-pressed=true]{background:var(--bg);color:var(--pink);font-weight:700}
+.per{display:flex;align-items:center;gap:8px}.per p{flex:1;margin:0;line-height:1.25}.per strong{display:block;font-size:26px}
+.per span{color:var(--soft)}.per button{width:44px;padding:0;flex:none}.per button:disabled{opacity:.35}
+.per svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+.graf{position:relative;height:236px;margin:34px 0 26px;padding-left:52px}
+.gr{position:absolute;left:52px;right:0;border-top:1px solid var(--line)}
+.gr span{position:absolute;right:100%;margin-right:8px;top:-10px;font-size:14px;line-height:20px;color:var(--soft);white-space:nowrap}
+.bars{position:relative;height:200px;display:flex}
+.bars button{flex:1 1 0;min-height:0;height:100%;border:0;border-radius:0;padding:0 1px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.bars i{display:block;width:100%;max-width:26px;background:var(--pink);border-radius:4px 4px 0 0}
+.bars small{position:absolute;top:calc(100% + 6px);font-size:14px;line-height:20px;color:var(--soft);white-space:nowrap}
+.bars .hj small{color:var(--ink);font-weight:700}
+.bars em{position:absolute;bottom:calc(var(--h) + 5px);font-style:normal;font-size:15px;line-height:20px;white-space:nowrap;opacity:0;pointer-events:none;z-index:1;background:var(--bg);color:var(--ink);padding:0 4px;border-radius:4px}
+.bars .mx em,.bars button:is(:hover,:focus-visible,[aria-pressed=true]) em{opacity:1}
+.bars:has(button:is(:hover,:focus-visible,[aria-pressed=true])) .mx:not(:hover,:focus-visible,[aria-pressed=true]) em{opacity:0}
+.bars .ini em{left:0}.bars .fin em{right:0}
+.lista{list-style:none;margin:0 0 28px;padding:0}
+.lista li{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:6px 0}
+.lista span{flex:1;line-height:1.3}.lista span small{display:block;font-size:15px;color:var(--soft)}
+.lista button{border:0;color:var(--soft)}
+#form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:var(--mist);border-radius:4px 22px 4px 22px;padding:16px}
+#form h3{flex:1 0 100%;margin:0;font:700 18px/1.3 var(--sans)}
+#form label{flex:1 1 120px;font-size:16px;color:var(--soft)}
+#form input{display:block;width:100%;margin-top:4px;background:var(--bg);color:var(--ink);font-size:17px}
+#form button{background:var(--pink);border-color:var(--pink);color:light-dark(#fff,#14282a);font-weight:700;flex:1 1 100px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:#fff;color:#14282a;border:2px solid #b3205f;border-radius:4px 16px 4px 16px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:12px;font:500 17px/1.3 var(--sans);z-index:9;min-height:56px}
+#toast button{border:0;color:#b3205f;font-weight:700}
+body.gong #toast{bottom:auto;top:68px}
+@media(max-width:460px){.ano button:nth-child(even) small{display:none}}
+@media(min-width:860px){
+.cover:not([hidden]){display:grid;grid-template-columns:1fr 1fr;align-items:center}.cover>svg{height:100%;min-height:0}.capa{padding:32px 48px}.slip{left:40px;width:66px;font-size:38px}
+#dai{display:grid;grid-template-columns:1fr 1fr;overflow:hidden}#dai>div{overflow-y:auto}.topo{justify-content:safe center}.dados{padding-top:36px}}
 </style></head><body>
-<nav aria-label="Ferramentas">
+<nav class="abas" id="abas" aria-label="Abas"><button id="a-g" aria-current="true">Gongyo</button><button id="a-d">Daimoku</button></nav>
+<nav id="fer" aria-label="Ferramentas" hidden>
 <select id="ir" aria-label="Ir para"></select>
 <button id="tr" aria-pressed="true">Tradução</button>
 <button id="menos" aria-label="Diminuir letra">A−</button><button id="mais" aria-label="Aumentar letra">A+</button>
@@ -76,12 +135,30 @@ footer>button{min-width:96px}
 <g fill="url(#q)"><path id="b" d="M200 216C150 170 158 110 200 70c42 40 50 100 0 146z" transform="rotate(-34 200 216)"/><path d="M200 216C150 170 158 110 200 70c42 40 50 100 0 146z" transform="rotate(34 200 216)"/><path d="M200 216C160 180 164 130 200 92c36 38 40 88 0 124z" transform="rotate(-66 200 216)"/><path d="M200 216C160 180 164 130 200 92c36 38 40 88 0 124z" transform="rotate(66 200 216)"/></g>
 <g fill="url(#p)"><path d="M200 218C146 172 156 104 200 58c44 46 54 114 0 160z"/><path d="M200 220C156 184 156 130 186 96c38 32 46 84 14 124z" transform="rotate(-24 200 220)"/><path d="M200 220C244 184 244 130 214 96c-38 32-46 84-14 124z" transform="rotate(24 200 220)"/><path d="M200 222C166 200 160 160 182 132c32 22 42 58 18 90z" transform="rotate(-54 200 222)"/><path d="M200 222C234 200 240 160 218 132c-32 22-42 58-18 90z" transform="rotate(54 200 222)"/></g>
 </svg>
-<div><h1>Livreto do gongyo</h1>
+<div class="slip" lang="ja" role="img" aria-label="Sutra do Lótus, em japonês">妙法蓮華経</div>
+<div class="capa"><h1>Livreto do gongyo</h1>
 <section class="wid" aria-label="Gongyos concluídos"><b id="tot">–</b><p><span id="rot">gongyos concluídos</span><span id="sub"></span></p></section>
-<p id="reg" hidden><span id="regt" role="status"></span><button id="desf">Desfazer</button></p>
-<p>Capítulos Hōben e Juryō do Sutra do Lótus, com tradução linha a linha. Deslize para virar a página.</p></div>
+<div id="reg" hidden><p class="linha"><span id="regt" role="status"></span><button id="desf" aria-label="Desfazer este gongyo">Desfazer</button></p>
+<p id="regd"></p><div class="chips" id="chips" role="group" aria-label="Somar minutos de daimoku"></div></div>
+<p id="dica">Capítulos Hōben e Juryō do Sutra do Lótus, com tradução linha a linha. Deslize para virar a página.</p></div>
 </section>
 </main>
+<section id="dai" aria-label="Daimoku" hidden>
+<div class="topo">
+<div class="flor"><svg id="flor" viewBox="-101 -101 202 202" role="img"></svg><div class="meio" id="meio" role="timer">00:00</div></div>
+<div class="ctl"><span id="sd"></span><button class="go" data-t="go">Iniciar daimoku</button><button data-t="salva" hidden></button><button data-t="zera" hidden>Zerar</button></div>
+<p class="soma" id="soma"></p><p class="nota" id="nota"></p>
+</div>
+<div><div class="dados">
+<h2>Seu daimoku no tempo</h2>
+<div class="seg" role="group" aria-label="Período"><button data-p="s">Semana</button><button data-p="m">Mês</button><button data-p="a">Ano</button></div>
+<div class="per"><button id="p-ant" aria-label="Período anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><p aria-live="polite"><strong id="p-s"></strong><span id="p-n"></span></p><button id="p-prox" aria-label="Próximo período"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+<div class="graf" id="graf"></div>
+<ul class="lista" id="lista" aria-label="Registros do período"></ul>
+<form id="form"><h3>Somar daimoku feito sem o cronômetro</h3><label>Minutos<input id="f-min" type="number" inputmode="numeric" min="1" max="1440" step="1" required></label><label>Dia<input id="f-dia" type="date" required></label><button>Somar</button></form>
+</div></div>
+</section>
+<div id="toast" role="status" hidden><span id="toast-t"></span><button id="toast-b">Desfazer</button></div>
 <footer><button id="ant">Anterior</button><div class="mid"><button class="sino" id="sino" aria-label="Tocar o sino"></button><span id="n" aria-live="polite"></span></div><button id="prox">Próxima</button></footer>
 <script>
 {
@@ -276,7 +353,7 @@ rep='<button class="rep" aria-label="Marcar repetição"><span></span><span></sp
 const P=[['Abertura',`<h2>Abertura</h2><p class="pr">De frente para o Gohonzon, toque o sino e recite três vezes:</p>${sino}${nam}${rep}<p class="pr" style="margin-top:1em">Faça o oferecimento às divindades celestiais e comece o capítulo Hōben.</p><p class="small">A página 4 do seu livreto apareceu cortada na foto. Confira nela a orientação completa.</p><p class="small">O traço sobre a vogal (ō, ū) indica som mais longo. As linhas com (*) são pronunciadas somente por quem lidera.</p>`]];
 for(const k in S){const n=+k,ls=S[k].split('\n').map(l=>{const m='*!'.includes(l[0])?l[0]:'',[a,b]=l.slice(m?1:0).split('|');return`<p class="v ${m?'s':''}"><b lang="ja-Latn">${m=='*'?'(*) ':''}${a}</b><i>${b}</i></p>`}).join('');
 P.push([n==5?'Capítulo Hōben':n==11?'Dez fatores (3 vezes)':n==12?'Capítulo Juryō (Jigage)':'',(n==11?'<p class="cue">Recite esta página três vezes.</p>':'')+ls+(n==11?rep+'<p class="cue" style="margin-top:16px">Depois da terceira vez, toque o sino e siga para o Juryō.</p>':n==20?'<p class="cue" style="margin-top:16px">Toque o sino e recite o daimoku continuamente.</p>':''),n==10?'p. 10':n==11?'p. 10 e 11':'p. '+n])}
-P.push(['Daimoku',`<h2>Daimoku</h2><p class="pr">Recite continuamente:</p>${nam}<div id="clock">00:00</div><button class="go" id="go">Iniciar tempo</button> <button id="zero">Zerar</button><p class="pr" style="margin-top:1.2em">Ao terminar, toque o sino e recite três vezes:</p>${sino}${nam}${rep}`,'p. 20 e 21'],
+P.push(['Daimoku',`<h2>Daimoku</h2><p class="pr">Recite continuamente:</p>${nam}<div id="clock" role="timer">00:00</div><div class="ctl"><button class="go" data-t="go">Iniciar daimoku</button><button data-t="salva" hidden></button><button data-t="zera" hidden>Zerar</button></div><p class="pr" style="margin-top:1.2em">Ao terminar, toque o sino e recite três vezes:</p>${sino}${nam}${rep}`,'p. 20 e 21'],
 ['Gratidão ao Gohonzon',`<h2>Gratidão ao Gohonzon</h2><p class="cue">Ofereça mentalmente</p><p class="pr">Devoto-me com gratidão ao Gohonzon do Nam-myoho-renge-kyo, a essência do Sutra do Lótus.</p><p class="pr">Devoto-me com gratidão a Nichiren Daishonin, o Buda dos Últimos Dias da Lei.</p><p class="pr">Devoto-me com gratidão a Nikko Shonin.</p><p class="cue">(*) Recite três vezes</p>${nam}${rep}`,'p. 21 e 22'],
 ['Gratidão aos presidentes',`<h2>Gratidão aos três primeiros presidentes</h2><p class="cue">Ofereça mentalmente</p><p class="pr">Manifesto gratidão à virtude da dedicação abnegada em propagar a Lei, do primeiro presidente da Soka Gakkai, Tsunesaburo Makiguchi, do segundo presidente, Josei Toda, e do terceiro presidente, Daisaku Ikeda, reverenciando-os como eternos mestres do kosen-rufu.</p><p class="cue">(*) Recite três vezes</p>${nam}${rep}`,'p. 22'],
 ['Kosen-rufu e falecidos',`<h2>Realização do kosen-rufu e em memória dos falecidos</h2><p class="cue">Ofereça mentalmente</p><p class="pr">Oro pela concretização do grande desejo do kosen-rufu mundial e pela eterna prosperidade da Soka Gakkai Internacional.</p><p class="pr">Oro pela minha revolução humana, pela transformação do meu destino e pela realização dos meus objetivos.</p><p class="cue">Ofereça orações pelos objetivos pessoais.</p><p class="pr">Oro em memória de meus parentes, amigos e de todos os membros falecidos.</p><p class="cue">Ofereça orações aos falecidos tocando o sino continuamente.</p>${sino.replace('big"','big" data-livre')}<p class="cue">(*) Recite três vezes</p>${nam}${rep}`,'p. 23 e 24'],
@@ -287,41 +364,50 @@ const L=[...book.children],T=[['Capa'],...P];
 $('ir').innerHTML=T.map((p,i)=>p[0]?`<option value="${i}">${p[0]}</option>`:'').join('');
 let cur=0;
 // Contador. Cada gongyo tem um id e fica no documento do seu mês: {g:{id:"2027-01-01T07:10"}}; null = desfeito.
+// Cada daimoku fica no mesmo documento: {d:{id:{v:"2027-01-01T07:30",s:900,o:"g"}}}; s = segundos, o = g (no gongyo), t (cronômetro) ou m (à mão).
 // "pend" guarda no aparelho o que ainda não chegou na nuvem; "visto" é a última cópia conhecida da nuvem.
 const ler=(k)=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}},grava=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let feito=false,ult=null,visto=ler('gongyo-visto'),pend=ler('gongyo-pend'),col=null,indo=false,falhou=false;
+let tm={ac:0,t0:0,o:'',...ler('gongyo-tempo')},noGongyo=[];
+let feito=false,ult=null,visto={g:{},d:{},...ler('gongyo-visto2')},pend=ler('gongyo-pend'),col=null,indo=false,falhou=false;
 const d2=x=>String(x).padStart(2,'0'),agora=()=>{const d=new Date();return`${d.getFullYear()}-${d2(d.getMonth()+1)}-${d2(d.getDate())}T${d2(d.getHours())}:${d2(d.getMinutes())}`};
-const pinta=()=>{const g={...visto};for(const k in pend)g[k]=pend[k].v;
+const tudo=c=>{const g={...visto[c]};for(const k in pend)if((pend[k].c||'g')==c)g[k]=pend[k].v;return g};
+const pinta=()=>{const g=tudo('g');
 const v=Object.values(g).filter(x=>typeof x=='string'),h=agora(),q=n=>v.filter(x=>x.slice(0,n)==h.slice(0,n)).length;
 $('tot').textContent=v.length;$('rot').textContent=v.length==1?'gongyo concluído':'gongyos concluídos';
-$('sub').textContent=`Hoje: ${q(10)} · Este mês: ${q(7)}`+(falhou&&Object.keys(pend).length?' · Guardado só neste aparelho por enquanto':'');
-$('reg').hidden=!ult;if(ult)$('regt').textContent=`Gongyo das ${ult.v.slice(11)} registrado.`;
-$('fim').textContent=feito&&ult?'Gongyo registrado. Toque em Concluir para voltar à capa.':''};
-const muda=(id,m,v)=>{pend[id]={m,v};grava('gongyo-pend',pend);pinta();envia()};
-const registra=()=>{if(feito)return;feito=true;const v=agora(),id='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);ult={id,v};muda(id,v.slice(0,7),v)};
+$('sub').textContent=`${q(10)} hoje, ${q(7)} neste mês`+(falhou&&Object.keys(pend).length?'. Guardado só neste aparelho por enquanto':'');
+$('reg').hidden=!ult;$('dica').hidden=!!ult;if(ult)$('regt').textContent=`Gongyo das ${ult.v.slice(11)} registrado.`;
+$('fim').textContent=feito&&ult?'Gongyo registrado. Toque em Concluir para voltar à capa.':'';pintaD()};
+const muda=(id,m,v,c='g')=>{pend[id]={m,v,c};grava('gongyo-pend',pend);pinta();envia()};
+const novo=c=>c+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const registra=()=>{if(feito)return;feito=true;const v=agora(),id=novo('g');ult={id,v,ids:noGongyo};noGongyo=[];muda(id,v.slice(0,7),v)};
 const envia=async()=>{if(!col||indo)return;indo=true;
-try{let ids;while((ids=Object.keys(pend)).length){const m=pend[ids[0]].m,g={};for(const k of ids)if(pend[k].m==m)g[k]=pend[k].v;
+try{let ids;while((ids=Object.keys(pend)).length){const m=pend[ids[0]].m,g={},env={};for(const k of ids)if(pend[k].m==m){const c=pend[k].c||'g';env[k]=pend[k];(g[c]??={})[k]=pend[k].v}
 const doc=col.doc(m);
-try{await doc.update({g})}catch(e){if(e?.code!='invalid_argument')throw e;const s=await doc.get();if(s.exists||s.metadata.fromCache)throw e;await doc.set({g})}
-for(const k in g){visto[k]=g[k];if(pend[k].v===g[k])delete pend[k]}
-grava('gongyo-visto',visto);grava('gongyo-pend',pend)}falhou=false}catch{falhou=true}
+try{await doc.update(g)}catch(e){if(e?.code!='invalid_argument')throw e;const s=await doc.get();if(s.exists||s.metadata.fromCache)throw e;await doc.set(g)}
+for(const k in env){visto[env[k].c||'g'][k]=env[k].v;if(pend[k]===env[k])delete pend[k]}
+grava('gongyo-visto2',visto);grava('gongyo-pend',pend)}falhou=false}catch{falhou=true}
 indo=false;pinta()};
 const liga=async()=>{let db,user,id;try{[db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);id=await user?.id()}catch{}
 if(!db||!id){falhou=true;pinta();return}
 col=db.collection('data/users/'+id);
-col.onSnapshot(s=>{const g={};s.docs.forEach(d=>Object.assign(g,d.data().g));if(s.metadata.fromCache&&!s.docs.length)return;visto=g;grava('gongyo-visto',g);pinta()},()=>{falhou=true;pinta()});
+col.onSnapshot(s=>{const g={g:{},d:{}};s.docs.forEach(d=>{const x=d.data();Object.assign(g.g,x.g);Object.assign(g.d,x.d)});if(s.metadata.fromCache&&!s.docs.length)return;visto=g;grava('gongyo-visto2',g);pinta()},()=>{falhou=true;pinta()});
 envia()};
 addEventListener('online',()=>envia());setInterval(()=>{if(falhou)envia()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){pinta();envia()}});
+const naAba=()=>!$('dai').hidden;
+const abas=()=>{const d=naAba();$('abas').hidden=!d&&cur>0;$('fer').hidden=d||!cur;$('a-g').setAttribute('aria-current',!d);$('a-d').setAttribute('aria-current',d);document.body.classList.toggle('gong',!d)};
 const show=()=>{$('n').textContent=cur?`${cur} de ${P.length}`+(T[cur][2]?` (${T[cur][2]})`:''):'';
 let s=cur;while(!T[s][0])s--;$('ir').value=s;$('ant').disabled=!cur;
-$('ant').style.opacity=cur?1:.35;$('prox').textContent=cur==L.length-1?'Concluir':cur?'Próxima':'Começar';if(cur&&cur<L.length-1&&ult){ult=null;pinta()}if(cur<2&&feito){feito=false;zera()}};
+$('ant').style.visibility=cur?'':'hidden';abas();$('prox').textContent=cur==L.length-1?'Concluir':cur?'Próxima':'Começar';if(tm.o=='g'&&tm.t0&&L[cur]!=$('clock').closest('.leaf'))para();if(cur&&cur<L.length-1&&ult){ult=null;pinta()}if(cur<2&&feito){feito=false;zera()}};
 const go=(i,b)=>{i=Math.max(0,Math.min(L.length-1,i));if(i!=cur)L[i].scrollTop=0;cur=i;book.scrollTo({left:i*book.clientWidth,behavior:b||(matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth')});show()};
-let st;book.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(book.scrollLeft/book.clientWidth);if(i!=cur){cur=i;show()}limpa()},90)});
+let st;book.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{if(!book.clientWidth)return;const i=Math.round(book.scrollLeft/book.clientWidth);if(i!=cur){cur=i;show()}limpa()},90)});
 const ro=new ResizeObserver(()=>{book.scrollLeft=cur*book.clientWidth});ro.observe(book);
 const limpa=()=>{if(!cur)zera()};
-$('ant').onclick=()=>go(cur-1);$('prox').onclick=()=>{if(cur==L.length-1){registra();go(0)}else go(cur+1)};$('desf').onclick=()=>{const u=ult;ult=null;if(u)muda(u.id,u.v.slice(0,7),null)};$('ir').onchange=e=>go(+e.target.value,'auto');
-addEventListener('keydown',e=>{if(e.target.tagName=='SELECT')return;const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(cur+d)}});
+$('ant').onclick=()=>go(cur-1);let fim0=0;$('prox').onclick=()=>{if(Date.now()-fim0<800)return;if(!cur)noGongyo=[];if(cur==L.length-1){fim0=Date.now();fecha();registra();go(0)}else go(cur+1)};$('desf').onclick=()=>{const u=ult;ult=null;if(u)muda(u.id,u.v.slice(0,7),null)};
+const aba=d=>{$('dai').hidden=!d;book.hidden=d;document.querySelector('footer').hidden=d;abas();if(d)pintaD();else{book.scrollLeft=cur*book.clientWidth}};
+const rota=()=>aba(location.hash=='#daimoku');
+$('a-g').onclick=()=>{history.replaceState(null,'','#gongyo');aba(false)};$('a-d').onclick=()=>{history.replaceState(null,'','#daimoku');aba(true)};addEventListener('hashchange',rota);$('ir').onchange=e=>go(+e.target.value,'auto');
+addEventListener('keydown',e=>{if(naAba()||/SELECT|INPUT/.test(e.target.tagName))return;const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(cur+d)}});
 let o={fs:23,tr:true};try{o={...o,...JSON.parse(localStorage.getItem('gongyo')||'{}')}}catch{}
 const opt=()=>{root.style.setProperty('--fs',o.fs+'px');root.classList.toggle('notr',!o.tr);$('tr').setAttribute('aria-pressed',o.tr);try{localStorage.setItem('gongyo',JSON.stringify(o))}catch{}};
 $('tr').onclick=()=>{o.tr=!o.tr;opt()};$('mais').onclick=()=>{o.fs=Math.min(39,o.fs+2);opt()};$('menos').onclick=()=>{o.fs=Math.max(17,o.fs-2);opt()};
@@ -337,13 +423,85 @@ if(A.state!='running')A.resume().catch(()=>{});
 const t=A.currentTime+.01;
 for(const[f,v,d]of[[430,.3,8],[431.6,.2,8],[1165,.16,5],[1168,.08,5],[2190,.07,2.6],[3460,.035,1.2],[4900,.02,.5]]){const a=A.createOscillator(),g=A.createGain();a.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);a.connect(g).connect(A.out);a.start(t);a.stop(t+d)}};
 document.addEventListener('click',e=>{const b=e.target.closest('.sino');if(!b)return;try{toca()}catch{}
-const livre=b.hasAttribute('data-livre'),g=b.id?L[cur].querySelector('.big:not([data-livre])'):b,c=livre?null:L[cur].querySelector('.rep');
-if(g)bate(g,(+g.dataset.n||0)+1);if(c)conta(c,Math.min(3,(+c.dataset.n||0)+1));
+const livre=b.hasAttribute('data-livre')||naAba(),g=b.id?L[cur].querySelector('.big:not([data-livre])'):b,c=livre?null:L[cur].querySelector('.rep');
+if(g&&!naAba())bate(g,(+g.dataset.n||0)+1);if(c)conta(c,Math.min(3,(+c.dataset.n||0)+1));
 b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')});
-let ac=0,t0=0;const el=()=>ac+(t0?Date.now()-t0:0),tick=()=>{const s=Math.floor(el()/1000),f=x=>String(x).padStart(2,'0');$('clock').textContent=(s>=3600?Math.floor(s/3600)+':':'')+f(Math.floor(s/60)%60)+':'+f(s%60)};
-setInterval(tick,500);
-$('go').onclick=()=>{if(t0){ac=el();t0=0}else t0=Date.now();$('go').textContent=t0?'Pausar':'Continuar';tick()};
-$('zero').onclick=()=>{ac=0;t0=0;$('go').textContent='Iniciar tempo';tick()};
-opt();show();pinta();liga();
+
+// Cronômetro único, usado no livreto e na aba. Fica salvo: continua certo com a tela apagada ou a página recarregada.
+const el=()=>tm.ac+(tm.t0?Date.now()-tm.t0:0),guardaT=()=>grava('gongyo-tempo',tm);
+const para=()=>{tm.ac=el();tm.t0=0;guardaT();tick()};
+const dur=s=>{const m=Math.floor(s/60),h=Math.floor(m/60);return h?h+' h'+(m%60?' '+d2(m%60)+' min':''):m+' min'};
+const somaD=(s,v,o)=>{const id=novo('d');muda(id,v.slice(0,7),{v,s,o},'d');return id};
+const tiraD=(id,v)=>muda(id,v.slice(0,7),null,'d');
+let tt;const avisa=(msg,fn)=>{clearTimeout(tt);$('toast-t').textContent=msg;$('toast').hidden=false;$('toast-b').hidden=!fn;$('toast-b').onclick=()=>{$('toast').hidden=true;fn()};tt=setTimeout(()=>$('toast').hidden=true,9000)};
+const salvaT=()=>{const ms=el(),s=Math.round(ms/1000),o=tm.o;if(s<60)return 0;const v=agora();tm={ac:0,t0:0,o:''};guardaT();
+const id=somaD(s,v,o);if(o=='g')noGongyo.push(id);tick();
+avisa(dur(s)+' de daimoku salvos.',()=>{tiraD(id,v);if(!el())tm={ac:ms,t0:0,o};guardaT();pinta();tick()});return s};
+const fecha=()=>{if(tm.o=='g'&&el()){para();if(!salvaT()){tm={ac:0,t0:0,o:''};guardaT();tick()}}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-t]')?.dataset.t;if(!a||a.length<2||!['go','salva','zera'].includes(a))return;
+if(a=='go'){if(tm.t0)para();else{tm.t0=Date.now();if(!tm.ac)tm.o=naAba()?'t':'g';guardaT()}}
+else if(a=='salva')salvaT();
+else{const x={...tm,ac:el(),t0:0};tm={ac:0,t0:0,o:''};guardaT();avisa('Tempo zerado.',()=>{if(!el())tm=x;guardaT();tick()})}tick()});
+
+// Flor: 5 voltas de 10 pétalas, 6 pedaços por pétala = 300 pedaços de 20 minutos = 100 horas.
+const PED=1200,NP=300;
+{const perf=u=>Math.pow(Math.max(0,1-Math.abs(u)),.55),d=12.4,R=(k,a)=>{const w=Math.PI/10,x=((a+(k%2?w:0))/w%2+2)%2-1;return 26+k*12.5+d*perf(x)};
+const pt=(r,a)=>(r*Math.sin(a)).toFixed(2)+' '+(-r*Math.cos(a)).toFixed(2),cores=['','#ffe0ea','#ffc4d8','#ff9fc0','#f57ba8','#e85f94'];let h='';
+for(let k=1;k<=5;k++)for(let n=0;n<10;n++){const w=Math.PI/10,c=2*w*n+(k%2?0:w);
+for(let j=0;j<3;j++)for(const l of[-1,1]){const A=[],B=[];for(let i=0;i<=9;i++){const u=Math.pow(i/9,1.6),a=c+l*w*u,r0=R(k-1,a),r1=Math.max(r0,R(k,a));A.push(pt(r0+(r1-r0)*j/3,a));B.unshift(pt(r0+(r1-r0)*(j+1)/3,a))}
+h+=`<path style="--c:${cores[k]}" d="M${A.join('L')}L${B.join('L')}Z"/>`}}
+$('flor').innerHTML='<circle r="39"/>'+h}
+const ped=[...$('flor').querySelectorAll('path')];let pint=[];
+const pintaF=()=>{const a=totD/PED,b=(totD+el()/1000)/PED,volta=Math.floor(b/NP)*NP,x=a-volta,y=b-volta;
+ped.forEach((p,i)=>{const c=i+1<=x?'on':i<y?(i<Math.ceil(x)&&y-x<.0005?'on':'ag'):'',op=i<y&&i+1>y?(.25+.75*(y-i)).toFixed(2):'1',k=c+op;if(pint[i]!=k){pint[i]=k;p.setAttribute('class',c);p.style.fillOpacity=op}})};
+
+let totD=0,per={p:'s',o:0},esc=null;try{per.p=localStorage.getItem('gongyo-periodo')||'s'}catch{}
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],SEM=['dom','seg','ter','qua','qui','sex','sáb'];
+const dk=d=>d.getFullYear()+'-'+d2(d.getMonth()+1)+'-'+d2(d.getDate()),cm=d=>d.getDate()+' '+MES[d.getMonth()];
+const periodo=()=>{const h=new Date(),Y=h.getFullYear(),M=h.getMonth(),D=h.getDate(),o=per.o,hoje=dk(h),B=[];let nome;
+if(per.p=='s'){const i=new Date(Y,M,D-h.getDay()+7*o);for(let k=0;k<7;k++){const d=new Date(i.getFullYear(),i.getMonth(),i.getDate()+k);B.push({k:dk(d),l:SEM[k],c:SEM[k]+', '+cm(d)})}
+nome=o?cm(i)+' a '+cm(new Date(i.getFullYear(),i.getMonth(),i.getDate()+6)):'nesta semana'}
+else if(per.p=='m'){const i=new Date(Y,M+o,1),n=new Date(i.getFullYear(),i.getMonth()+1,0).getDate();for(let k=1;k<=n;k++){const d=new Date(i.getFullYear(),i.getMonth(),k);B.push({k:dk(d),l:k==1||k%5==0&&k<30||k==30?k:'',c:cm(d)})}
+nome=o?MESL[i.getMonth()]+' de '+i.getFullYear():'neste mês'}
+else{const y=Y+o;for(let k=0;k<12;k++)B.push({k:y+'-'+d2(k+1),l:MES[k],c:MESL[k]});nome=o?'em '+y:'neste ano'}
+return{B,nome,hoje}};
+const pintaD=()=>{const g=tudo('d'),R=Object.keys(g).filter(k=>g[k]&&typeof g[k].v=='string'&&g[k].s>0).map(id=>({id,v:g[id].v,s:+g[id].s,o:g[id].o}));
+totD=R.reduce((a,x)=>a+x.s,0);pintaF();
+const su=ult?R.filter(x=>ult.ids.includes(x.id)).reduce((a,x)=>a+x.s,0):0;if(ult)$('regd').textContent=su?`Daimoku deste gongyo: ${dur(su)}. Somar mais, em minutos:`:'Quantos minutos de daimoku você fez depois do gongyo?';
+if(!naAba())return;
+$('soma').textContent=totD?dur(totD)+' de daimoku':'Sua flor começa aqui';
+const fl=Math.floor(totD/PED/NP),falta=NP*PED*(fl+1)-totD;
+$('nota').textContent=(fl?(fl==1?'1 flor completa. ':fl+' flores completas. '):'')+(totD?'Cada pedaço pintado são 20 minutos. Faltam '+dur(falta)+' para a flor inteira.':'Cada pedaço da flor são 20 minutos de daimoku. A flor inteira, 100 horas.');
+$('flor').setAttribute('aria-label',`Flor de lótus com ${Math.floor(totD/PED)%NP} de ${NP} pedaços pintados`);
+const{B,nome,hoje}=periodo(),n=B[0].k.length,ini=B[0].k,S={};let no=R.filter(x=>{const k=x.v.slice(0,n);if(B.some(b=>b.k==k)){S[k]=(S[k]||0)+x.s;return 1}});
+document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==per.p));
+const sp=no.reduce((a,x)=>a+x.s,0);$('p-s').textContent=dur(sp);$('p-n').textContent=nome;$('p-prox').disabled=per.o>=0;
+const mx=Math.max(...B.map(b=>S[b.k]||0)),alvo=Math.max(mx/60,10),ps=[5,10,15,30,60,120,180,300,600,1200,3000,6000].find(x=>alvo/x<=4)||12000,topo=Math.ceil(alvo/ps)*ps;
+let gr='';for(let y=0;y<=topo;y+=ps)gr+=`<div class="gr" style="top:${200-200*y/topo}px"><span>${y?y<60?y+' min':Math.floor(y/60)+'h'+(y%60?d2(y%60):''):'0'}</span></div>`;
+let ach=false;
+$('graf').innerHTML=gr+`<div class="bars${per.p=='a'?' ano':''}">${B.map((b,i)=>{const s=S[b.k]||0,h=200*s/60/topo,m=s&&s==mx&&!ach;if(m)ach=true;return`<button data-k="${b.k}" aria-pressed="${esc==b.k}" aria-label="${b.c}: ${dur(s)}" class="${m?'mx ':''}${b.k==hoje.slice(0,n)?'hj ':''}${i<B.length/4?'ini':i>=B.length*3/4?'fin':''}" style="--h:${h}px"><em>${per.p=='s'?'':b.c+': '}${dur(s)}</em>${s?`<i style="height:${Math.max(3,h)}px"></i>`:''}<small>${b.l}</small></button>`}).join('')}</div>`;
+if(esc)no=no.filter(x=>x.v.startsWith(esc));
+no.sort((a,b)=>a.v<b.v?1:-1);
+const li=$('lista');li.textContent='';
+if(!no.length){const x=document.createElement('li');x.textContent=esc?'Nenhum daimoku nesta data.':per.o?'Nenhum daimoku registrado neste período.':'Nada registrado ainda. Inicie o cronômetro ou some minutos abaixo.';li.append(x)}
+for(const x of no.slice(0,60)){const d=new Date(+x.v.slice(0,4),x.v.slice(5,7)-1,+x.v.slice(8,10)),l=document.createElement('li'),a=document.createElement('span'),b=document.createElement('small'),c=document.createElement('button');
+a.textContent=dur(x.s);b.textContent=`${SEM[d.getDay()]}, ${cm(d)}`+(x.o=='m'?', somado à mão':` às ${x.v.slice(11)}`)+(x.o=='g'?', no gongyo':'');a.append(b);c.textContent='Apagar';c.setAttribute('aria-label',`Apagar ${dur(x.s)} de ${cm(d)}`);
+c.onclick=()=>{tiraD(x.id,x.v);avisa(dur(x.s)+' apagados.',()=>muda(x.id,x.v.slice(0,7),{v:x.v,s:x.s,o:x.o},'d'))};l.append(a,c);li.append(l)}};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{per={p:b.dataset.p,o:0};esc=null;try{localStorage.setItem('gongyo-periodo',per.p)}catch{}pintaD()});
+$('p-ant').onclick=()=>{per.o--;esc=null;pintaD()};$('p-prox').onclick=()=>{per.o++;esc=null;pintaD()};
+$('graf').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k){esc=esc==k?null:k;pintaD();$('graf').querySelector(`[data-k="${k}"]`).focus()}};
+$('form').onsubmit=e=>{e.preventDefault();const m=Math.round(+$('f-min').value),d=$('f-dia').value,h=agora();if(!(m>0&&m<=1440)||!d)return;if(d>h.slice(0,10)){avisa('Escolha hoje ou um dia que já passou.');return}
+const v=d==h.slice(0,10)?h:d+'T12:00',id=somaD(m*60,v,'m');$('f-min').value='';$('f-dia').value=h.slice(0,10);avisa(dur(m*60)+' de daimoku somados.',()=>tiraD(id,v))};
+$('f-dia').value=agora().slice(0,10);
+$('chips').innerHTML=[5,10,15,20,30,60].map(m=>`<button data-m="${m}">${m}</button>`).join('');
+$('chips').onclick=e=>{const m=+e.target.dataset.m;if(!m||!ult)return;const u=ult,v=agora(),id=somaD(m*60,v,'g');u.ids.push(id);pintaD();avisa(m+' min de daimoku somados.',()=>tiraD(id,v))};
+$('sd').innerHTML=`<button class="sino big" aria-label="Tocar o sino">${bell}</button>`;
+const tick=()=>{const ms=el(),s=Math.floor(ms/1000),x=(s>=3600?Math.floor(s/3600)+':':'')+d2(Math.floor(s/60)%60)+':'+d2(s%60);$('clock').textContent=x;$('meio').textContent=x;$('meio').classList.toggle('h',s>=3600);
+document.querySelectorAll('[data-t=go]').forEach(b=>b.textContent=tm.t0?'Pausar':ms?'Continuar':'Iniciar daimoku');
+document.querySelectorAll('[data-t=salva]').forEach(b=>{b.hidden=s<60;const t='Salvar '+dur(s);if(b.textContent!=t)b.textContent=t});
+document.querySelectorAll('[data-t=zera]').forEach(b=>b.hidden=!ms||!!tm.t0);if(naAba())pintaF()};
+setInterval(()=>{if(tm.t0)tick()},500);
+window.claude?.hot?.snapshot?.(()=>({m:$('f-min').value,d:$('f-dia').value}));window.claude?.hot?.ready?.(d=>{if(d?.m){$('f-min').value=d.m;$('f-dia').value=d.d}});
+opt();show();rota();tick();pinta();liga();
 }
 </script></body></html>

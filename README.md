@@ -43,3 +43,8 @@ apenas avisa que precisa ser usada por lá.
 repetições e tempo de daimoku. Ao concluir a última página conta um gongyo, e a capa mostra o
 total, os de hoje e os do mês. Roda como artifact no claude.ai (usa `db` e `user`); cada mês é um
 documento em `data/users/<id>/<AAAA-MM>`, e o que não sincronizou fica guardado no aparelho.
+
+A aba **Daimoku** tem cronômetro, sino e uma flor de lótus com 300 pedaços de 20 minutos (100 horas),
+que se pinta com o tempo somado, além de barras por semana, mês e ano. O cronômetro do livreto soma no
+mesmo lugar quando o gongyo é concluído. No documento do mês, `g` guarda os gongyos e `d` os daimokus
+(`{v: data e hora, s: segundos, o: g | t | m}`); `null` marca um registro desfeito.
