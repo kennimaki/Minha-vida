@@ -24,5 +24,6 @@ em inglês e português. Cada livro tem sua seção, a busca olha tudo, o Claude
 item (classe gramatical, sentido no contexto, formas, uso e exemplos) e as palavras voltam
 em cartões de revisão. Também lê a foto de uma página para marcar trechos com o toque.
 
-Roda como artifact no claude.ai com `db`, `user`, `sample` (com imagens), `tts` e `dictation`.
+Roda como artifact no claude.ai com `db`, `user`, `sample` (com imagens), `tts`, `dictation` e `assets`
+(imagens de capa; o livro guarda o id em `img` e a cor em `tom`).
 Os dados ficam em `data/users/<id>/leitura`, nas coleções `livros` e `notas`.

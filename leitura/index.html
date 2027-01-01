@@ -53,6 +53,14 @@ nav :focus-visible{outline-color:var(--foco)}
 .g2{--g:repeating-radial-gradient(circle at 100% 100%,var(--x) 0 6px,transparent 6px 15px) 100% 100%/78% 56% no-repeat}
 .g3{--g:linear-gradient(148deg,transparent 62%,var(--x) 62.500%)}
 .g4{--g:linear-gradient(var(--x),var(--x)) 0 82%/100% 26% no-repeat}
+.sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.sp:has(img) em{position:absolute;left:6px;bottom:6px;min-width:24px;padding:0 6px;border-radius:12px;background:#21172bd9;color:#fff;text-align:center;line-height:24px}
+.sp:has(img) em:empty{display:none}
+.capa{display:flex;gap:16px;align-items:center;margin-top:16px}
+.capa .prev{flex:none;width:84px;height:122px;border-radius:3px 7px 7px 3px;background:var(--press);color:var(--mute);display:grid;place-items:center;overflow:hidden}
+.capa img{width:100%;height:100%;object-fit:cover}
+.capa .foto{background:var(--press);color:var(--ink);font-weight:600;padding:0 16px;width:max-content;max-width:100%}
+.capa a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:500;text-underline-offset:4px}
 .sp.novo{background:none;color:inherit;box-shadow:inset 0 0 0 2px color-mix(in srgb,currentColor 45%,transparent);border-radius:7px;padding:12px;justify-content:space-between}
 .sp.novo span{font-family:inherit;font-weight:600;font-size:15px}
 /* botões e campos */
@@ -244,14 +252,16 @@ const dia=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYe
 const pl=(n,a,b)=>n+' '+(n===1?a:b);
 const LN={en:'Inglês',pt:'Português'},TN={palavra:'Palavra',expressao:'Expressão',frase:'Frase'};
 const CAPAS=[['#c8401f','#fff'],['#f2b134','#2a1c00'],['#dbe6dd','#1c2a2e'],['#8fcdbf','#0d2a26'],['#a51f3a','#fff'],['#f0a3b6','#3a0c18'],['#245f9e','#fff'],['#3b3560','#fff']],SOLTO=['#d5cede','#2a1f33'],AMEIXA=['#463358','#fff'];
-const capa=l=>l?CAPAS[l.cor%CAPAS.length]||CAPAS[0]:SOLTO,tinta=l=>{const c=capa(l);return `--c:${c[0]};--t:${c[1]}`};
+const claro=h=>{const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b>.2};
+const temImg=l=>/^[\w-]{8,80}$/.test(l?.img||'');
+const capa=l=>!l?SOLTO:temImg(l)&&/^#[0-9a-f]{6}$/i.test(l.tom||'')?[l.tom,claro(l.tom)?'#21172b':'#fff']:CAPAS[l.cor%CAPAS.length]||CAPAS[0],tinta=l=>{const c=capa(l);return `--c:${c[0]};--t:${c[1]}`};
 const INT=[1,2,4,8,16,35,70];
 const ic=(p,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const SOM=ic('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>'),X=ic('<path d="M6 6l12 12M18 6L6 18"/>'),LAPIS=ic('<path d="M4 20l1-4L16 5l3 3L8 19z"/>'),COPIA=ic('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>');
 const EST='<path d="M12 3.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L12 17l-5.300 3 1.100-6L3.400 9.800l6-.8z"/>';
 
 const S={v:'ler',livros:[],notas:[],cfg:{atual:'',auto:true},rc:0,rl:0,rn:0,lg:'',q:'',f:{l:'',t:'',b:'',e:false},max:60,rev:null,revl:'',pend:new Set(),erros:{}};
-let db=null,base='',sample=null,temFoto=false,tts=null,dict=null,ouvindo=false,ditado='';
+let assets=null,db=null,base='',sample=null,temFoto=false,tts=null,dict=null,ouvindo=false,ditado='';
 let autoL=true,autoT=true,lg='pt',tp='palavra',dl=null,foto=null,ctl=null,hot=window.claude?.hot,salvando=false;
 const pronto=()=>db&&S.rc&&S.rl&&S.rn;
 const livro=id=>S.livros.find(l=>l.id===id),nota=id=>S.notas.find(n=>n.id===id);
@@ -378,7 +388,7 @@ const abas=(ns,val,a)=>`<div class="seg" role="group" aria-label="Idioma">${[[''
 function pintaLer(){
   const cont={};S.notas.forEach(n=>{const d=dono(n);cont[d]=(cont[d]||0)+1});
   const A=atual()?S.cfg.atual:'',sh=$('shelf'),sx=sh.scrollLeft;
-  const sp=(id,t,l,k)=>`<button class="sp g${l?[...l.id].reduce((a,c)=>a+c.charCodeAt(0),0)%5:4}" data-a="livro" data-id="${esc(id)}" aria-pressed="${id===A}" aria-label="${esc(t)}, ${pl(k,'anotação','anotações')}" title="${esc(t)}" style="${tinta(l)}"><span>${esc(t)}</span><em>${k||''}</em></button>`;
+  const sp=(id,t,l,k)=>`<button class="sp g${l?[...l.id].reduce((a,c)=>a+c.charCodeAt(0),0)%5:4}" data-a="livro" data-id="${esc(id)}" aria-pressed="${id===A}" aria-label="${esc(t)}, ${pl(k,'anotação','anotações')}" title="${esc(t)}" style="${tinta(l)}">${temImg(l)?`<img src="/_blob/${l.img}" alt="">`:''}<span>${esc(t)}</span><em>${k||''}</em></button>`;
   sh.innerHTML=S.livros.map(l=>sp(l.id,l.titulo,l,cont[l.id]||0)).join('')+sp('','Avulsos',null,cont['']||0)+`<button class="sp novo" data-a="novo">${ic('<path d="M12 5v14M5 12h14"/>')}<span>Novo livro</span></button>`;
   sh.scrollLeft=sx;
   const l=atual();
@@ -470,15 +480,42 @@ function edNota(id){
 }
 function edLivro(id){
   const l=livro(id);
-  abre({t:'livro',id:id||''},`<form data-f="livro">${hd(l?'Editar livro':'Novo livro')}${campo('b-titulo','Título',l?.titulo||'')}${campo('b-autor','Autor (opcional)',l?.autor||'')}${escolha('b-lingua','Idioma do livro',Object.entries(LN),l?.lingua||'pt')}${l?`<label class="chk"><input type="checkbox" id="b-lido" ${l.lido?'checked':''}>Já terminei de ler</label>`:''}<div class="acoes"><button class="pb">${l?'Salvar':'Pôr na estante'}</button>${l?'<button type="button" class="sb perigo" data-a="apagal">Apagar livro</button>':''}</div>${l?'<p class="dica">Ao apagar o livro, as anotações dele vão para Avulsos.</p>':''}</form>`);
+  abre({t:'livro',id:id||''},`<form data-f="livro">${hd(l?'Editar livro':'Novo livro')}${campo('b-titulo','Título',l?.titulo||'')}${campo('b-autor','Autor (opcional)',l?.autor||'')}${assets?`<div class="capa"><div class="prev" id="prev"></div><div><label class="foto">Escolher imagem<input type="file" id="b-img" accept="image/*"></label><a id="b-link" target="_blank" rel="noopener">Procurar na internet</a><button type="button" class="mais perigo" data-a="semcapa" id="b-sem">Tirar a imagem</button></div></div><p class="dica" id="b-dica">Salve a imagem e escolha aqui. No computador, também dá para copiar a imagem e colar nesta janela.</p>`:''}${escolha('b-lingua','Idioma do livro',Object.entries(LN),l?.lingua||'pt')}${l?`<label class="chk"><input type="checkbox" id="b-lido" ${l.lido?'checked':''}>Já terminei de ler</label>`:''}<div class="acoes"><button class="pb">${l?'Salvar':'Pôr na estante'}</button>${l?'<button type="button" class="sb perigo" data-a="apagal">Apagar livro</button>':''}</div>${l?'<p class="dica">Ao apagar o livro, as anotações dele vão para Avulsos.</p>':''}</form>`);
+  if(assets){prevCapa();linkCapa()}
   if(!l)$('b-titulo').focus();
 }
-D.onsubmit=e=>{
+/* capa: a imagem é reduzida, guardada no app, e a cor dela passa a ser a cor do livro */
+function linkCapa(){const t=limpa($('b-titulo').value),a=$('b-link');a.hidden=!t;a.href='https://www.google.com/search?udm=2&q='+encodeURIComponent(['capa livro',t,limpa($('b-autor').value)].filter(Boolean).join(' '))}
+function prevCapa(){
+  const l=livro(dl.id),u=dl.capa?dl.capa.url:!dl.tira&&temImg(l)?'/_blob/'+l.img:'';
+  $('prev').innerHTML=u?'<img alt="Capa">':ic('<path d="M6 3h12v18H6z"/><path d="M9 3v18"/>');if(u)$('prev').firstChild.src=u;
+  $('b-sem').hidden=!u;
+}
+async function usaCapa(f){
+  const d=dl;if(!f||d?.t!=='livro')return;
+  try{const blob=await reduz(f,600),tom=await tomDe(blob);if(dl!==d)return;if(d.capa)URL.revokeObjectURL(d.capa.url);d.capa={blob,tom,url:URL.createObjectURL(blob)};d.tira=false;prevCapa()}
+  catch{if(dl===d)$('b-dica').textContent='Não consegui abrir esta imagem. Tente outra, em JPG ou PNG.'}
+}
+async function tomDe(blob){ // cor que mais pesa na capa, dando preferência às vivas
+  const b=await createImageBitmap(blob),c=document.createElement('canvas');c.width=c.height=40;const g=c.getContext('2d');g.drawImage(b,0,0,40,40);b.close();
+  const p=g.getImageData(0,0,40,40).data,m={};
+  for(let i=0;i<p.length;i+=4){const [r,v,z]=[p[i],p[i+1],p[i+2]],mx=Math.max(r,v,z),sat=mx?(mx-Math.min(r,v,z))/mx:0,k=(r>>5)+','+(v>>5)+','+(z>>5),e=m[k]||=[0,0,0,0,0];e[0]+=.15+sat*mx/255;e[1]+=r;e[2]+=v;e[3]+=z;e[4]++}
+  const e=Object.values(m).sort((a,b)=>b[0]-a[0])[0];return '#'+[1,2,3].map(i=>Math.round(e[i]/e[4]).toString(16).padStart(2,'0')).join('');
+}
+document.addEventListener('paste',e=>{const f=[...e.clipboardData?.files||[]].find(f=>f.type.startsWith('image/'));if(f&&assets&&dl?.t==='livro'){e.preventDefault();usaCapa(f)}});
+document.addEventListener('error',e=>{if(e.target.matches?.('.sp img'))e.target.remove()},true); // sem a imagem, volta a capa desenhada
+D.onsubmit=async e=>{
   e.preventDefault();const f=e.target.dataset.f,v=i=>$(i).value;
   if(f==='livro'){
     const t=limpa(v('b-titulo'));if(!t){$('b-titulo').focus();return}
-    const d={titulo:t,autor:limpa(v('b-autor')),lingua:v('b-lingua')};
-    if(dl.id)muda('/livros/'+dl.id,{...d,lido:$('b-lido').checked});
+    const d={titulo:t,autor:limpa(v('b-autor')),lingua:v('b-lingua')},x=dl,velha=livro(x.id)?.img,bt=D.querySelector('.pb');
+    if(x.capa&&!x.capa.id){
+      bt.disabled=true;bt.textContent='Salvando…';
+      try{x.capa.id=(await assets.upload(x.capa.blob)).id}catch(er){if(dl===x){bt.disabled=false;bt.textContent='Tentar de novo';$('b-dica').textContent=er?.code==='quota_or_state'?'Não há mais espaço para imagens no app.':'Não consegui guardar a imagem. Tente de novo ou tire a imagem.'}return}
+      if(dl!==x)return;
+    }
+    if(x.capa){d.img=x.capa.id;d.tom=x.capa.tom}else if(x.tira){d.img='';d.tom=''}
+    if(dl.id){muda('/livros/'+dl.id,{...d,lido:$('b-lido').checked});if('img'in d&&temImg({img:velha})&&velha!==d.img)grava('/livros/'+dl.id,r=>r.get()).then(s=>{if(s.data()?.img===d.img)return assets.delete(velha)}).catch(()=>{})}
     else{const id=novoId(),k={...d,lido:false,cor:S.livros.length%CAPAS.length,criado:Date.now()};S.livros=[...S.livros,{id,...k}];grava('/livros/'+id,r=>r.set(k)).catch(falhaGrava);S.lg='';cfg({atual:id})}
     fecha();palpite();pinta();if(S.v==='ler')$('texto').focus({preventScroll:true});
   }else if(f==='nota'){
@@ -489,8 +526,8 @@ D.onsubmit=e=>{
 };
 
 /* foto da página: o Claude transcreve, a pessoa toca nas palavras */
-async function reduz(f){
-  const b=await createImageBitmap(f),k=Math.min(1,1800/Math.max(b.width,b.height)),c=document.createElement('canvas');
+async function reduz(f,max=1800){
+  const b=await createImageBitmap(f),k=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement('canvas');
   c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close();
   return new Promise((r,j)=>c.toBlob(x=>x?r(x):j({code:'image_rejected'}),'image/jpeg',.88));
 }
@@ -547,7 +584,7 @@ const A={
   lg:b=>{S.lg=b.dataset.k;S.max=60;pinta()},fl:b=>{S.f.l=b.dataset.k;S.max=60;pinta()},fe:()=>{S.f.e=!S.f.e;pinta()},
   rl:b=>{S.revl=b.dataset.k;S.rev=null;pinta()},denovo:()=>{S.rev=null;pinta()},
   virar:()=>{S.rev.ab=true;pintaRev();document.querySelector('#revresp .pb')?.focus({preventScroll:true})},errei:()=>responde(false),acertei:()=>responde(true),
-  mais:()=>{S.max+=60;pinta()},nota:b=>{dl={t:'nota',id:b.dataset.id};pintaNota()},fecha,
+  mais:()=>{S.max+=60;pinta()},nota:b=>{dl={t:'nota',id:b.dataset.id};pintaNota()},fecha,semcapa:()=>{dl.capa=null;dl.tira=true;prevCapa()},
   som:b=>som(b.dataset.id),mic,explica:b=>{const n=nota(b.dataset.id);if(n)explica(n,true)},
   estrela:()=>{const n=nota(dl.id);muda('/notas/'+n.id,{estrela:!n.estrela})},ednota:()=>edNota(dl.id),
   apagan:()=>apaga('/notas/',nota(dl.id),'Anotação apagada.'),guardaf:guardaFoto,
@@ -558,12 +595,13 @@ document.addEventListener('click',e=>{
   if(d.a)A[d.a]?.(b);else if(d.v){ver(d.v);scrollTo(0,0);if(d.v==='buscar')$('q').focus()}
   else if(d.sl){autoL=false;lg=d.sl;palpite()}else if(d.st){autoT=false;tp=d.st;palpite()}else if(d.i&&foto)toca(+d.i);
 });
-document.addEventListener('change',e=>{if(e.target.id==='revsig'){if(S.rev)S.rev.ab=false;cfg({revsig:e.target.checked});pinta();$('revsig')?.focus();return}if(e.target.id==='ft'||e.target.id==='fb'){S.f[e.target.id[1]]=e.target.value;e.target.blur();S.max=60;pinta()}});
+document.addEventListener('change',e=>{if(e.target.id==='b-img'){usaCapa(e.target.files[0]);e.target.value='';return}if(e.target.id==='revsig'){if(S.rev)S.rev.ab=false;cfg({revsig:e.target.checked});pinta();$('revsig')?.focus();return}if(e.target.id==='ft'||e.target.id==='fb'){S.f[e.target.id[1]]=e.target.value;e.target.blur();S.max=60;pinta()}});
+D.addEventListener('input',e=>{if(assets&&/^b-(titulo|autor)$/.test(e.target.id))linkCapa()});
 $('q').oninput=()=>{S.q=$('q').value;S.max=60;pintaBusca()};
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!D.open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();ver('buscar');$('q').focus()}});
 
 /* início */
-hot?.snapshot?.(()=>{const v={};if(D.open)D.querySelectorAll('input[id],textarea[id],select[id]').forEach(e=>v[e.id]=e.type==='checkbox'?e.checked:e.value);return{v:S.v,c:['texto','ctx','pag'].map(i=>$(i).value),autoL,autoT,lg,tp,q:S.q,f:S.f,d:dl&&dl.t!=='foto'?{t:dl.t,id:dl.id,v}:null}});
+hot?.snapshot?.(()=>{const v={};if(D.open)D.querySelectorAll('input[id]:not([type=file]),textarea[id],select[id]').forEach(e=>v[e.id]=e.type==='checkbox'?e.checked:e.value);return{v:S.v,c:['texto','ctx','pag'].map(i=>$(i).value),autoL,autoT,lg,tp,q:S.q,f:S.f,d:dl&&dl.t!=='foto'?{t:dl.t,id:dl.id,v}:null}});
 function volta(d){ // reabre o diálogo que estava aberto quando a página atualizou
   if(!d)return;if(d.t==='livro')edLivro(d.id);else if(d.t==='ednota')edNota(d.id);else if(nota(d.id)){dl={t:'nota',id:d.id};pintaNota()}
   for(const k in d.v){const e=$(k);if(e)e.type==='checkbox'?e.checked=d.v[k]:e.value=d.v[k]}
@@ -575,6 +613,7 @@ async function start(h){
   const falha=m=>{if(!pronto())$('lista').innerHTML='<p class="vazio"></p>',$('lista').firstChild.textContent=m;else toast(m)};
   const t=setTimeout(()=>falha('Não consegui abrir seu caderno. Confira a conexão e abra a página pelo claude.ai, com sua conta.'),12000);
   usar('sample').then(async s=>{if(!s)return;sample=s;temFoto=!!(await s.limits().catch(()=>null))?.images;recursos();pinta()});
+  usar('assets').then(x=>{assets=x});
   usar('tts').then(x=>{if(x){tts=x;pinta()}});
   usar('dictation').then(x=>{if(!x)return;dict=x;recursos();
     const poe=(s,f)=>{const v=(ditado+' '+s).trim();if(f)ditado=v;$('texto').value=v;palpite()};
