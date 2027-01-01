@@ -326,6 +326,18 @@ body.mesa{padding-bottom:48px}
 .tomo.abrindo{background:linear-gradient(#0000,#0000),var(--arte,var(--pano)) 0 0/50% 100%,var(--c);clip-path:inset(-40px -40px -60px 50%)}
 .voo .verso::before{inset:15px 0 15px 24px;border-radius:3px 0 0 3px;background:var(--grao),var(--folha);box-shadow:none}
 }
+/* aberto, como nas mãos: a arte fica do lado de fora; por dentro, página da esquerda, dobra e beirada lisa da capa */
+.tomo,.tomo.abrindo,.voo .verso,.aba .verso{--borda:light-dark(color-mix(in oklab,var(--c) 90%,#000),color-mix(in oklab,var(--c) 74%,#000));background:linear-gradient(115deg,#ffffff21,#0000 40%,#0000002e),var(--borda)}
+.voo .verso::before,.aba .verso::before{inset:10px 0 13px 13px;border-radius:4px 0 0 4px;background:linear-gradient(270deg,#3a2100a3,#3a210047 12px,#3a210014 34px,#fff4 64px,#fff0 130px),var(--grao),var(--folha);box-shadow:0 2px 0 var(--corte),0 3px 0 var(--corte2),0 5px 0 var(--corte),0 6px 6px #0000006b}
+@media(max-width:899px){
+.tomo{--ang:-166deg;border-radius:0 9px 9px 0;margin-left:16px}
+.bloco{scrollbar-width:none;border-radius:0 4px 4px 0;background:linear-gradient(90deg,#3a2100a3,#3a210047 12px,#3a210014 34px,#fff4 64px,#fff0 130px),linear-gradient(270deg,#3a210024,#0000 26px),var(--grao),var(--folha)}
+.bloco::-webkit-scrollbar{display:none}
+.bloco .folha{padding-left:28px}
+.aba,.voo{perspective:2600px}
+}
+@media(min-width:520px) and (max-width:899px){.tomo{margin-left:72px}.bloco .folha{padding-left:36px}}
+@media(min-width:900px){.voo .verso::before{inset:15px 0 15px 24px}.tomo{background:linear-gradient(90deg,#0000 49%,#0006 50%,#0000 51%),linear-gradient(115deg,#ffffff21,#0000 40%,#0000002e),var(--borda)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -345,7 +357,7 @@ body.mesa{padding-bottom:48px}
 <main class="w">
 <div data-t="ler"><div class="boas" id="boas"></div><div class="shelf" id="shelf" role="group" aria-label="Livros"></div></div>
 <div class="tomo" id="tomo" data-t="livro" hidden>
-<div class="aba" aria-hidden="true"><div><div class="verso"></div></div></div>
+<div class="aba" aria-hidden="true"><div><div class="verso papel"></div></div></div>
 <div class="bloco papel" id="bloco">
 <section class="folha esq papel" id="cap" aria-label="Escrever">
 <button class="volta" data-a="fechal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Fechar livro</button>
