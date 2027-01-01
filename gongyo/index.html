@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-tema="papel"><head><meta charset="utf-8">
 <title>Minha prática budista</title>
-<meta name="claude:search" content="Aplicativo da prática budista diária. A página inicial mostra quantos gongyos foram feitos, a semana desenhada como um lago de lótus e os minutos de daimoku. Uma tela passa para o app o que foi anotado no caderno, e o dossiê sai em PDF ou planilha e pode ser lido de volta. Um dock embaixo leva a Início, Sutra, Daimoku e Tema. O Sutra é para recitar o gongyo: trechos dos capítulos Hōben e Juryō do Sutra do Lótus, com pronúncia e tradução em português linha a linha, e sino. A aba Daimoku tem cronômetro e um gráfico em forma de flor de lótus vista de cima, que se pinta a cada 20 minutos, além de barras por semana, mês e ano. Um botão escolhe entre cinco temas: sutra iluminado (índigo e ouro), papel e tinta, gravura japonesa, glicínia (lilás claro) e lagoa. Também: livro de orações budista, sutra book, gráfico de daimoku.">
+<meta name="claude:search" content="Aplicativo da prática budista diária. A página inicial mostra quantos gongyos foram feitos, a semana desenhada como um lago de lótus e os minutos de daimoku. Dá para registrar gongyos e minutos de dias anteriores, e o histórico sai em PDF ou planilha e pode ser importado de volta. Um dock embaixo leva a Início, Sutra, Daimoku e Tema. O Sutra é para recitar o gongyo: trechos dos capítulos Hōben e Juryō do Sutra do Lótus, com pronúncia e tradução em português linha a linha, e sino. A aba Daimoku tem cronômetro e um gráfico em forma de flor de lótus vista de cima, que se pinta a cada 20 minutos, além de barras por semana, mês e ano. Um botão escolhe entre cinco temas: sutra iluminado (índigo e ouro), papel e tinta, gravura japonesa, glicínia (lilás claro) e lagoa. Também: livro de orações budista, sutra book, gráfico de daimoku.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Spectral:wght@400;500;700&family=Rokkitt:wght@400;500;700&display=swap">
@@ -214,7 +214,7 @@ body.gong #toast{bottom:auto;top:68px}#ini:not([hidden])~#toast{bottom:auto;top:
 <div id="reg" hidden><p class="linha"><span id="regt" role="status"></span><button id="desf" aria-label="Desfazer este gongyo">Desfazer</button></p>
 <p id="regd"></p><div class="chips" id="chips" role="group" aria-label="Somar minutos de daimoku"></div></div>
 <dl class="nums"><div><dt id="rot">gongyos feitos</dt><dd id="tot">–</dd><dd id="sub"></dd></div><div><dt id="minr">minutos de daimoku</dt><dd id="min">–</dd><dd id="mins"></dd></div></dl>
-<div class="par duo"><button class="cta" id="faz">Fazer gongyo</button><button id="jafiz">Já fiz sem o app</button></div><div class="par"><button data-a="cad">Passar do caderno</button><button data-a="dos">Dossiê</button></div><p class="small" id="nuvem" hidden>Por enquanto, tudo está guardado só neste aparelho. Salve o dossiê de vez em quando para não perder nada.</p>
+<div class="par duo"><button class="cta" id="faz">Fazer gongyo</button><button id="jafiz">Registrar gongyo</button></div><div class="par"><button data-a="cad">Dias anteriores</button><button data-a="dos">Histórico</button></div><p class="small" id="nuvem" hidden>Por enquanto, tudo está guardado só neste aparelho. Salve seu histórico de vez em quando para não perder nada.</p>
 </div></section>
 <nav id="fer" aria-label="Ferramentas" hidden>
 <select id="ir" aria-label="Ir para"></select>
@@ -249,14 +249,14 @@ body.gong #toast{bottom:auto;top:68px}#ini:not([hidden])~#toast{bottom:auto;top:
 <div class="per"><button id="p-ant" aria-label="Período anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><p aria-live="polite"><strong id="p-s"></strong><span id="p-n"></span></p><button id="p-prox" aria-label="Próximo período"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
 <div class="graf" id="graf"></div>
 <ul class="lista" id="lista" aria-label="Registros do período"></ul>
-<h2>Mais registros</h2><div class="par"><button data-a="cad">Passar do caderno</button><button data-a="dos">Dossiê</button></div>
+<h2>Registros</h2><div class="par"><button data-a="cad">Dias anteriores</button><button data-a="dos">Histórico</button></div>
 </div></div>
 </section>
 <dialog id="dlg" aria-labelledby="dlg-t"><h2 id="dlg-t">Escolha o tema</h2><div class="temas" id="temas"></div><button id="ok" class="ok">Pronto</button></dialog>
-<dialog id="cad" aria-labelledby="cad-t"><form id="cadf" novalidate><h2 id="cad-t">Passar do caderno</h2><p>Coloque o que você anotou em cada dia. Deixe em branco o que não fez.</p>
-<div class="cad" aria-hidden="true" style="margin-bottom:4px"><span>Dia</span><span>Gongyos</span><span>Daimoku (min)</span></div><div id="linhas"></div><button type="button" id="mais1">Mais um dia</button><p class="erro" id="cad-e" role="alert" hidden></p><button class="ok f">Somar ao app</button><button type="button" class="sai">Cancelar</button></form></dialog>
-<dialog id="dos" aria-labelledby="dos-t"><h2 id="dos-t">Dossiê</h2><p id="dos-r"></p><div class="par"><button id="d-pdf">Salvar em PDF</button><button id="d-csv">Salvar planilha</button></div><p class="small" id="dos-m" role="status"></p>
-<h3>Adicionar um dossiê</h3><p>Escolha o PDF ou a planilha que este app salvou. O que já estiver aqui não entra de novo.</p><label class="arq"><span id="arq-t">Escolher arquivo</span><input type="file" id="arq" accept=".pdf,.csv,.txt,application/pdf,text/csv"></label><p id="arq-r" role="status" hidden></p><button class="ok f" id="arq-ok" hidden></button><button class="sai">Fechar</button></dialog>
+<dialog id="cad" aria-labelledby="cad-t"><form id="cadf" novalidate><h2 id="cad-t">Dias anteriores</h2><p>Informe os gongyos e os minutos de daimoku de cada dia.</p>
+<div class="cad" aria-hidden="true" style="margin-bottom:4px"><span>Dia</span><span>Gongyos</span><span>Daimoku (min)</span></div><div id="linhas"></div><button type="button" id="mais1">Mais um dia</button><p class="erro" id="cad-e" role="alert" hidden></p><button class="ok f">Salvar</button><button type="button" class="sai">Cancelar</button></form></dialog>
+<dialog id="dos" aria-labelledby="dos-t"><h2 id="dos-t">Histórico</h2><p id="dos-r"></p><div class="par"><button id="d-pdf">Salvar em PDF</button><button id="d-csv">Salvar planilha</button></div><p class="small" id="dos-m" role="status"></p>
+<h3>Importar histórico</h3><p>Escolha um PDF ou uma planilha salvos aqui. Registros repetidos são ignorados.</p><label class="arq"><span id="arq-t">Escolher arquivo</span><input type="file" id="arq" accept=".pdf,.csv,.txt,application/pdf,text/csv"></label><p id="arq-r" role="status" hidden></p><button class="ok f" id="arq-ok" hidden></button><button class="sai">Fechar</button></dialog>
 <div id="toast" role="status" hidden><span id="toast-t"></span><button id="toast-b">Desfazer</button></div>
 <nav id="dock" aria-label="Menu"><button data-v="ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 10.500C6.500 9.500 10 7 12 3.500c2 3.500 5.500 6 9.500 7M5 10.500V20h14v-9.500M10 20v-5.500h4V20"/></svg><span>Início</span></button><button data-v="gongyo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.500 4.500 6 4 2.500 4.500V19c3.500-.5 7 0 9.500 1.500 2.500-1.500 6-2 9.500-1.500V4.500C18 4 14.500 4.500 12 6zM12 6v14.500M15.500 9v6M18.500 8.700v6M5.500 8.700v6M8.500 9v6"/></svg><span>Sutra</span></button><button data-v="daimoku"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="20.0" cy="10.5" r="1.700"/><circle cx="18.5" cy="14.6" r="1.700"/><circle cx="14.5" cy="17.2" r="1.700"/><circle cx="9.5" cy="17.2" r="1.700"/><circle cx="5.5" cy="14.6" r="1.700"/><circle cx="4.0" cy="10.5" r="1.700"/><circle cx="5.5" cy="6.4" r="1.700"/><circle cx="9.5" cy="3.8" r="1.700"/><circle cx="14.5" cy="3.8" r="1.700"/><circle cx="18.5" cy="6.4" r="1.700"/><path d="M12 19.200v3"/></svg><span id="dk-d">Daimoku</span></button><button id="tema" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18z"/></svg><span>Tema</span></button></nav>
 <footer hidden><button id="casa" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 10.500C6.500 9.500 10 7 12 3.500c2 3.500 5.500 6 9.500 7M5 10.500V20h14v-9.500M10 20v-5.500h4V20"/></svg></button><button id="ant">Anterior</button><span id="n" aria-live="polite"></span><button id="prox">Próxima</button></footer>
@@ -660,15 +660,15 @@ no.sort((a,b)=>a.v<b.v?1:-1);
 const li=$('lista');li.textContent='';
 if(!no.length){const x=document.createElement('li');x.textContent=esc?'Nenhum daimoku nesta data.':per.o?'Nenhum daimoku registrado neste período.':'Nada registrado ainda. Inicie o cronômetro ou some minutos abaixo.';li.append(x)}
 for(const x of no.slice(0,60)){const d=new Date(+x.v.slice(0,4),x.v.slice(5,7)-1,+x.v.slice(8,10)),l=document.createElement('li'),a=document.createElement('span'),b=document.createElement('small'),c=document.createElement('button');
-a.textContent=dur(x.s);b.textContent=`${SEM[d.getDay()]}, ${cm(d)}`+(x.o=='m'?', do caderno':` às ${x.v.slice(11)}`)+(x.o=='g'?', no gongyo':'');a.append(b);c.textContent='Apagar';c.setAttribute('aria-label',`Apagar ${dur(x.s)} de ${cm(d)}`);
+a.textContent=dur(x.s);b.textContent=`${SEM[d.getDay()]}, ${cm(d)}`+(x.o=='m'?', registro manual':` às ${x.v.slice(11)}`)+(x.o=='g'?', no gongyo':'');a.append(b);c.textContent='Apagar';c.setAttribute('aria-label',`Apagar ${dur(x.s)} de ${cm(d)}`);
 c.onclick=()=>{tiraD(x.id,x.v);avisa(dur(x.s)+' apagados.',()=>muda(x.id,x.v.slice(0,7),{v:x.v,s:x.s,o:x.o},'d'))};l.append(a,c);li.append(l)}};
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{per={p:b.dataset.p,o:0};esc=null;try{localStorage.setItem('gongyo-periodo',per.p)}catch{}pintaD()});
 $('p-ant').onclick=()=>{per.o--;esc=null;pintaD()};$('p-prox').onclick=()=>{per.o++;esc=null;pintaD()};
 $('graf').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k){esc=esc==k?null:k;pintaD();$('graf').querySelector(`[data-k="${k}"]`).focus()}};
 
-// Caderno: cada linha é um dia. Gongyo feito sem o app guarda só a data, sem hora.
+// Dias anteriores: cada linha é um dia. Gongyo feito sem o app guarda só a data, sem hora.
 const linha=(d='',g='',m='')=>{const l=document.createElement('div');l.className='cad';l.innerHTML='<input type="date" aria-label="Dia"><input type="number" inputmode="numeric" min="0" max="20" step="1" aria-label="Gongyos"><input type="number" inputmode="numeric" min="0" max="1440" step="1" aria-label="Minutos de daimoku">';const i=l.children;i[0].value=d;i[0].max=dk(new Date());i[1].value=g;i[2].value=m;$('linhas').append(l);return l};
-$('jafiz').onclick=()=>{const v=dk(new Date()),a=[{id:novo('g'),m:v.slice(0,7),v,c:'g'}];diaS=null;abriu=true;varios(a);abriu=false;avisa('Gongyo de hoje somado.',()=>varios(a.map(x=>({...x,v:null}))))};
+$('jafiz').onclick=()=>{const v=dk(new Date()),a=[{id:novo('g'),m:v.slice(0,7),v,c:'g'}];diaS=null;abriu=true;varios(a);abriu=false;avisa('Gongyo de hoje registrado.',()=>varios(a.map(x=>({...x,v:null}))))};
 const linhas=()=>[...$('linhas').children].map(l=>[...l.children].map(i=>i.value));
 const abreCad=r=>{$('linhas').textContent='';$('cad-e').hidden=true;(r||[[dk(new Date())]]).forEach(x=>linha(...x));$('cad').showModal()};
 $('cadf').oninput=()=>$('cad-e').hidden=true;
@@ -679,19 +679,19 @@ if(n.validity.badInput||!Number.isInteger(N)||N<0||N>20)return erro('Em gongyos,
 if(!N&&!M)continue;if(!d.value||d.value>h)return erro('Escolha hoje ou um dia que já passou.',d);
 const mes=d.value.slice(0,7);for(let k=0;k<N;k++)a.push({id:novo('g'),m:mes,v:d.value,c:'g'});if(M)a.push({id:novo('d'),m:mes,v:{v:d.value+'T12:00',s:M*60,o:'m'},c:'d'});g+=N;s+=M*60}
 if(!a.length)return erro('Preencha os gongyos ou os minutos de pelo menos um dia.',$('linhas').querySelector('input:nth-child(2)'));
-$('cad').close();varios(a);avisa([g&&g+(g==1?' gongyo':' gongyos'),s&&dur(s)+' de daimoku'].filter(Boolean).join(' e ')+' do caderno no app.',()=>varios(a.map(x=>({...x,v:null}))))};
+$('cad').close();varios(a);avisa([g&&g+(g==1?' gongyo':' gongyos'),s&&dur(s)+' de daimoku'].filter(Boolean).join(' e ')+' no seu histórico.',()=>varios(a.map(x=>({...x,v:null}))))};
 
-// Dossiê: PDF e planilha com todos os registros. Os dois podem ser lidos de volta; o PDF leva uma cópia dos dados dentro dele.
+// Histórico: PDF e planilha com todos os registros. Os dois podem ser lidos de volta; o PDF leva uma cópia dos dados dentro dele.
 // Linha de dados: [tipo g|d, id, data e hora, segundos, origem].
 const todos=()=>{const g=tudo('g'),d=tudo('d'),R=[];for(const k in g)if(typeof g[k]=='string')R.push(['g',k,g[k],0,'']);for(const k in d)if(d[k]&&typeof d[k].v=='string'&&d[k].s>0)R.push(['d',k,d[k].v,+d[k].s,d[k].o]);return R.sort((a,b)=>a[2]<b[2]?-1:a[2]>b[2]?1:0)};
-const ORI={g:'no gongyo',t:'cronômetro',m:'caderno'},hora=x=>x[4]=='m'?'':x[2].slice(11),dBR=v=>v.slice(8,10)+'/'+v.slice(5,7)+'/'+v.slice(0,4),origem=x=>x[0]=='g'?(x[2].length>10?'no app':'sem o app'):ORI[x[4]]||'';
+const ORI={g:'no gongyo',t:'cronômetro',m:'registro manual'},hora=x=>x[4]=='m'?'':x[2].slice(11),dBR=v=>v.slice(8,10)+'/'+v.slice(5,7)+'/'+v.slice(0,4),origem=x=>x[0]=='g'?(x[2].length>10?'no app':'registro manual'):ORI[x[4]]||'';
 const ng=n=>n.toLocaleString('pt-BR')+(n==1?' gongyo':' gongyos');
 const conta2=R=>{const g=R.filter(x=>x[0]=='g').length,s=R.reduce((a,x)=>a+x[3],0);return[ng(g),s&&dur(s)+' de daimoku'].filter((x,i)=>x&&(i||g)).join(' e ')+', de '+dBR(R[0][2])+' a '+dBR(R.at(-1)[2])};
 const csv=R=>'\ufeff'+[['Registro','Data','Hora','Minutos','Segundos','Como foi marcado','Código'],...R.map(x=>[x[0]=='g'?'Gongyo':'Daimoku',dBR(x[2]),hora(x),x[0]=='g'?'':Math.floor(x[3]/60),x[0]=='g'?'':x[3]%60,origem(x),x[1]])].map(l=>l.join(';')).join('\r\n')+'\r\n';
 const pdf=R=>{const pgs=[];let s='',y=0;const esc=t=>String(t).replace(/[\\()]/g,'\\$&').replace(/[^\x20-\xff]/g,'-');
 const T=(x,t,z=10.5,b=0,c='.12 .12 .12',yy=y)=>s+=`BT /F${b+1} ${z} Tf ${c} rg ${x} ${yy.toFixed(1)} Td (${esc(t)}) Tj ET\n`,ret=(x,yy,w,h,c)=>s+=`${c} rg ${x} ${yy.toFixed(1)} ${w.toFixed(1)} ${h} re f\n`,CZ='.4 .38 .35',LI='.83 .81 .76',VM='.7 .13 .16';
 const nova=()=>{if(s)pgs.push(s);s='';y=780},cab=(c)=>{c.forEach(([x,t])=>T(x,t,9.5,1,CZ));ret(50,y-6,495,.8,LI);y-=21},cabe=(h,c)=>{if(y-h<60){nova();if(c)cab(c)}};
-nova();T(50,'Dossiê da prática budista',24,1);y-=20;T(50,'Gerado em '+dBR(dk(new Date()))+'. Registros de '+dBR(R[0][2])+' a '+dBR(R.at(-1)[2])+'.',10.5,0,CZ);y-=44;
+nova();T(50,'Histórico da prática budista',24,1);y-=20;T(50,'Gerado em '+dBR(dk(new Date()))+'. Registros de '+dBR(R[0][2])+' a '+dBR(R.at(-1)[2])+'.',10.5,0,CZ);y-=44;
 const G=R.filter(x=>x[0]=='g'),D=R.filter(x=>x[0]=='d'),tot=D.reduce((a,x)=>a+x[3],0),dd={};D.forEach(x=>{const k=x[2].slice(0,10);dd[k]=(dd[k]||0)+x[3]});const nd=Object.keys(dd).length,mx=Object.entries(dd).sort((a,b)=>b[1]-a[1])[0];
 T(50,G.length.toLocaleString('pt-BR'),30,1,VM);T(220,Math.floor(tot/60).toLocaleString('pt-BR'),30,1,VM);T(390,new Set(R.map(x=>x[2].slice(0,10))).size.toLocaleString('pt-BR'),30,1,VM);y-=17;T(50,'gongyos');T(220,'minutos de daimoku'+(tot>=3600?' ('+dur(tot)+')':''));T(390,'dias com prática');y-=30;
 if(nd){T(50,`Média de ${dur(tot/nd)} por dia com daimoku. Dia com mais daimoku: ${dBR(mx[0])}, com ${dur(mx[1])}.`);y-=32}
@@ -708,7 +708,7 @@ const baixa=window.claude?.use?.('downloads').catch(()=>null)??Promise.resolve(n
 const diz=x=>$('dos-m').textContent=x;
 const salva=async(tipo)=>{const R=todos();if(!R.length)return diz('Ainda não há registros para salvar.');diz('');
 if(!podeB){if(tipo=='pdf')return diz('Aqui não dá para salvar arquivos. Abra o app pelo navegador, com a conta Claude, ou copie a planilha.');try{await navigator.clipboard.writeText(csv(R));diz('Planilha copiada. Cole em uma nota ou mensagem para guardar.')}catch{diz('Não foi possível copiar. Tente abrir o app pelo navegador.')}return}
-try{const d=await baixa;if(!d)return salva(tipo);await d.save({filename:`minha-pratica-${dk(new Date())}.${tipo}`,data:tipo=='pdf'?pdf(R):csv(R)});diz('Dossiê salvo com '+(R.length==1?'1 registro.':R.length.toLocaleString('pt-BR')+' registros.'))}
+try{const d=await baixa;if(!d)return salva(tipo);await d.save({filename:`minha-pratica-${dk(new Date())}.${tipo}`,data:tipo=='pdf'?pdf(R):csv(R)});diz('Histórico salvo com '+(R.length==1?'1 registro.':R.length.toLocaleString('pt-BR')+' registros.'))}
 catch(e){diz(e?.code=='declined'?'Nada foi salvo.':e?.code=='rate_limited'?'Espere um instante e tente de novo.':'Não foi possível salvar aqui. Abra o app em um navegador e tente de novo.')}};
 $('d-pdf').onclick=()=>salva('pdf');$('d-csv').onclick=()=>salva('csv');
 // Leitura: aceita o PDF, a planilha do app e a planilha salva de novo por Excel ou Google (muda o separador e a data).
@@ -728,7 +728,7 @@ if(!ok.length)return arqR('O arquivo não tem nenhum registro que o app consiga 
 arqR('O arquivo tem '+conta2(ok)+'.'+(novos.length==ok.length?'':novos.length?` ${ok.length-novos.length} já ${ok.length-novos.length==1?'está':'estão'} no app.`:' Tudo já está no app.')+(ruins?` ${ruins} ${ruins==1?'linha não pôde ser lida.':'linhas não puderam ser lidas.'}`:''));
 $('arq-ok').hidden=!novos.length;$('arq-ok').textContent=novos.length==1?'Adicionar 1 registro':`Adicionar ${novos.length.toLocaleString('pt-BR')} registros`};
 $('arq-ok').onclick=()=>{const a=novos.map(([c,id,v,s,o])=>({id:id||novo(c),m:v.slice(0,7),c,v:c=='g'?v:{v,s,o}}));limpaArq();$('dos').close();varios(a);avisa(a.length==1?'1 registro adicionado.':a.length.toLocaleString('pt-BR')+' registros adicionados.',()=>varios(a.map(x=>({...x,v:null}))))};
-const abreDos=()=>{const R=todos();limpaArq();diz('');$('dos-r').textContent=R.length?conta2(R)+'.':'Ainda não há registros. Se você já tem um dossiê, adicione abaixo.';$('d-pdf').disabled=$('d-csv').disabled=!R.length;$('dos').showModal()};
+const abreDos=()=>{const R=todos();limpaArq();diz('');$('dos-r').textContent=R.length?conta2(R)+'.':'Ainda não há registros. Se você já tem um histórico salvo, importe abaixo.';$('d-pdf').disabled=$('d-csv').disabled=!R.length;$('dos').showModal()};
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>b.dataset.a=='cad'?abreCad():abreDos());document.querySelectorAll('.sai').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('chips').innerHTML=[5,10,15,20,30,60].map(m=>`<button data-m="${m}">${m}</button>`).join('');
 $('chips').onclick=e=>{const m=+e.target.dataset.m;if(!m||!ult)return;const u=ult,v=agora(),id=somaD(m*60,v,'g');u.ids.push(id);pintaD();avisa(m+' min de daimoku somados.',()=>tiraD(id,v))};
