@@ -40,9 +40,7 @@ h1{flex:1;font-size:clamp(44px,14vw,66px);line-height:1}
 #ceu.viva>svg{display:none}
 #tempo{min-height:36px;margin-top:8px;padding:0 14px;border-radius:18px;font-size:14px;font-weight:700;background:#ffffffc9;color:#1d2b3a;max-width:100%;text-align:start}
 #tempo:hover{background:#fff}
-#tempo[disabled]{cursor:progress}
 .topoc h1,#resumo{text-shadow:0 0 14px color-mix(in srgb,var(--c1) 70%,transparent)}
-dialog a{color:inherit}
 .m1{fill:var(--m1)}.m2{fill:var(--m2)}.m3{fill:var(--m3)}
 .noct{display:none}[data-ceu=noite] .noct{display:block}[data-ceu=noite] .diur{display:none}
 .nuvem{fill:#fff;opacity:.72;animation:vai 50s ease-in-out infinite alternate}.nuvem+.nuvem{animation-duration:70s;animation-direction:alternate-reverse}
@@ -249,7 +247,7 @@ dialog label{display:block;font-weight:600;margin-top:10px}
 <dialog id="dfoto" aria-label="Foto"><img id="gr" alt="Foto do dia"><div class="ac"><button class="leve mal" id="tira">Remover foto</button><button class="forte" data-x>Fechar</button></div></dialog>
 <dialog id="dcarta" aria-labelledby="dct"><form id="fcarta"><h2 id="dct">Carta para depois</h2><label>Mensagem<textarea id="ctxt" rows="7" maxlength="20000" required></textarea></label><div class="filtro" id="cpre" role="group" aria-label="Quando abrir"><button type="button" class="ch" data-n="1">1 mês</button><button type="button" class="ch" data-n="6">6 meses</button><button type="button" class="ch" data-n="0">Fim do ano</button><button type="button" class="ch" data-n="12">1 ano</button></div><label>Abrir em<input id="cdata" type="date" required></label><p id="cerro" role="alert"></p><div class="ac"><button type="button" class="leve" data-x>Cancelar</button><button class="forte" id="cok">Lacrar</button></div></form></dialog>
 <dialog id="dler" aria-labelledby="lt"><h2 id="lt"></h2><p id="ltxt"></p><div class="ac"><button class="leve mal" id="lapaga">Apagar</button><button class="forte" data-x>Fechar</button></div></dialog>
-<dialog id="dtempo" aria-labelledby="dtt"><form id="ftempo"><h2 id="dtt">Tempo na lagoa</h2><label>Sua cidade<input id="fcid" maxlength="80" autocomplete="address-level2" placeholder="Cidade e estado"></label><p id="tinfo"></p><div class="ac" style="justify-content:flex-start;margin:0 0 14px"><button class="forte" id="tok">Buscar o tempo</button></div><p style="margin-bottom:0">Ou escolha você:</p><div class="filtro" id="tman" role="group" aria-label="Escolher o tempo"></div><div class="ac"><button type="button" class="leve" data-x>Fechar</button></div></form></dialog>
+<dialog id="dtempo" aria-labelledby="dtt"><h2 id="dtt">Tempo na lagoa</h2><div class="filtro" id="tman" role="group" aria-label="Escolher o tempo"></div><div class="ac"><button type="button" class="leve" data-x>Fechar</button></div></dialog>
 <dialog id="dap" aria-label="Apagar"><p>O texto e as fotos deste dia serão apagados e não dá para recuperar.</p><div class="ac"><button class="leve" data-x>Cancelar</button><button class="leve mal" id="apsim">Apagar</button></div></dialog>
 
 <script>
@@ -844,30 +842,13 @@ document.addEventListener('visibilitychange',liga);
 addEventListener('resize',()=>espelha());
 setInterval(pintaCeu,60000);pintaCeu();$('florp').outerHTML=flor('otimo');
 
-/* tempo na cidade: o Claude busca na web, a resposta vale por 3 horas e fica salva para os outros aparelhos */
-let amostra=null,cfgD=null,cfg={},buscando=false,tentou=0; // tentou: hora da última busca automática
-const VALE=3*36e5;
-function aplica(c){if(!c||!TEMPOS[c.cond])return;clima={cond:c.cond,vento:Math.max(0,Math.min(140,+c.vento||0)),dir:((+c.dir||0)%360+360)%360,temp:typeof c.temp==='number'?c.temp:null};espelha();rotulo()}
-function rotulo(){const b=$('tempo'),c=cfg.clima;b.hidden=!cfgD;b.disabled=buscando;
-  b.textContent=buscando?'Vendo o tempo…':!c?'Ligar o tempo da sua cidade':c.manual?TEMPOS[c.cond][0]:`${typeof c.temp==='number'?Math.round(c.temp)+'°, ':''}${TEMPOS[c.cond][0].toLowerCase()}, vento ${Math.round(c.vento)} km/h`}
-async function buscaTempo(){
-  const cid=(cfg.cidade||'').trim();if(!cid||buscando||!amostra)return false;buscando=true;rotulo();let ok=false;
-  try{
-    const r=await amostra.json(`Busque na web as condições do tempo AGORA em ${JSON.stringify(cid)} (se não houver cidade com país, considere Brasil). Hora local: ${new Date().toLocaleString('pt-BR')}. Responda só com um JSON: {"cond":"limpo|parcial|nublado|garoa|chuva|tempestade|neblina","vento":velocidade do vento em km/h,"dir":graus de onde o vento vem (0 norte, 90 leste, 180 sul, 270 oeste),"temp":temperatura em °C,"fonte":"URL da página usada"}. Se não achar dados de hoje, responda {"erro":true}.`,{webSearch:true,cache:{gcTime:VALE,refresh:true}});
-    if(r&&TEMPOS[r.cond]&&Number.isFinite(+r.vento)){cfg={...cfg,clima:{cond:r.cond,vento:+r.vento,dir:Number.isFinite(+r.dir)?+r.dir:90,temp:Number.isFinite(r.temp)?r.temp:null,fonte:/^https:\/\//.test(r.fonte||'')?String(r.fonte).slice(0,500):'',em:Date.now()}};ok=true;aplica(cfg.clima);await cfgD.set(cfg).catch(()=>{})}
-    else $('tinfo').textContent='Não achei o tempo de agora para essa cidade. Confira o nome ou escolha abaixo.';
-  }catch(e){$('tinfo').textContent=e?.code==='not_granted'?'Falta permitir que a página use o Claude. Você pode escolher o tempo abaixo.':e?.code==='rate_limited'?'Limite de uso atingido. Tente mais tarde ou escolha abaixo.':'Não consegui buscar agora. Tente de novo ou escolha abaixo.'}
-  buscando=false;rotulo();return ok;
-}
-function talvezBusca(){if(Date.now()-tentou<18e5||!amostra||!cfg.cidade||cfg.clima?.manual||Date.now()-(cfg.clima?.em||0)<VALE)return;tentou=Date.now();buscaTempo()}
+/* tempo da lagoa: escolhido à mão, sem consulta a nada de fora */
+let cfgD=null,cfg={};
+function aplica(c){if(!c||!c.manual||!TEMPOS[c.cond])return;clima={cond:c.cond,vento:Math.max(0,Math.min(140,+c.vento||0)),dir:((+c.dir||0)%360+360)%360};espelha()}
+function rotulo(){const b=$('tempo'),v=clima.cond==='parcial'&&clima.vento>30;b.hidden=!cfgD;b.textContent=v?'Ventania':TEMPOS[clima.cond][0];b.setAttribute('aria-label','Trocar o tempo: '+b.textContent)}
 $('tman').innerHTML=[['limpo',6],['parcial',11],['nublado',16],['garoa',12],['chuva',26],['tempestade',58],['neblina',3],['parcial',42,'Ventania']].map(([c,v,n])=>`<button type="button" class="ch" data-t="${c}" data-v="${v}">${n||TEMPOS[c][0]}</button>`).join('');
-$('tman').onclick=e=>{const b=e.target.closest('button');if(!b||!cfgD)return;cfg={...cfg,clima:{cond:b.dataset.t,vento:+b.dataset.v,dir:clima.dir,manual:true,em:Date.now()}};aplica(cfg.clima);cfgD.set(cfg).catch(()=>{});$('dtempo').close()};
-$('tempo').onclick=()=>{$('fcid').value=cfg.cidade||'';const i=$('tinfo'),c=cfg.clima;i.textContent='';$('tok').hidden=!amostra;
-  if(!amostra)i.textContent='A busca automática não está disponível aqui. Escolha o tempo abaixo.';
-  else if(c&&!c.manual){i.textContent='Visto às '+new Date(c.em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'. ';if(/^https:\/\//.test(c.fonte||'')){const a=document.createElement('a');a.href=c.fonte;a.target='_blank';a.rel='noopener';a.textContent='Fonte';i.append(a)}}
-  else i.textContent='O Claude procura na web o tempo de agora e a lagoa acompanha.';$('dtempo').showModal()};
-$('ftempo').onsubmit=async e=>{e.preventDefault();const c=$('fcid').value.trim();if(!c){$('tinfo').textContent='Escreva o nome da cidade.';return}
-  cfg={...cfg,cidade:c};$('tinfo').textContent='Procurando…';$('tok').disabled=true;const ok=await buscaTempo();$('tok').disabled=false;if(ok)$('dtempo').close()};
+$('tman').onclick=e=>{const b=e.target.closest('button');if(!b||!cfgD)return;cfg={clima:{cond:b.dataset.t,vento:+b.dataset.v,dir:clima.dir,manual:true}};aplica(cfg.clima);rotulo();cfgD.set(cfg).catch(()=>{});$('dtempo').close()};
+$('tempo').onclick=()=>$('dtempo').showModal();
 
 /* cartas */
 const KC='diario-carta';
@@ -910,7 +891,7 @@ $('copiar').onclick=async()=>{
   let m='Copiado';try{await navigator.clipboard.writeText(t)}catch(e){m='Não consegui copiar'}
   $('copiar').textContent=m;setTimeout(()=>$('copiar').textContent='Copiar todos os textos',2000);
 };
-document.addEventListener('visibilitychange',()=>{if(document.hidden){salva();toca(false)}else{pintaCeu();talvezBusca();if(!ed){inicio();verCartas()}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){salva();toca(false)}else{pintaCeu();if(!ed){inicio();verCartas()}}});
 addEventListener('resize',()=>{if(!ed)mare([...dias.values()].filter(tem));if(ed){cresce($('titulo'));cresce($('texto'))}});
 hot?.snapshot?.(()=>({r:ras(),mes}));
 
@@ -927,8 +908,7 @@ async function start(d){
   ncol=db.collection('data/users/'+id+'/lists/cartas');
   ncol.onSnapshot(s=>{cartas=s.docs.map(d=>({texto:'',...d.data(),id:d.id})).filter(c=>/^\d{4}-\d\d-\d\d$/.test(c.abre)&&/^\d{4}-\d\d-\d\d$/.test(c.criada));verCartas()},()=>{});
   cfgD=db.doc('data/users/'+id+'/config');
-  cfgD.onSnapshot(s=>{if(buscando)return;cfg=s.exists?{...s.data()}:{};if(cfg.clima)aplica(cfg.clima);rotulo();if(!s.metadata?.fromCache)talvezBusca()},()=>{});
-  usa('sample').then(async x=>{if(!x)return;const l=await x.limits().catch(()=>null);if(l?.webSearch){amostra=x;talvezBusca()}});
+  cfgD.onSnapshot(s=>{cfg=s.exists?{...s.data()}:{};aplica(cfg.clima);rotulo()},()=>{});
   usa('assets').then(a=>{assets=a;$('addf').hidden=!a});
   usa('dictation').then(x=>{if(!x)return;dict=x;$('mic').hidden=false;
     x.onPartial(({text})=>{$('ouvindo').textContent=text});
