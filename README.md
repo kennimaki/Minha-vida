@@ -25,3 +25,7 @@ e dá para ouvir o mês como música. O painel tem pergunta do dia, sequência, 
 cartas para o futuro, fotos e o ano.
 Roda em https://claude.ai/artifact/CTzbqe6KaQbTi8CNnvtNGq e salva cada dia em
 `data/users/<id>/lists/dias/<AAAA-MM-DD>`; as cartas ficam em `data/users/<id>/lists/cartas`.
+
+A paisagem (céu, serras, árvores, capim) segue o vento e o tempo da cidade informada na página.
+O tempo vem de uma busca na web feita pelo Claude (capacidade `sample` com `webSearch`), vale por
+3 horas e fica, com a cidade, em `data/users/<id>/config`. Também dá para escolher o tempo à mão.

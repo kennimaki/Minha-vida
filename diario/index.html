@@ -36,6 +36,13 @@ h1{flex:1;font-size:clamp(44px,14vw,66px);line-height:1}
 .q:hover:not(:disabled){background:#ffffff38}
 .q:disabled{opacity:.35;cursor:default}
 #aviso{background:#ffd75e;color:#37193f;border-radius:14px;padding:10px 14px;margin-top:10px;font-weight:700}
+#cena{position:absolute;inset:0;width:100%;height:100%}
+#ceu.viva>svg{display:none}
+#tempo{min-height:36px;margin-top:8px;padding:0 14px;border-radius:18px;font-size:14px;font-weight:700;background:#ffffffc9;color:#1d2b3a;max-width:100%;text-align:start}
+#tempo:hover{background:#fff}
+#tempo[disabled]{cursor:progress}
+.topoc h1,#resumo{text-shadow:0 0 14px color-mix(in srgb,var(--c1) 70%,transparent)}
+dialog a{color:inherit}
 .m1{fill:var(--m1)}.m2{fill:var(--m2)}.m3{fill:var(--m3)}
 .noct{display:none}[data-ceu=noite] .noct{display:block}[data-ceu=noite] .diur{display:none}
 .nuvem{fill:#fff;opacity:.72;animation:vai 50s ease-in-out infinite alternate}.nuvem+.nuvem{animation-duration:70s;animation-direction:alternate-reverse}
@@ -180,6 +187,7 @@ dialog label{display:block;font-weight:600;margin-top:10px}
 <body>
 <main id="ini">
 <div id="ceu">
+<canvas id="cena" aria-hidden="true"></canvas>
 <svg viewBox="0 0 390 316" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <g class="noct"><circle class="est" cx="125" cy="83" r="1"/><circle class="est" cx="374" cy="107" r="1.3"/><circle class="est" cx="84" cy="29" r="1"/><circle class="est" cx="15" cy="108" r="1.8"/><circle class="est" cx="153" cy="21" r="1"/><circle class="est" cx="271" cy="143" r="1.3"/><circle class="est" cx="146" cy="50" r="1"/><circle class="est" cx="139" cy="60" r="1"/><circle class="est" cx="333" cy="72" r="1.3"/><circle class="est" cx="104" cy="48" r="1.3"/><circle class="est" cx="153" cy="166" r="1.8"/><circle class="est" cx="195" cy="28" r="1.8"/><circle class="est" cx="177" cy="105" r="1.8"/><circle class="est" cx="132" cy="51" r="1"/><circle class="est" cx="247" cy="77" r="1"/><circle class="est" cx="285" cy="82" r="1"/><circle class="est" cx="154" cy="152" r="1.8"/><circle class="est" cx="164" cy="136" r="1"/><circle class="est" cx="216" cy="114" r="1.8"/><circle class="est" cx="152" cy="116" r="1.3"/><circle class="est" cx="87" cy="65" r="1.3"/><circle class="est" cx="137" cy="17" r="1"/><circle class="est" cx="28" cy="124" r="1.8"/><circle class="est" cx="148" cy="138" r="1.8"/><circle class="est" cx="336" cy="126" r="1.8"/><circle class="est" cx="180" cy="43" r="1.8"/><circle class="est" cx="105" cy="23" r="1.3"/><circle class="est" cx="108" cy="168" r="1.8"/><circle class="est" cx="230" cy="76" r="1"/><circle class="est" cx="187" cy="117" r="1.8"/><circle class="est" cx="306" cy="88" r="1.8"/><circle class="est" cx="290" cy="56" r="1.3"/><circle class="est" cx="56" cy="21" r="1.8"/><circle class="est" cx="122" cy="77" r="1.8"/><circle class="est" cx="320" cy="66" r="1"/><circle class="est" cx="174" cy="51" r="1.3"/><circle class="est" cx="240" cy="12" r="1"/><circle class="est" cx="187" cy="27" r="1.3"/></g>
 <g class="diur"><circle cx="262" cy="196" r="62" fill="#fff" opacity=".22"/><circle cx="262" cy="196" r="46" fill="#ffe27a"/></g>
@@ -196,6 +204,7 @@ dialog label{display:block;font-weight:600;margin-top:10px}
 <button class="q" id="mant" aria-label="Mês anterior"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
 <button class="q" id="mprox" aria-label="Próximo mês"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
 <p id="resumo" role="status">Carregando…</p>
+<button id="tempo" hidden></button>
 <p id="aviso" role="status" hidden></p>
 </div></div>
 <div id="agua">
@@ -240,6 +249,7 @@ dialog label{display:block;font-weight:600;margin-top:10px}
 <dialog id="dfoto" aria-label="Foto"><img id="gr" alt="Foto do dia"><div class="ac"><button class="leve mal" id="tira">Remover foto</button><button class="forte" data-x>Fechar</button></div></dialog>
 <dialog id="dcarta" aria-labelledby="dct"><form id="fcarta"><h2 id="dct">Carta para depois</h2><label>Mensagem<textarea id="ctxt" rows="7" maxlength="20000" required></textarea></label><div class="filtro" id="cpre" role="group" aria-label="Quando abrir"><button type="button" class="ch" data-n="1">1 mês</button><button type="button" class="ch" data-n="6">6 meses</button><button type="button" class="ch" data-n="0">Fim do ano</button><button type="button" class="ch" data-n="12">1 ano</button></div><label>Abrir em<input id="cdata" type="date" required></label><p id="cerro" role="alert"></p><div class="ac"><button type="button" class="leve" data-x>Cancelar</button><button class="forte" id="cok">Lacrar</button></div></form></dialog>
 <dialog id="dler" aria-labelledby="lt"><h2 id="lt"></h2><p id="ltxt"></p><div class="ac"><button class="leve mal" id="lapaga">Apagar</button><button class="forte" data-x>Fechar</button></div></dialog>
+<dialog id="dtempo" aria-labelledby="dtt"><form id="ftempo"><h2 id="dtt">Tempo na lagoa</h2><label>Sua cidade<input id="fcid" maxlength="80" autocomplete="address-level2" placeholder="Cidade e estado"></label><p id="tinfo"></p><div class="ac" style="justify-content:flex-start;margin:0 0 14px"><button class="forte" id="tok">Buscar o tempo</button></div><p style="margin-bottom:0">Ou escolha você:</p><div class="filtro" id="tman" role="group" aria-label="Escolher o tempo"></div><div class="ac"><button type="button" class="leve" data-x>Fechar</button></div></form></dialog>
 <dialog id="dap" aria-label="Apagar"><p>O texto e as fotos deste dia serão apagados e não dá para recuperar.</p><div class="ac"><button class="leve" data-x>Cancelar</button><button class="leve mal" id="apsim">Apagar</button></div></dialog>
 
 <script>
@@ -496,7 +506,7 @@ $('agua').onclick=e=>{const r=$('agua').getBoundingClientRect();const x=e.client
 
 /* água: um shader espelha o desenho do céu e o quebra com ondas; sem WebGL fica o degradê do CSS */
 const FS=`precision highp float;
-uniform vec2 R;uniform float T,S,K;uniform sampler2D C,P;uniform vec3 A,B,F,L;uniform vec2 sol;uniform vec4 G[12];
+uniform vec2 R;uniform float T,S,K;uniform sampler2D C,P;uniform vec3 A,B,F,L;uniform vec2 sol;uniform vec4 G[12];uniform float V,Q;
 float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float onda(vec2 p){ // ondas achatadas perto da margem e largas perto de quem olha
@@ -510,6 +520,8 @@ void main(){
   for(int i=0;i<12;i++){vec4 a=G[i];float t=T-a.z;if(a.w<=0.||t<0.||t>3.5)continue;
     vec2 v=(p-a.xy)*vec2(1.,1.5);float l=length(v)+.001,w=l-t*52.;
     float k=sin(w*.34)*exp(-w*w*.0045)*exp(-t*1.1)*a.w*smoothstep(0.,.12,t);g+=v/l*k*.075;anel+=k;}
+  g*=.6+V*.75;
+  if(Q>0.){for(int j=0;j<2;j++){float z=j==0?19.:31.;vec2 ce=p/vec2(z,z*.62)+float(j)*7.3,ic=floor(ce);float a=h(ic),t=fract(T*(.8+a*.5)+a*9.);if(h(ic+floor(T*(.8+a*.5)+a*9.))>1.-Q*.55){vec2 v=fract(ce)-.5;float l=length(v),w=(l-t*.45)*26.;float k=sin(w)*exp(-w*w*.12)*(1.-t);g+=v/(l+.01)*k*.05;anel+=k*.35;}}}
   float f=.25+smoothstep(0.,.35,d);
   vec2 q=vec2(p.x+g.x*520.*f+(o-.5)*26.*f,p.y*.8+g.y*330.*f);
   float y=clamp(q.y/S,.004,.995);
@@ -533,7 +545,7 @@ void main(){
   gl_FragColor=vec4(c,1);
 }`;
 const mar=$('mar'),calmo=matchMedia('(prefers-reduced-motion:reduce)');
-let gl=null,U={},gotas=Array.from({length:12},()=>[0,0,-9,0]),gi=0,t0=performance.now(),quadro=0,visto=true,espera=0,proxG=0,proxT=0;
+let gl=null,U={},gotas=Array.from({length:12},()=>[0,0,-9,0]),gi=0,t0=performance.now(),quadro=0,visto=true,espera=0,proxG=0,ultQ=0;
 const agora=()=>(performance.now()-t0)/1000+20;
 function pinga(x,y,f){gotas[gi]=[x,y,agora(),f];gi=(gi+1)%12}
 const rgb=v=>{const c=document.createElement('canvas').getContext('2d');c.fillStyle=v;const x=c.fillStyle;return [1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255)};
@@ -544,7 +556,7 @@ function iniciaMar(){
   for(const [t,c] of [[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'],[gl.FRAGMENT_SHADER,FS]]){const x=gl.createShader(t);gl.shaderSource(x,c);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(x));gl=null;return}gl.attachShader(pr,x)}
   gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){gl=null;return}gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
-  ['R','T','S','K','A','B','F','L','sol','G','C','P'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  ['R','T','S','K','A','B','F','L','sol','G','C','P','V','Q'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
   gl.uniform1i(U.C,0);gl.uniform1i(U.P,1);
   for(const u of [gl.TEXTURE1,gl.TEXTURE0]){gl.activeTexture(u);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
   for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v)}
@@ -634,40 +646,194 @@ function nadam(){
   const t=agora(),dt=Math.min(.05,t-antes);antes=t;if(!calmo.matches)carpas.forEach(c=>anda1(c,dt,w,h));
   pz.setTransform(k,0,0,k,0,0);pz.clearRect(0,0,w,h);[...carpas].sort((a,b)=>a.y-b.y).forEach(c=>carpa(pz,c));
 }
-let pede=0;
-function espelha(){ // fotografa o desenho do céu para a água refletir
-  if(!gl||$('ini').hidden)return;
-  const ceuE=$('ceu'),o=ceuE.querySelector('svg'),w=ceuE.clientWidth,hh=ceuE.clientHeight,c=o.cloneNode(true),cs=getComputedStyle(document.body),v=k=>cs.getPropertyValue(k).trim(),n=++pede;
-  if(!w)return;
-  const A=[...o.querySelectorAll('*')],B=[...c.querySelectorAll('*')],fora=[];
-  A.forEach((e,i)=>{const x=getComputedStyle(e);if(x.display==='none'){fora.push(B[i]);return}if(e.tagName!=='g'){B[i].setAttribute('fill',x.fill);B[i].setAttribute('opacity',x.opacity)}if(e.classList.contains('nuvem')&&x.transform!=='none')B[i].setAttribute('transform',x.transform);B[i].removeAttribute('class')});
-  fora.forEach(e=>e.remove());c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',w);c.setAttribute('height',hh);
-  const im=new Image();
-  im.onload=()=>{
-    if(n!==pede||!gl)return;
-    const k=Math.min(1.5,1400/w),t=document.createElement('canvas');t.width=Math.round(w*k);t.height=Math.round(hh*k);const x=t.getContext('2d'),g=x.createLinearGradient(0,0,0,t.height);
-    g.addColorStop(0,v('--c1'));g.addColorStop(.52,v('--c2'));g.addColorStop(.84,v('--c3'));x.fillStyle=g;x.fillRect(0,0,t.width,t.height);x.drawImage(im,0,0,t.width,t.height);
-    try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,t)}catch(e){gl=null;mar.hidden=true;$('peixes').style.visibility='';return}
-    const noite=document.body.dataset.ceu==='noite',z=Math.max(w/390,hh/316);
-    gl.uniform1f(U.S,hh);gl.uniform3fv(U.A,rgb(v('--ag1')));gl.uniform3fv(U.B,rgb(v('--ag2')));gl.uniform3fv(U.F,rgb(v('--fundo')));
-    gl.uniform3fv(U.L,noite?[.95,.92,.78]:document.body.dataset.ceu==='dia'?[1,.97,.8]:[1,.82,.5]);gl.uniform2f(U.sol,w/2+((noite?278:262)-195)*z,(noite?30:46)*z);
-    mar.hidden=false;$('peixes').style.visibility='hidden';pinta();
-  };
-  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c));
+
+/* ---- paisagem viva: céu e serras num shader, árvores, capim e casa desenhados por cima, tudo no mesmo vento ---- */
+const PAL={ // topo, meio, horizonte, luz, mata na sombra, mata na luz, névoa, altura do sol
+ manha:['#94add9','#f2b09a','#ffe2b8','#ffcf96','#2f4638','#a3a45e','#f3c3ab',.44],
+ dia:['#4f9fdd','#93c9ee','#e6f1ea','#fff3d2','#24492c','#8fae4f','#c5dde6',.63],
+ tarde:['#3c3173','#dd5b7b','#ffb869','#ffbb6b','#1f2b33','#8f7f45','#d9788a',.41],
+ noite:['#050a25','#131f4e','#33457f','#dbe5ff','#08121f','#2c4260','#27386b',.60]};
+const TEMPOS={limpo:['Céu limpo',.12,0,0],parcial:['Algumas nuvens',.45,0,0],nublado:['Nublado',.85,0,.12],garoa:['Garoa',.9,.35,.3],chuva:['Chuva',1,.8,.4],tempestade:['Tempestade',1,1,.45],neblina:['Neblina',.7,0,1]}; // nome, nuvens, chuva, névoa
+let clima={cond:'parcial',vento:11,dir:90};
+const fv=()=>Math.max(.1,Math.min(1.35,clima.vento/42)),lado=()=>{const x=-Math.sin(clima.dir*Math.PI/180);return Math.sign(x||1)*Math.max(.55,Math.abs(x))};
+const FC=`precision highp float;
+uniform vec2 R;uniform float T,K,N,E,Ne,W,Fa,Noi,Ra;uniform vec3 a1,a2,a3,lz,m0,m1,nv;uniform vec2 S;
+float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.1;a*=.5;}return s;}
+float nu(vec2 s){vec2 q=vec2(s.x,1.)/(s.y*.9+.22);q.y*=1.7;float f=fb(q*1.15+vec2(-W,T*.006));return smoothstep(.69-N*.42,.95-N*.3,f+.09*n(q*7.-vec2(W*2.,0.)));}
+void main(){
+  vec2 p=gl_FragCoord.xy/K;vec2 s=vec2((p.x-R.x*.5)/R.y,p.y/R.y);float x=s.x,y=s.y;
+  vec3 cz=mix(nv,vec3(dot(a2,vec3(.33))),.6)*mix(1.,.72,E);
+  vec3 c=mix(a3,a2,smoothstep(.22,.55,y));c=mix(c,a1,smoothstep(.45,1.,y));
+  c=mix(c,cz*(.82+.3*(1.-y)),clamp(N*N*.85,0.,1.));
+  vec2 q=s-S;float d=length(q),vis=1.-N*N*.8;
+  if(Noi>.5){vec2 g=s*62.,ig=floor(g);float e=h(ig);if(e>.93){vec2 o=fract(g)-.5-.3*(vec2(h(ig+3.),h(ig+5.))-.5);c+=vec3(.9,.93,1.)*smoothstep(.13,.0,length(o))*(.45+.55*sin(T*(1.+e*3.)+e*90.))*smoothstep(.3,.6,y)*vis;}
+    float r=.062;vec2 u=q/r;float co=cos(6.2832*Fa),me=sqrt(max(0.,1.-u.y*u.y)),li=Fa<.5?smoothstep(.05,-.05,u.x+co*me):smoothstep(-.05,.05,u.x-co*me);
+    float di=smoothstep(1.,.94,length(u));vec3 lu=vec3(1.,.97,.88)*(.8+.2*fb(u*2.3+4.));c=mix(c,mix(c*1.15+.02,lu,li),di*vis);c+=lz*(exp(-d*7.)*.22+exp(-d*2.4)*.1)*vis;
+  }else{c+=lz*(exp(-d*d*900.)*1.2+exp(-d*11.)*.5+exp(-d*3.2)*.3)*vis;c=mix(c,vec3(1.,.985,.92),smoothstep(.047,.04,d)*vis);}
+  // nuvens com luz do lado do sol
+  float k=nu(s);if(k>.01){float k2=nu(s+(S-s)/(length(S-s)+.25)*.045);vec3 cl=mix(mix(cz*.72,a1,.15),mix(vec3(1.),lz,.45)*(Noi>.5?.42:1.05),clamp(.62+(k-k2)*1.1-N*N*.42,0.,1.));cl+=lz*exp(-d*9.)*.35*vis;c=mix(c,cl,k*smoothstep(.16,.42,y)*mix(.93,.55,exp(-d*d*260.)*vis));}
+  // serras, da mais longe à mais perto
+  vec2 L=normalize(vec2(.8,.6));
+  for(int i=0;i<4;i++){float f=float(i),z=1.-f/3.6;
+    float fr=1.5+f*.75,se=f*13.7+2.3;
+    float al=mix(.245,.5,z)-.06*f*(1.-z)+(fb(vec2(x*fr+se,se))-.5)*mix(.17,.38,z);
+    al+=(n(vec2(x*(70.+f*45.),se))-.5)*.006*f+(n(vec2(x*(160.+f*60.),se))-.5)*.005*f; // copas na silhueta
+    float b=al-y;if(b>0.){
+      vec2 t=vec2(x*fr*2.1+se,y*fr*3.4-x*.8);float r0=fb(t),r1=fb(t+L*.16);
+      float lu=clamp(.38+(r0-r1)*3.4+(.16-b)*.7,0.,1.);
+      float co=fb(vec2(x*(38.+f*26.),y*(52.+f*36.))+se);lu*=.5+co*1.;
+      vec3 m=mix(m0,m1,lu*mix(1.,.45,N));
+      float ha=clamp(z*.74+exp(-max(0.,y-.13)*13.)*.3*z+Ne*(.35+z*.6)*(.75+.35*fb(vec2(x*2.-W*.5,y*6.))),0.,.97);
+      vec3 hz=mix(mix(a3,nv,.6),cz,N*.9);float an=smoothstep(.0,2.2/R.y,b);c=mix(c,mix(m*mix(1.,.72,E),hz,ha),an);}
+  }
+  // névoa baixa sobre a água e margem de capim
+  float nb=exp(-pow((y-.2)*13.,2.))*(.16+Ne*.7)*(.5+fb(vec2(x*3.-W*.8,y*9.+T*.02)));c=mix(c,mix(nv,cz,N*.6),clamp(nb,0.,.9));
+  float bh=.13+.028*sin(x*3.1+.9)+.012*sin(x*7.3);
+  if(y<bh){float g=fb(vec2(x*26.,y*90.))*.7+n(vec2(x*190.,y*260.))*.3;vec3 m=mix(m0,m1,clamp(g*1.05-.22+(y/bh)*.3,0.,1.)*mix(1.,.5,N));m=mix(m*.35,m,smoothstep(0.,.05,y));c=mix(c,m*mix(1.,.75,E),smoothstep(0.,1.5/R.y,bh-y));c=mix(c,cz,Ne*.3*y/bh);}
+  c+=Ra*.28;c+=(h(p+T)-.5)*.012;
+  gl_FragColor=vec4(c,1);
+}`;
+const cenaE=$('cena'),ct=cenaE.getContext('2d'),ceuGL=document.createElement('canvas');
+let sg=null,SU={},arv=[],capim=[],corCapim=[],spr={},pal=null,chaveC='',quadrosC=0,deriva=40,nivel=0,lentos=0,medidos=0,ult=0,pingos=[],soltas=[],raio=0,proxR=0,LZ=1;
+const mixc=(a,b,t)=>a.map((v,i)=>v*(1-t)+b[i]*t),css=(c,a=1)=>`rgba(${c.map(v=>Math.max(0,Math.min(255,Math.round(v*255)))).join()},${a})`,hx=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)/255);
+const margem=x=>.13+.028*Math.sin(x*3.1+.9)+.012*Math.sin(x*7.3);
+function sorte(n){let a=n;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const progr=(g,f)=>{const pr=g.createProgram();for(const [t,c] of [[g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'],[g.FRAGMENT_SHADER,f]]){const x=g.createShader(t);g.shaderSource(x,c);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS)){console.warn(g.getShaderInfoLog(x));return null}g.attachShader(pr,x)}g.bindAttribLocation(pr,0,'a');g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return null;g.useProgram(pr);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);return pr};
+function iniciaCena(){
+  try{sg=ceuGL.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true,powerPreference:'low-power'})}catch(e){}
+  const pr=sg&&progr(sg,FC);if(!pr){sg=null;return}
+  ['R','T','K','N','E','Ne','W','Fa','Noi','Ra','a1','a2','a3','lz','m0','m1','nv','S'].forEach(k=>SU[k]=sg.getUniformLocation(pr,k));
+  ceuGL.addEventListener('webglcontextlost',()=>{sg=null;$('ceu').classList.remove('viva');cenaE.hidden=true});
+  $('ceu').classList.add('viva');
 }
+// tufos de folhas pré-pintados: escuros embaixo, claros do lado do sol
+function tufos(rn,esc0,cla,agulha){
+  return Array.from({length:5},()=>{const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d'),n=agulha?150:210;
+    for(let i=0;i<n;i++){const q=i/n,a=rn()*TAU,d=Math.sqrt(rn())*(agulha?40:38),x=48+Math.cos(a)*d,y=48+Math.sin(a)*d*.8,l=Math.max(0,Math.min(1,.2+q*.5+(x-y)/150+(rn()-.5)*.35));
+      g.fillStyle=g.strokeStyle=css(mixc(esc0,cla,l));
+      if(agulha){g.lineWidth=1.5;g.beginPath();g.moveTo(48+Math.cos(a)*d*.35,52+Math.sin(a)*d*.3);g.lineTo(x,y-5);g.stroke()}
+      else{g.beginPath();g.ellipse(x,y,2.6+rn()*3.2,1.5+rn()*1.7,rn()*TAU,0,TAU);g.fill()}}
+    return c});
+}
+function arvore(rn,x,y,t,tipo){ // esqueleto: cada galho sabe o pai, o comprimento, o ângulo e o quanto cede ao vento
+  const g=[],o={x,y,t,tipo,g,fios:[],f:rn()*9};
+  const add=(pai,L,a,w,fx,n)=>{g.push({pai,L,a,w,fx,n,s:rn()*5|0,e:.8+rn()*.5,v:rn()*TAU});return g.length-1};
+  if(tipo==='arau'){ // araucária: tronco reto e galhos em taça no topo
+    let k=-1;for(let i=0;i<7;i++){k=add(k,t/7,i?(rn()-.5)*.03:0,t*.028*(1-i*.1),.012,0);
+      if(i>2){const m=i===6?9:7;for(let j=0;j<m;j++){const q=(j/(m-1)-.5)*2,l=t*(.3-.03*(i-3))*(.55+.45*Math.abs(q))*(.85+rn()*.3),b=add(k,l*.62,q*(1.62-(i-3)*.1),t*.009,.05,0),c=add(b,l*.42,-q*.55,t*.006,.07,1);if(rn()<.5)add(b,l*.3,-q*.2,t*.005,.07,1)}}}
+  }else if(tipo==='salg'){ // salgueiro: galhos em arco e fios que pendem
+    const k0=add(-1,t*.24,-.1,t*.06,.006,0),k=add(k0,t*.16,.12,t*.05,.01,0);
+    for(let i=0;i<9;i++){const q=(i/8-.5)*2,a=add(k,t*(.26+rn()*.1),q*.85,t*.024,.02,0),b=add(a,t*(.18+rn()*.08),q*.5,t*.014,.035,2),c=add(b,t*.13,q*.45,t*.008,.05,2);
+      for(const z of [a,b,c])for(let j=0;j<(z===a?4:7);j++)o.fios.push({z,p:.25+rn()*.75,L:t*(.24+rn()*.34),v:rn()*TAU,c:rn()*3|0,dx:(rn()-.5)*t*.06})}
+  }else{ // copa larga
+    const ram=(pai,L,w,n)=>{const m=n===0?3:n<3?3:2;for(let i=0;i<m;i++){const a=(i-(m-1)/2)*(n?.62:.5)+(rn()-.5)*.35,l=L*(.72+rn()*.3),k=add(pai,l,a,w*.66,.008+n*.018,n>=1?1:0);if(n<3)ram(k,l*.8,w*.62,n+1)}};
+    const k=add(-1,t*.27,(rn()-.5)*.08,t*.052,.005,0);ram(k,t*.24,t*.05,0);
+  }
+  return o;
+}
+const sopro=(x,t)=>{const l=lado(),w=fv();return l*w*(.5+.3*Math.sin(x*.011-l*t*(1.1+w*.5))+.18*Math.sin(x*.027-l*t*(1.9+w)+1.7)+.16*Math.sin(t*.41+x*.003))}; // rajadas que atravessam a cena
+function monta(){ // refaz cores, árvores e capim quando muda o tamanho, o céu ou o tempo
+  const w=$('ceu').clientWidth,H=$('ceu').clientHeight,nc=document.body.dataset.ceu,ch=[w,H,nc,clima.cond,nivel].join();if(!w||ch===chaveC)return;
+  const novoT=!chaveC.startsWith(w+','+H+',')||capim.length===0||+chaveC.slice(-1)!==nivel;chaveC=ch;quadrosC=0;
+  const [a1,a2,a3,lz,m0,m1,nv]=PAL[nc].map((v,i)=>i<7?hx(v):v),T=TEMPOS[clima.cond],cz=T[1]**2;
+  pal={a1,a2,a3,lz,m0,m1,nv,sy:PAL[nc][7],noite:nc==='noite'};
+  const apaga=c=>mixc(c,mixc(c,nv,.35).map(v=>v*.72),cz*.6),es=apaga(mixc(m0,[0,.02,.02],.25)),cl=apaga(mixc(m1,lz,.12)),rn=sorte(11);
+  spr={f:tufos(rn,es,cl),a:tufos(rn,mixc(es,[0,0,0],.15),mixc(es,cl,.62),true)};
+  corCapim=[.08,.25,.42,.58,.75,.95].map(q=>css(mixc(es,cl,q)));
+  pal.tronco=css(mixc(es,hx('#5b4536'),pal.noite?.12:.5));pal.troncoL=css(mixc(cl,hx('#8a6a50'),pal.noite?.1:.45));pal.fio=[css(mixc(es,cl,.35)),css(mixc(es,cl,.6)),css(mixc(es,cl,.88))];pal.amb=c=>css(mixc(apaga(hx(c)),pal.noite?hx('#0a1230'):nc==='dia'?[1,1,1]:mixc(nv,m0,.4),pal.noite?.68:nc==='dia'?.0:.28));
+  if(novoT){const q=sorte(5),X=p=>(p-w/2)/H,em=(p,k,t,ti)=>arvore(q,p,H*(1-margem(X(p))*k),H*t,ti);
+    arv=[em(w/2-H*.4,.99,.2,'copa'),em(w/2-H*.12,.99,.17,'copa'),em(w/2+H*.1,.98,.15,'copa'),em(w/2+H*.22,.98,.2,'arau'),em(w/2+H*.3,.97,.13,'copa')];
+    if(w/H>1.5)arv.push(em(w*.2,.9,.34,'arau'),em(w*.27,.94,.24,'copa'),em(w*.68,.92,.33,'arau'),em(w*.74,.95,.22,'copa'));
+    arv.push(em(H*.14,.8,.47,'arau'),em(H*.235,.84,.33,'arau'),em(H*.03,.62,.42,'copa'),em(w-H*.135,.66,.5,'salg'));
+    const n=Math.round(Math.min(1500,w*1.9)*[1,.6,.35][nivel]);
+    capim=Array.from({length:n},()=>{const x=q()*w,b=margem(X(x)),z=q()**.8,y=b*(1-z*.97);return{x,y:H*(1-y),h:H*(.016+.062*z*(.55+q()*.7)),l:H*(.0016+.0032*z),z,c:Math.min(5,(q()*6*(.55+.45*(1-z*.35)))|0),v:q()*TAU,i:(q()-.5)*.5,fl:q()<.022&&z>.25?1+(q()*3|0):0}}).sort((a,b)=>a.z-b.z);
+  }
+}
+function desArvore(g,a,t,H){
+  const v=sopro(a.x,t),P=[],w=fv();
+  a.g.forEach((b,i)=>{const p=b.pai<0?[a.x,a.y,-Math.PI/2]:P[b.pai],tr=Math.sin(t*(2.2+w*2.5)+b.v)*w*.35,an=p[2]+b.a+(v+tr*.5)*b.fx*(b.pai<0?1:1.5)*2.1;P.push([p[0]+Math.cos(an)*b.L,p[1]+Math.sin(an)*b.L,an,p[0],p[1]])});
+  g.lineCap='round';
+  for(const [cor,dx,k] of [[pal.tronco,0,1],[pal.troncoL,.22,.35]]){g.strokeStyle=cor;a.g.forEach((b,i)=>{if(b.w*k<.35)return;const p=P[i];g.lineWidth=b.w*k;g.beginPath();g.moveTo(p[3]+b.w*dx,p[4]);g.lineTo(p[0]+b.w*dx*.7,p[1]);g.stroke()})}
+  if(a.tipo==='salg'){
+    a.g.forEach((b,i)=>{if(b.n!==2)return;const p=P[i],z=a.t*.24*b.e;g.save();g.translate(p[0],p[1]);g.rotate(v*.1);g.drawImage(spr.f[b.s],-z/2,-z/2,z,z*.8);g.restore()});
+    const vaz=[[],[],[]];for(const f of a.fios)vaz[f.c].push(f);
+    vaz.forEach((fs,c)=>{g.strokeStyle=pal.fio[c];
+      const ls=[];g.lineWidth=Math.max(.6,a.t*.0035);g.beginPath();
+      for(const f of fs){const p=P[f.z],x0=p[3]+(p[0]-p[3])*f.p+f.dx,y0=p[4]+(p[1]-p[4])*f.p;let x=x0,y=y0,an=0;g.moveTo(x,y);
+        for(let j=1;j<=8;j++){const u=j/8;an=(v*1.05+Math.sin(t*(1.7+w*1.6)-u*2.6+f.v)*.16*(w+.25))*u**.8;an=Math.max(-1.25,Math.min(1.25,an));x+=Math.sin(an)*f.L/8;y+=Math.cos(an)*f.L/8;g.lineTo(x,y);ls.push(x,y,an)}}
+      g.stroke();g.lineWidth=Math.max(1,a.t*.0095);g.beginPath();const k=a.t*.022;
+      for(let i=0;i<ls.length;i+=3){const x=ls[i],y=ls[i+1],n=ls[i+2];g.moveTo(x,y);g.lineTo(x+Math.sin(n+.55)*k,y+Math.cos(n+.55)*k);g.moveTo(x,y);g.lineTo(x+Math.sin(n-.55)*k,y+Math.cos(n-.55)*k)}g.stroke()});
+  }else{const ar=a.tipo==='arau',S=ar?spr.a:spr.f;
+    a.g.forEach((b,i)=>{if(!b.n)return;const p=P[i],z=a.t*(ar?.17:.25)*b.e;g.save();g.translate(p[0],p[1]);g.rotate(v*.16+Math.sin(t*(3+w*3)+b.v)*.07*w);g.drawImage(S[b.s],-z/2,-z*(ar?.55:.5),z,z*(ar?.7:.92));g.restore()})}
+}
+function desCasa(g,w,H){ // casa de madeira com telhado curvo; acende quando o dia foi escrito
+  const u=H/316,x=w/2-H*.244,y=H*(1-margem(-.244)*.93),c=pal.amb,on=$('casa').classList.contains('acesa');g.save();g.translate(x,y);g.scale(u,u);
+  const R=(a,b,l,h,k)=>{g.fillStyle=k;g.fillRect(a,b,l,h)};
+  g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(3,2,32,4,0,0,TAU);g.fill();
+  R(-26,-4,52,5,c('#6d655c'));R(-29,-6,58,2.6,c('#8d6a48'));for(let i=-27;i<29;i+=6)R(i,-3.5,1.6,5,c('#4c3a2c'));
+  const pa=g.createLinearGradient(-20,0,20,0);pa.addColorStop(0,c('#a98a68'));pa.addColorStop(1,c('#e2c9a2'));R(-20,-24,40,18,pa);
+  g.strokeStyle='rgba(50,30,20,.25)';g.lineWidth=.5;g.beginPath();for(let i=-22;i<-6;i+=2.2){g.moveTo(-20,i);g.lineTo(20,i)}g.stroke();
+  for(const a of [-20,-7,5,18])R(a,-24,2,18,c('#4a3022'));
+  for(const a of [-16.5,-3.5,8.5]){R(a,-20,8,a===-3.5?14:10,on?'#ffd777':c('#3a3d4c'));g.strokeStyle=c('#4a3022');g.lineWidth=.7;g.beginPath();g.moveTo(a+4,-20);g.lineTo(a+4,a===-3.5?-6:-10);g.moveTo(a,-15);g.lineTo(a+8,-15);g.stroke()}
+  g.fillStyle='rgba(20,8,10,.35)';g.fillRect(-20,-24,40,3);
+  const te=g.createLinearGradient(-28,0,30,0);te.addColorStop(0,c('#2c2f3a'));te.addColorStop(.55,c('#4a4e5c'));te.addColorStop(1,c('#7d8190'));g.fillStyle=te;
+  g.beginPath();g.moveTo(-31,-24);g.quadraticCurveTo(-18,-27,-9,-40);g.lineTo(9,-40);g.quadraticCurveTo(18,-27,31,-24);g.quadraticCurveTo(29,-21.5,26,-22);g.lineTo(-26,-22);g.quadraticCurveTo(-29,-21.5,-31,-24);g.fill();
+  g.strokeStyle='rgba(10,10,20,.35)';g.lineWidth=.6;g.beginPath();for(let i=-8;i<=8;i++){g.moveTo(i*1.05,-40);g.quadraticCurveTo(i*2,-28,i*3.2,-22.4)}g.stroke();R(-11,-41.6,22,2.6,c('#33363f'));
+  if(on){g.globalCompositeOperation='lighter';const l=g.createRadialGradient(0,-13,2,0,-13,46);l.addColorStop(0,`rgba(255,190,90,${pal.noite?.55:.28})`);l.addColorStop(1,'rgba(255,170,70,0)');g.fillStyle=l;g.fillRect(-50,-60,100,80);g.globalCompositeOperation='source-over'}
+  g.restore();
+}
+function desCapim(g,t,H){
+  const por=[[],[],[],[],[],[]],w=fv(),fl=[];
+  for(let i=0;i<capim.length;i++){const b=capim[i],s=sopro(b.x+b.z*40,t),a=Math.max(-1.3,Math.min(1.3,b.i*.6+s*1.15+Math.sin(t*(3.4+w*4)+b.v)*.13*(w+.15))),tx=b.x+Math.sin(a)*b.h,ty=b.y-Math.cos(a)*b.h,mx=b.x+Math.sin(a*.35)*b.h*.55,my=b.y-Math.cos(a*.35)*b.h*.55;por[b.c].push(b.x,b.y,b.l,mx,my,tx,ty);if(b.fl)fl.push(tx,ty,b.fl,b.h)}
+  por.forEach((L,c)=>{g.fillStyle=corCapim[c];g.beginPath();for(let i=0;i<L.length;i+=7){const l=L[i+2];g.moveTo(L[i]-l,L[i+1]);g.quadraticCurveTo(L[i+3]-l*.7,L[i+4],L[i+5],L[i+6]);g.quadraticCurveTo(L[i+3]+l*.7,L[i+4],L[i]+l,L[i+1])}g.fill()});
+  for(let i=0;i<fl.length;i+=4){g.fillStyle=pal.amb(['#fff6e0','#ffd34d','#ff9cc2'][fl[i+2]-1]);const z=Math.max(1.2,fl[i+3]*.09);for(let j=0;j<5;j++){g.beginPath();g.arc(fl[i]+Math.cos(j*TAU/5)*z,fl[i+1]+Math.sin(j*TAU/5)*z*.8,z*.72,0,TAU);g.fill()}}
+}
+function desTempo(g,t,dt,w,H){
+  const q=TEMPOS[clima.cond][2],s=lado()*fv(),n=Math.round(q*w*.42*[1,.7,.45][nivel]);
+  while(pingos.length<n)pingos.push([Math.random()*w*1.4-w*.2,Math.random()*H,.5+Math.random()*.5]);pingos.length=n;
+  if(n){g.strokeStyle=pal.noite?'rgba(190,205,255,.3)':'rgba(235,245,255,.5)';g.lineWidth=.9;g.beginPath();for(const p of pingos){const v=H*2.3*p[2];p[1]+=v*dt;p[0]+=s*v*.42*dt;if(p[1]>H){p[1]=-12;p[0]=Math.random()*w*1.4-w*.2}const l=H*.05*p[2];g.moveTo(p[0],p[1]);g.lineTo(p[0]-s*.42*l,p[1]-l)}g.stroke()}
+  const f=!q&&!pal.noite?Math.round(Math.max(0,fv()-.28)*26):0; // folhas soltas no vento
+  while(soltas.length<f)soltas.push([Math.random()*w,H*(.25+Math.random()*.6),Math.random()*TAU,.6+Math.random()*.7,Math.random()*4|0]);soltas.length=f;
+  for(const p of soltas){p[0]+=sopro(p[0],t)*H*.55*p[3]*dt;p[1]+=(Math.sin(t*2+p[2])*.06+.025)*H*dt;p[2]+=dt*3;if(p[0]>w+10)p[0]=-8;if(p[0]<-10)p[0]=w+8;if(p[1]>H)p[1]=H*.3;g.fillStyle=corCapim[2+p[4]];g.beginPath();g.ellipse(p[0],p[1],H*.008*p[3],H*.0045*p[3]*Math.abs(Math.cos(p[2]))+.4,p[2],0,TAU);g.fill()}
+  if(pal.noite&&q<.3&&fv()<.6){g.globalCompositeOperation='lighter';for(let i=0;i<12;i++){const x=w*((i*.618+.03*Math.sin(t*.23+i*2))%1),y=H*(.8+.1*Math.sin(t*.31+i*1.7)),a=Math.max(0,Math.sin(t*(.8+i*.07)+i*2.4));if(a<.05)continue;const r=H*.02,l=g.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,`rgba(230,255,130,${a*.9})`);l.addColorStop(.25,`rgba(200,240,90,${a*.35})`);l.addColorStop(1,'rgba(200,240,90,0)');g.fillStyle=l;g.fillRect(x-r,y-r,2*r,2*r)}g.globalCompositeOperation='source-over'}
+}
+function cena(dt){
+  if(!sg)return;const w=cenaE.clientWidth,H=cenaE.clientHeight;if(!w)return;monta();if(!pal)return;
+  const t=agora(),k=Math.min([2,1.5,1][nivel],Math.max(1,devicePixelRatio||1),Math.sqrt([11e5,7e5,4e5][nivel]/(w*H))),W=Math.round(w*k),A=Math.round(H*k);
+  if(cenaE.width!==W||cenaE.height!==A){cenaE.width=W;cenaE.height=A;quadrosC=0}
+  deriva+=dt*lado()*(.006+fv()*.035);
+  const T=TEMPOS[clima.cond];
+  if(clima.cond==='tempestade'&&!calmo.matches){if(!proxR)proxR=t+5;if(t>proxR){proxR=t+9+Math.random()*14;raio=1}raio=Math.max(0,raio-dt*1.6)}else raio=0;
+  if(quadrosC++%[4,6,8][nivel]===0||raio>0){ // nuvens andam devagar: o céu não precisa de todo quadro
+    const q=Math.min(k,1.5);ceuGL.width!==Math.round(w*q)&&(ceuGL.width=Math.round(w*q));ceuGL.height!==Math.round(H*q)&&(ceuGL.height=Math.round(H*q));
+    sg.viewport(0,0,ceuGL.width,ceuGL.height);sg.uniform2f(SU.R,w,H);sg.uniform1f(SU.K,ceuGL.height/H);sg.uniform1f(SU.T,t);sg.uniform1f(SU.N,T[1]);sg.uniform1f(SU.E,clima.cond==='tempestade'?1:T[2]*.6);sg.uniform1f(SU.Ne,T[3]);sg.uniform1f(SU.W,deriva);sg.uniform1f(SU.Fa,((Date.now()/864e5-10962.76)/29.530588)%1);sg.uniform1f(SU.Noi,pal.noite?1:0);sg.uniform1f(SU.Ra,raio);sg.uniform2f(SU.S,.21,pal.sy);
+    for(const c of ['a1','a2','a3','lz','m0','m1','nv'])sg.uniform3fv(SU[c],pal[c]);sg.drawArrays(sg.TRIANGLES,0,3)}
+  ct.setTransform(1,0,0,1,0,0);ct.drawImage(ceuGL,0,0,W,A);ct.setTransform(k,0,0,k,0,0);
+  const meio=arv.length-4;for(let i=0;i<meio;i++)desArvore(ct,arv[i],t,H);desCasa(ct,w,H);for(let i=meio;i<arv.length;i++)desArvore(ct,arv[i],t,H);desCapim(ct,t,H);desTempo(ct,t,dt,w,H);
+}
+function espelha(){ // cores da água; a paisagem em si é copiada a cada quadro
+  if($('ini').hidden)return;monta();if(!gl||!pal){if(sg)pinta();return}
+  const cs=getComputedStyle(document.body),v=k=>rgb(cs.getPropertyValue(k).trim()),H=$('ceu').clientHeight,w=$('ceu').clientWidth,cz=TEMPOS[clima.cond][1]**2*.55,g=c=>mixc(c,mixc([c[0]*.3+c[1]*.5+c[2]*.2].flatMap(x=>[x,x,x]),pal.nv,.25),cz);
+  gl.uniform1f(U.S,H);gl.uniform3fv(U.A,g(mixc(v('--ag1'),pal.a2,.3)));gl.uniform3fv(U.B,g(v('--ag2')));gl.uniform3fv(U.F,v('--fundo'));
+  gl.uniform3fv(U.L,pal.lz.map(c=>c*(1-cz*1.5)));gl.uniform2f(U.sol,w/2+.21*H,.13*H);gl.uniform1f(U.V,fv());gl.uniform1f(U.Q,TEMPOS[clima.cond][2]);
+  mar.hidden=false;$('peixes').style.visibility='hidden';pinta();
+}
+iniciaCena();
 function pinta(){
-  nadam();if(!gl||mar.hidden)return;
+  const q=agora(),dc=calmo.matches?0:Math.min(.06,Math.max(0,q-ult));ult=q;cena(dc);nadam();if(!gl||mar.hidden)return;
   const w=mar.clientWidth,h=mar.clientHeight;if(!w)return;
   const k=Math.min(1.5,devicePixelRatio||1,Math.sqrt(8e5/(w*h))),W=Math.round(w*k),H=Math.round(h*k);
   if(mar.width!==W||mar.height!==H){mar.width=W;mar.height=H}
-  gl.activeTexture(gl.TEXTURE1);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,$('peixes'));gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.activeTexture(gl.TEXTURE0);
+  if(sg){gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,cenaE)}gl.activeTexture(gl.TEXTURE1);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,$('peixes'));gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.activeTexture(gl.TEXTURE0);
   gl.viewport(0,0,W,H);gl.uniform2f(U.R,w,h);gl.uniform1f(U.K,H/h);gl.uniform1f(U.T,agora());gl.uniform4fv(U.G,gotas.flat());gl.drawArrays(gl.TRIANGLES,0,3);
 }
 function corre(){
   quadro=0;if(calmo.matches||document.hidden||!visto||$('ini').hidden)return;
   const t=agora();
   if(t>proxG){proxG=t+1.6+Math.random()*2.6;pinga(Math.random()*mar.clientWidth,60+Math.random()*(mar.clientHeight-120),.45)}
-  if(t>proxT){proxT=t+3;espelha()}
+  const ms=(t-ultQ)*1000;ultQ=t;if(ms<200){medidos++;if(ms>30)lentos++;if(medidos===90){if(lentos>45&&nivel<2){nivel++;espelha()}medidos=lentos=0}} // aparelho lento: alivia o desenho
   pinta();quadro=requestAnimationFrame(corre);
 }
 const liga=()=>{if(!quadro)quadro=requestAnimationFrame(corre)};
@@ -677,6 +843,31 @@ const ioM=new IntersectionObserver(e=>{visto=e[0].isIntersecting;liga()});ioM.ob
 document.addEventListener('visibilitychange',liga);
 addEventListener('resize',()=>espelha());
 setInterval(pintaCeu,60000);pintaCeu();$('florp').outerHTML=flor('otimo');
+
+/* tempo na cidade: o Claude busca na web, a resposta vale por 3 horas e fica salva para os outros aparelhos */
+let amostra=null,cfgD=null,cfg={},buscando=false,tentou=0; // tentou: hora da última busca automática
+const VALE=3*36e5;
+function aplica(c){if(!c||!TEMPOS[c.cond])return;clima={cond:c.cond,vento:Math.max(0,Math.min(140,+c.vento||0)),dir:((+c.dir||0)%360+360)%360,temp:typeof c.temp==='number'?c.temp:null};espelha();rotulo()}
+function rotulo(){const b=$('tempo'),c=cfg.clima;b.hidden=!cfgD;b.disabled=buscando;
+  b.textContent=buscando?'Vendo o tempo…':!c?'Ligar o tempo da sua cidade':c.manual?TEMPOS[c.cond][0]:`${typeof c.temp==='number'?Math.round(c.temp)+'°, ':''}${TEMPOS[c.cond][0].toLowerCase()}, vento ${Math.round(c.vento)} km/h`}
+async function buscaTempo(){
+  const cid=(cfg.cidade||'').trim();if(!cid||buscando||!amostra)return false;buscando=true;rotulo();let ok=false;
+  try{
+    const r=await amostra.json(`Busque na web as condições do tempo AGORA em ${JSON.stringify(cid)} (se não houver cidade com país, considere Brasil). Hora local: ${new Date().toLocaleString('pt-BR')}. Responda só com um JSON: {"cond":"limpo|parcial|nublado|garoa|chuva|tempestade|neblina","vento":velocidade do vento em km/h,"dir":graus de onde o vento vem (0 norte, 90 leste, 180 sul, 270 oeste),"temp":temperatura em °C,"fonte":"URL da página usada"}. Se não achar dados de hoje, responda {"erro":true}.`,{webSearch:true,cache:{gcTime:VALE,refresh:true}});
+    if(r&&TEMPOS[r.cond]&&Number.isFinite(+r.vento)){cfg={...cfg,clima:{cond:r.cond,vento:+r.vento,dir:Number.isFinite(+r.dir)?+r.dir:90,temp:Number.isFinite(r.temp)?r.temp:null,fonte:/^https:\/\//.test(r.fonte||'')?String(r.fonte).slice(0,500):'',em:Date.now()}};ok=true;aplica(cfg.clima);await cfgD.set(cfg).catch(()=>{})}
+    else $('tinfo').textContent='Não achei o tempo de agora para essa cidade. Confira o nome ou escolha abaixo.';
+  }catch(e){$('tinfo').textContent=e?.code==='not_granted'?'Falta permitir que a página use o Claude. Você pode escolher o tempo abaixo.':e?.code==='rate_limited'?'Limite de uso atingido. Tente mais tarde ou escolha abaixo.':'Não consegui buscar agora. Tente de novo ou escolha abaixo.'}
+  buscando=false;rotulo();return ok;
+}
+function talvezBusca(){if(Date.now()-tentou<18e5||!amostra||!cfg.cidade||cfg.clima?.manual||Date.now()-(cfg.clima?.em||0)<VALE)return;tentou=Date.now();buscaTempo()}
+$('tman').innerHTML=[['limpo',6],['parcial',11],['nublado',16],['garoa',12],['chuva',26],['tempestade',58],['neblina',3],['parcial',42,'Ventania']].map(([c,v,n])=>`<button type="button" class="ch" data-t="${c}" data-v="${v}">${n||TEMPOS[c][0]}</button>`).join('');
+$('tman').onclick=e=>{const b=e.target.closest('button');if(!b||!cfgD)return;cfg={...cfg,clima:{cond:b.dataset.t,vento:+b.dataset.v,dir:clima.dir,manual:true,em:Date.now()}};aplica(cfg.clima);cfgD.set(cfg).catch(()=>{});$('dtempo').close()};
+$('tempo').onclick=()=>{$('fcid').value=cfg.cidade||'';const i=$('tinfo'),c=cfg.clima;i.textContent='';$('tok').hidden=!amostra;
+  if(!amostra)i.textContent='A busca automática não está disponível aqui. Escolha o tempo abaixo.';
+  else if(c&&!c.manual){i.textContent='Visto às '+new Date(c.em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'. ';if(/^https:\/\//.test(c.fonte||'')){const a=document.createElement('a');a.href=c.fonte;a.target='_blank';a.rel='noopener';a.textContent='Fonte';i.append(a)}}
+  else i.textContent='O Claude procura na web o tempo de agora e a lagoa acompanha.';$('dtempo').showModal()};
+$('ftempo').onsubmit=async e=>{e.preventDefault();const c=$('fcid').value.trim();if(!c){$('tinfo').textContent='Escreva o nome da cidade.';return}
+  cfg={...cfg,cidade:c};$('tinfo').textContent='Procurando…';$('tok').disabled=true;const ok=await buscaTempo();$('tok').disabled=false;if(ok)$('dtempo').close()};
 
 /* cartas */
 const KC='diario-carta';
@@ -719,7 +910,7 @@ $('copiar').onclick=async()=>{
   let m='Copiado';try{await navigator.clipboard.writeText(t)}catch(e){m='Não consegui copiar'}
   $('copiar').textContent=m;setTimeout(()=>$('copiar').textContent='Copiar todos os textos',2000);
 };
-document.addEventListener('visibilitychange',()=>{if(document.hidden){salva();toca(false)}else{pintaCeu();if(!ed){inicio();verCartas()}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){salva();toca(false)}else{pintaCeu();talvezBusca();if(!ed){inicio();verCartas()}}});
 addEventListener('resize',()=>{if(!ed)mare([...dias.values()].filter(tem));if(ed){cresce($('titulo'));cresce($('texto'))}});
 hot?.snapshot?.(()=>({r:ras(),mes}));
 
@@ -735,6 +926,9 @@ async function start(d){
   col.onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(t);recebe(s)},()=>{clearTimeout(t);aviso('A conexão caiu. Abra a página de novo.');if(ed)estado('Sem conexão',true)});
   ncol=db.collection('data/users/'+id+'/lists/cartas');
   ncol.onSnapshot(s=>{cartas=s.docs.map(d=>({texto:'',...d.data(),id:d.id})).filter(c=>/^\d{4}-\d\d-\d\d$/.test(c.abre)&&/^\d{4}-\d\d-\d\d$/.test(c.criada));verCartas()},()=>{});
+  cfgD=db.doc('data/users/'+id+'/config');
+  cfgD.onSnapshot(s=>{if(buscando)return;cfg=s.exists?{...s.data()}:{};if(cfg.clima)aplica(cfg.clima);rotulo();if(!s.metadata?.fromCache)talvezBusca()},()=>{});
+  usa('sample').then(async x=>{if(!x)return;const l=await x.limits().catch(()=>null);if(l?.webSearch){amostra=x;talvezBusca()}});
   usa('assets').then(a=>{assets=a;$('addf').hidden=!a});
   usa('dictation').then(x=>{if(!x)return;dict=x;$('mic').hidden=false;
     x.onPartial(({text})=>{$('ouvindo').textContent=text});
