@@ -46,27 +46,26 @@ h1{flex:1;font-size:clamp(44px,14vw,66px);line-height:1}
 .janela{fill:#2a1738}.luz{opacity:0}
 .acesa .janela{fill:#ffdf6b}.acesa .luz{opacity:.3}
 /* água */
-#agua{position:relative;overflow:hidden;background:linear-gradient(var(--ag1),var(--ag2) 62%,var(--fundo));padding:10px 0 30px}
-.brilho{position:absolute;height:3px;border-radius:3px;background:#fff;opacity:.28}
-.koi{position:absolute;width:92px;left:-110px;opacity:.85;animation:nada 34s linear infinite}
+#agua{position:relative;overflow:hidden;background:linear-gradient(var(--ag1),var(--ag2) 62%,var(--fundo));padding:92px 0 30px;margin-top:-1px}
+#mar{position:absolute;inset:0;width:100%;height:100%}
+.koi{position:absolute;width:92px;left:-110px;opacity:.8;animation:nada 34s linear infinite}
 .koi.b{width:70px;animation:nada2 47s linear infinite;animation-delay:-20s}
 .koi .rabo{transform-origin:22px 20px;animation:rabo .9s ease-in-out infinite alternate}
 @keyframes nada{0%{transform:translate(0,0) rotate(8deg)}50%{transform:translate(55vw,70px) rotate(-6deg)}100%{transform:translate(calc(100vw + 230px),10px) rotate(6deg)}}
 @keyframes nada2{0%{transform:translate(calc(100vw + 200px),0) scaleX(-1) rotate(6deg)}50%{transform:translate(50vw,-60px) scaleX(-1) rotate(-8deg)}100%{transform:translate(0,20px) scaleX(-1) rotate(4deg)}}
 @keyframes rabo{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
-.onda{position:absolute;width:20px;height:20px;margin:-10px;border:2px solid #fff;border-radius:50%;pointer-events:none;animation:onda .9s ease-out forwards}
-@keyframes onda{to{transform:scale(7);opacity:0}}
 .cal{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
-.cal>span{text-align:center;font-size:14px;font-weight:700;color:#fff}
-.cal button{aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:50%}
+.cal>span{justify-self:center;width:26px;line-height:22px;margin-bottom:3px;border-radius:11px;text-align:center;font-size:14px;font-weight:700;color:#fff;background:color-mix(in srgb,var(--fundo) 78%,transparent)}
+@keyframes boia{0%{translate:0 0;rotate:-2deg}50%{translate:2px -3px;rotate:2.500deg}100%{translate:-2px 2px;rotate:-1deg}}
+.cal button{animation:boia 6s ease-in-out -1s infinite alternate;aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:50%}
 .cal button:focus-visible{outline-color:#fff}
 .cal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cal button:nth-child(odd){top:3px}.cal button:nth-child(3n){top:-3px}
+.cal button:nth-child(odd){top:3px;animation-duration:7.500s;animation-delay:-4s}.cal button:nth-child(3n){top:-3px;animation-duration:5.200s;animation-delay:-2.500s}.cal button:nth-child(5n){animation-duration:8.300s;animation-delay:-6s}
 .cal b{position:relative;font-size:16px;font-weight:700;color:#fff;line-height:1}
 .cal .tem b{color:#37193f;font-weight:800;font-size:15px}
 .cal button:disabled{cursor:default}
-.cal button:disabled svg{transform:scale(.8);opacity:.42}
-.cal button:disabled b{font-size:14px;opacity:.85}
+.cal button:disabled svg{transform:scale(.8);opacity:.68}
+.cal button:disabled b{font-size:14px}
 .cal img{position:absolute;inset:29%;width:42%;height:42%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff}
 .cal .foto b{position:absolute;right:0;bottom:0;background:#fff;border-radius:10px;padding:3px 5px;font-size:13px}
 .cal .hoje::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:3px solid #fff}
@@ -180,7 +179,7 @@ dialog label{display:block;font-weight:600;margin-top:10px}
 .ac{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .ac .mal{color:var(--destaque);font-weight:700}
 @media(prefers-reduced-motion:no-preference){.cal button{transition:transform .12s}.cal svg{transition:transform .25s}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.koi{left:12%}.koi.b{left:65%}.onda{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.koi{left:12%}.koi.b{left:65%}}
 </style>
 </head>
 <body>
@@ -205,8 +204,8 @@ dialog label{display:block;font-weight:600;margin-top:10px}
 <p id="aviso" role="status" hidden></p>
 </div></div>
 <div id="agua">
-<i class="brilho" style="top:44px;left:12%;width:90px"></i><i class="brilho" style="top:60px;left:18%;width:46px"></i><i class="brilho" style="top:180px;left:6%;width:60px"></i><i class="brilho" style="top:300px;left:74%;width:70px"></i>
-<div class="koi" style="top:110px"><svg viewBox="0 0 100 40" aria-hidden="true"><path class="rabo" d="M24 20C12 8 4 8 2 4c-1 10 2 13 5 16-3 3-6 6-5 16 2-4 10-4 22-16z" fill="#ff6a3d"/><path d="M50 10l-12-9 20 7zM50 30l-12 9 20-7z" fill="#ff6a3d"/><path d="M18 20C36 4 72 2 94 20 72 38 36 36 18 20z" fill="#fff"/><path d="M36 12c8-4 16-5 22-4-2 8-10 12-22 4zM64 31c6-1 12-3 16-6-6-5-14-2-16 6z" fill="#ff6a3d"/><circle cx="84" cy="15" r="1.800" fill="#37193f"/></svg></div><div class="koi b" style="top:290px"><svg viewBox="0 0 100 40" aria-hidden="true"><path class="rabo" d="M24 20C12 8 4 8 2 4c-1 10 2 13 5 16-3 3-6 6-5 16 2-4 10-4 22-16z" fill="#fff"/><path d="M50 10l-12-9 20 7zM50 30l-12 9 20-7z" fill="#fff"/><path d="M18 20C36 4 72 2 94 20 72 38 36 36 18 20z" fill="#ffb52e"/><path d="M36 12c8-4 16-5 22-4-2 8-10 12-22 4zM64 31c6-1 12-3 16-6-6-5-14-2-16 6z" fill="#fff"/><circle cx="84" cy="15" r="1.800" fill="#37193f"/></svg></div>
+<canvas id="mar" aria-hidden="true" hidden></canvas>
+<div class="koi" style="top:190px"><svg viewBox="0 0 100 40" aria-hidden="true"><path class="rabo" d="M24 20C12 8 4 8 2 4c-1 10 2 13 5 16-3 3-6 6-5 16 2-4 10-4 22-16z" fill="#ff6a3d"/><path d="M50 10l-12-9 20 7zM50 30l-12 9 20-7z" fill="#ff6a3d"/><path d="M18 20C36 4 72 2 94 20 72 38 36 36 18 20z" fill="#fff"/><path d="M36 12c8-4 16-5 22-4-2 8-10 12-22 4zM64 31c6-1 12-3 16-6-6-5-14-2-16 6z" fill="#ff6a3d"/><circle cx="84" cy="15" r="1.800" fill="#37193f"/></svg></div><div class="koi b" style="top:370px"><svg viewBox="0 0 100 40" aria-hidden="true"><path class="rabo" d="M24 20C12 8 4 8 2 4c-1 10 2 13 5 16-3 3-6 6-5 16 2-4 10-4 22-16z" fill="#fff"/><path d="M50 10l-12-9 20 7zM50 30l-12 9 20-7z" fill="#fff"/><path d="M18 20C36 4 72 2 94 20 72 38 36 36 18 20z" fill="#ffb52e"/><path d="M36 12c8-4 16-5 22-4-2 8-10 12-22 4zM64 31c6-1 12-3 16-6-6-5-14-2-16 6z" fill="#fff"/><circle cx="84" cy="15" r="1.800" fill="#37193f"/></svg></div>
 <div class="w"><div class="cal" id="cal"></div>
 <div class="dupla"><button class="forte" id="hoje" disabled>Escrever hoje</button><button id="tocar" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Ouvir o mês</span></button></div></div>
 </div>
@@ -331,7 +330,7 @@ function painel(){
   let n=0,d=on(h)?h:soma(h,-1);while(on(d)){n++;d=soma(d,-1)}
   $('seqn').textContent=n;$('seqt').textContent=(n===1?'dia seguido':'dias seguidos')+(on(h)?'':n?'. Hoje ainda falta':'. Comece por hoje');
   $('sem').innerHTML=Array.from({length:7},(_,i)=>{const k=soma(h,i-6),x=dias.get(k);return tem(x)?flor(x.humor):'<svg viewBox="-50 -50 100 100"><circle r="13" fill="#3b2400" opacity=".22"/></svg>'}).join('');
-  $('casa').classList.toggle('acesa',!!on(h));
+  if($('casa').classList.contains('acesa')!==!!on(h)){$('casa').classList.toggle('acesa',!!on(h));espelha()}
   mare(l);
   const m=l.filter(x=>x.dia.startsWith(mes)),b=FEZ.map((f,i)=>[...f,m.filter(x=>x.fez?.includes(f[0])).length,HUM[i%5][2]]).filter(f=>f[3]).sort((x,y)=>y[3]-x[3]),mx=b[0]?.[3]||1;
   $('cbol').hidden=!b.length;$('bol').innerHTML=b.map(f=>`<button data-f="${f[0]}" style="--h:${f[4]};--t:${Math.round(78+38*f[3]/mx)}px" aria-label="${f[1]}, ${f[3]} ${f[3]===1?'dia':'dias'}">${ico(f[2])}<b>${f[3]}</b>${f[1]}</button>`).join('');
@@ -350,6 +349,7 @@ function pintaCeu(){
   const h=new Date().getHours();document.body.dataset.ceu=ceu!=='auto'?ceu:h<5||h>=19?'noite':h<8?'manha':h<16?'dia':'tarde';
   const f=((Date.now()/864e5-10962.76)/29.530588)%1,k=Math.cos(2*Math.PI*f)*30; // fase real da lua, vista do hemisfério sul
   $('lua').innerHTML=`<circle r="44" fill="#fff" opacity=".08"/><circle r="30" fill="#4b4596"/><path transform="scale(${f<.5?-1:1} 1)" d="M0-30A30 30 0 0 1 0 30A${Math.abs(k)} 30 0 0 ${k>0?0:1} 0-30z" fill="#fff6d8"/>`;
+  espelha();
 }
 function ano(){ // filtro ligado: só acendem os dias com aquela atividade
   const a=mes.slice(0,4),h=iso(new Date());$('anon').textContent=a;
@@ -396,7 +396,7 @@ function abre(d,rasc){
   campos();estado('');scrollTo(0,0);if(ed.sujo.size)agenda();
 }
 function fecha(){para();if(ed){salva()}}
-function sai(){const d=ed?.dia;nova=ed&&!ed.tinha&&tem(ed)?d:'';fecha();ed=null;$('pag').hidden=true;$('ini').hidden=false;if(d)mes=d.slice(0,7);inicio();scrollTo(0,0);nova=''}
+function sai(){const d=ed?.dia;nova=ed&&!ed.tinha&&tem(ed)?d:'';fecha();ed=null;$('pag').hidden=true;$('ini').hidden=false;espelha();liga();if(d)mes=d.slice(0,7);inicio();scrollTo(0,0);nova=''}
 function estado(t,ruim){$('est').textContent=t;$('est').classList.toggle('ruim',!!ruim)}
 function muda(k,v){ed[k]=v;ed.sujo.add(k);guarda();estado('Salvando…');$('apagar').hidden=false;agenda()}
 function agenda(){clearTimeout(timer);timer=setTimeout(salva,900)}
@@ -498,7 +498,102 @@ $('resp').onclick=()=>{const q=pergunta();abrir(iso(new Date()));if(!ed)return;
 $('bol').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;lim=40;ano();lista();$('sec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('sorte').onclick=()=>{const l=[...dias.values()].filter(tem);abrir(l[Math.random()*l.length|0].dia)};
 $('mceu').onclick=()=>{ceu=CEUS[(CEUS.indexOf(ceu)+1)%5];try{localStorage.setItem('diario-ceu',ceu)}catch(e){}pintaCeu();const m=$('resumo'),t=m.dataset.t||(m.dataset.t=m.textContent);m.textContent=NC[ceu];clearTimeout(m._t);m._t=setTimeout(()=>{m.textContent=t;delete m.dataset.t},1800)};
-$('agua').onclick=e=>{const r=$('agua').getBoundingClientRect(),o=document.createElement('i');o.className='onda';o.style.left=e.clientX-r.left+'px';o.style.top=e.clientY-r.top+'px';$('agua').append(o);setTimeout(()=>o.remove(),950)};
+$('agua').onclick=e=>{const r=$('agua').getBoundingClientRect();pinga(e.clientX-r.left,e.clientY-r.top,1)};
+
+/* água: um shader espelha o desenho do céu e o quebra com ondas; sem WebGL fica o degradê do CSS */
+const FS=`precision highp float;
+uniform vec2 R;uniform float T,S,K;uniform sampler2D C;uniform vec3 A,B,F,L;uniform vec2 sol;uniform vec4 G[12];
+float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float onda(vec2 p){ // ondas achatadas perto da margem e largas perto de quem olha
+  float z=1./(.22+p.y/R.y*1.1);vec2 q=vec2(p.x*.011*(.55+z*.3),log(1.+p.y*.035)*7.);
+  q+=.5*vec2(n(q*.7+T*.11),n(q*.8-T*.13));
+  return n(q*vec2(1.,1.4)+vec2(T*.22,-T*.55))*.55+n(q*vec2(2.3,3.1)+vec2(-T*.34,-T*.8))*.29+n(q*vec2(5.1,6.3)+vec2(T*.6,-T*1.2))*.16;}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,R.y*K-gl_FragCoord.y)/K;float d=p.y/R.y;
+  vec2 e=vec2(2.5,1.5);float o=onda(p);vec2 g=vec2(onda(p+vec2(e.x,0))-o,onda(p+vec2(0,e.y))-o)/e;
+  float anel=0.;
+  for(int i=0;i<12;i++){vec4 a=G[i];float t=T-a.z;if(a.w<=0.||t<0.||t>3.5)continue;
+    vec2 v=(p-a.xy)*vec2(1.,1.5);float l=length(v)+.001,w=l-t*52.;
+    float k=sin(w*.34)*exp(-w*w*.0045)*exp(-t*1.1)*a.w*smoothstep(0.,.12,t);g+=v/l*k*.075;anel+=k;}
+  float f=.25+smoothstep(0.,.35,d);
+  vec2 q=vec2(p.x+g.x*520.*f+(o-.5)*26.*f,p.y*.8+g.y*330.*f);
+  float y=clamp(q.y/S,.004,.995);
+  vec3 ref=texture2D(C,vec2(clamp(q.x/R.x,.002,.998),y)).rgb;
+  vec3 agua=mix(A,B,smoothstep(0.,.62,d));agua=mix(agua,F,smoothstep(.5,.97,d));
+  float fr=mix(.86,.16,smoothstep(0.,.8,d))+g.y*1.5;
+  vec3 c=mix(agua,ref,clamp(fr,.06,.92));
+  c*=1.+clamp(g.y*3.2,-.22,.3)*(1.-d*.4);
+  // caminho de luz do sol ou da lua
+  float lx=(p.x-sol.x+g.x*160.)/(sol.y*(.55+d*1.5));
+  float br=smoothstep(.60,.76,n(vec2(p.x*.028+T*.25,log(1.+p.y*.035)*19.-T*1.5))*.62+o*.5);
+  c+=L*br*exp(-lx*lx)*(1.-smoothstep(.45,.95,d))*.85;
+  // cintilação solta e anéis
+  float ci=smoothstep(.79,.9,n(vec2(p.x*.045-T*.3,log(1.+p.y*.035)*24.+T*.9))*.7+o*.4);
+  c+=mix(L,vec3(1),.5)*ci*.3*(1.-d*.7);
+  c+=vec3(1)*max(anel,0.)*.2;c-=max(-anel,0.)*.08;
+  c=mix(c,F,smoothstep(.86,1.,d));
+  gl_FragColor=vec4(c,1);
+}`;
+const mar=$('mar'),calmo=matchMedia('(prefers-reduced-motion:reduce)');
+let gl=null,U={},gotas=Array.from({length:12},()=>[0,0,-9,0]),gi=0,t0=performance.now(),quadro=0,visto=true,espera=0,proxG=0,proxK=0,proxT=0;
+const agora=()=>(performance.now()-t0)/1000+20;
+function pinga(x,y,f){gotas[gi]=[x,y,agora(),f];gi=(gi+1)%12}
+const rgb=v=>{const c=document.createElement('canvas').getContext('2d');c.fillStyle=v;const x=c.fillStyle;return [1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255)};
+function iniciaMar(){
+  try{gl=mar.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'})}catch(e){}
+  if(!gl)return;
+  const pr=gl.createProgram();
+  for(const [t,c] of [[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'],[gl.FRAGMENT_SHADER,FS]]){const x=gl.createShader(t);gl.shaderSource(x,c);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(x));gl=null;return}gl.attachShader(pr,x)}
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){gl=null;return}gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
+  ['R','T','S','K','A','B','F','L','sol','G'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+}
+let pede=0;
+function espelha(){ // fotografa o desenho do céu para a água refletir
+  if(!gl||$('ini').hidden)return;
+  const ceuE=$('ceu'),o=ceuE.querySelector('svg'),w=ceuE.clientWidth,hh=ceuE.clientHeight,c=o.cloneNode(true),cs=getComputedStyle(document.body),v=k=>cs.getPropertyValue(k).trim(),n=++pede;
+  if(!w)return;
+  const A=[...o.querySelectorAll('*')],B=[...c.querySelectorAll('*')],fora=[];
+  A.forEach((e,i)=>{const x=getComputedStyle(e);if(x.display==='none'){fora.push(B[i]);return}if(e.tagName!=='g'){B[i].setAttribute('fill',x.fill);B[i].setAttribute('opacity',x.opacity)}if(e.classList.contains('nuvem')&&x.transform!=='none')B[i].setAttribute('transform',x.transform);B[i].removeAttribute('class')});
+  fora.forEach(e=>e.remove());c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',w);c.setAttribute('height',hh);
+  const im=new Image();
+  im.onload=()=>{
+    if(n!==pede||!gl)return;
+    const k=Math.min(1.5,1400/w),t=document.createElement('canvas');t.width=Math.round(w*k);t.height=Math.round(hh*k);const x=t.getContext('2d'),g=x.createLinearGradient(0,0,0,t.height);
+    g.addColorStop(0,v('--c1'));g.addColorStop(.52,v('--c2'));g.addColorStop(.84,v('--c3'));x.fillStyle=g;x.fillRect(0,0,t.width,t.height);x.drawImage(im,0,0,t.width,t.height);
+    try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,t)}catch(e){gl=null;mar.hidden=true;return}
+    const noite=document.body.dataset.ceu==='noite',z=Math.max(w/390,hh/316);
+    gl.uniform1f(U.S,hh);gl.uniform3fv(U.A,rgb(v('--ag1')));gl.uniform3fv(U.B,rgb(v('--ag2')));gl.uniform3fv(U.F,rgb(v('--fundo')));
+    gl.uniform3fv(U.L,noite?[.95,.92,.78]:document.body.dataset.ceu==='dia'?[1,.97,.8]:[1,.82,.5]);gl.uniform2f(U.sol,w/2+((noite?278:262)-195)*z,(noite?30:46)*z);
+    mar.hidden=false;pinta();
+  };
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c));
+}
+function pinta(){
+  if(!gl||mar.hidden)return;
+  const w=mar.clientWidth,h=mar.clientHeight;if(!w)return;
+  const k=Math.min(1.5,devicePixelRatio||1,Math.sqrt(8e5/(w*h))),W=Math.round(w*k),H=Math.round(h*k);
+  if(mar.width!==W||mar.height!==H){mar.width=W;mar.height=H}
+  gl.viewport(0,0,W,H);gl.uniform2f(U.R,w,h);gl.uniform1f(U.K,H/h);gl.uniform1f(U.T,agora());gl.uniform4fv(U.G,gotas.flat());gl.drawArrays(gl.TRIANGLES,0,3);
+}
+function corre(){
+  quadro=0;if(!gl||calmo.matches||document.hidden||!visto||$('ini').hidden)return;
+  const t=agora();
+  if(t>proxG){proxG=t+1.6+Math.random()*2.6;pinga(Math.random()*mar.clientWidth,60+Math.random()*(mar.clientHeight-120),.45)}
+  if(t>proxK){proxK=t+.75;const r=mar.getBoundingClientRect();document.querySelectorAll('.koi').forEach(e=>{const q=e.getBoundingClientRect(),x=q.left+q.width/2-r.left;if(x>0&&x<r.width)pinga(x,q.top+q.height/2-r.top,.3)})}
+  if(t>proxT){proxT=t+3;espelha()}
+  pinta();quadro=requestAnimationFrame(corre);
+}
+const liga=()=>{if(!quadro)quadro=requestAnimationFrame(corre)};
+iniciaMar();
+mar.addEventListener('webglcontextlost',()=>{gl=null;mar.hidden=true});
+const ioM=new IntersectionObserver(e=>{visto=e[0].isIntersecting;liga()});ioM.observe($('agua'));
+document.addEventListener('visibilitychange',liga);
+addEventListener('resize',()=>espelha());
 setInterval(pintaCeu,60000);pintaCeu();$('florp').outerHTML=flor('otimo');
 
 /* cartas */
